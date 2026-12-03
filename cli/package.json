@@ -1,0 +1,16 @@
+{
+  "name": "satyam-mishra",
+  "version": "1.0.0",
+  "description": "Terminal business card & contact CLI for Satyam Mishra (mishrasatyam01473-ai)",
+  "main": "bin/satyam.js",
+  "bin": {
+    "satyam": "./bin/satyam.js",
+    "satyam-mishra": "./bin/satyam.js"
+  },
+  "keywords": ["portfolio", "cli", "card", "satyam-mishra"],
+  "author": "Satyam Mishra <mishrasatyam01473@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

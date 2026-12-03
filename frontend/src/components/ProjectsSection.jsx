@@ -1,0 +1,142 @@
+import { useMemo, useState } from 'react';
+
+const FILTERS = [
+  { key: 'all', label: 'all' },
+  { key: 'web', label: 'web' },
+  { key: 'fullstack', label: 'full-stack' },
+  { key: 'ai', label: 'python & ai' },
+  { key: 'live', label: 'live' },
+];
+
+function handleCardSpotlight(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+}
+
+/**
+ * Filterable GitHub repository grid with coral filter capsule & cursor spotlight.
+ */
+export default function ProjectsSection({
+  projects,
+  onSelectProject,
+  query,
+  onQueryChange,
+}) {
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return projects.filter((proj) => {
+      const matchesFilter =
+        activeFilter === 'all'
+          ? true
+          : activeFilter === 'live'
+            ? Boolean(proj.homepage)
+            : proj.category === activeFilter;
+
+      if (!matchesFilter) return false;
+      if (!q) return true;
+
+      const haystack = `${proj.title} ${proj.repoName} ${proj.summary} ${(proj.stack || []).join(' ')}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [projects, activeFilter, query]);
+
+  return (
+    <section id="projects" className="section-shell reveal-section">
+      <div className="section-header">
+        <h2 className="section-heading">Projects</h2>
+      </div>
+
+      <div className="filter-toolbar">
+        <div className="filter-capsule" role="tablist" aria-label="Filter projects">
+          {FILTERS.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === f.key}
+              className={`filter-pill ${activeFilter === f.key ? 'active' : ''}`}
+              onClick={() => setActiveFilter(f.key)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="empty-state">
+          <p>Nothing matched &ldquo;{query}&rdquo;.</p>
+          <button
+            type="button"
+            className="text-btn"
+            onClick={() => {
+              setActiveFilter('all');
+              onQueryChange('');
+            }}
+          >
+            clear filters
+          </button>
+        </div>
+      ) : (
+        <div className="projects-grid">
+          {filtered.map((project) => (
+            <article
+              key={project.id || project.repoName}
+              className="repo-card spotlight-card"
+              onMouseMove={handleCardSpotlight}
+            >
+              <div className="repo-card-top">
+                <h3 className="repo-title">{project.title}</h3>
+                <span className="mono-meta">
+                  {project.stars > 0 ? `★ ${project.stars} · ` : ''}
+                  {project.language || 'Web'}
+                </span>
+              </div>
+
+              <p className="repo-summary">{project.summary}</p>
+
+              <div className="tag-row">
+                {(project.stack || []).slice(0, 6).map((tech) => (
+                  <span key={tech} className="tech-chip">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div className="repo-actions">
+                <button
+                  type="button"
+                  className="repo-link-btn"
+                  onClick={() => onSelectProject(project)}
+                >
+                  notes
+                </button>
+                <a
+                  href={project.htmlUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="repo-link-btn"
+                >
+                  code ↗
+                </a>
+                {project.homepage && (
+                  <a
+                    href={project.homepage}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="repo-link-btn accent"
+                  >
+                    live ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}

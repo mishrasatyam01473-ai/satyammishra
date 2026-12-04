@@ -1,0 +1,23 @@
+{
+  "name": "Satyam Mishra — Software Developer Portfolio",
+  "short_name": "Satyam Mishra",
+  "description": "Portfolio of Satyam Mishra, Software & React Developer from Vasai-Virar, Mumbai, India. Product Developer at Qinso and Co-Founder of Brotocol.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#141519",
+  "theme_color": "#141519",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "16x16 32x32 48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

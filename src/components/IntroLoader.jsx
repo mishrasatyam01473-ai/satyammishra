@@ -1,23 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Minimalist loading curtain displaying "नमस्ते." followed by a staggered 4-column wipe.
+ * Fast loading curtain displaying "नमस्ते." followed by a staggered 4-column wipe.
  */
 export default function IntroLoader() {
   const [wiping, setWiping] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissed, setDismissed] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const skipTimerRef = useRef(0);
 
   useEffect(() => {
-    const wipeTimer = setTimeout(() => setWiping(true), 800);
-    const doneTimer = setTimeout(() => setDismissed(true), 1500);
+    if (dismissed) return undefined;
+
+    const wipeTimer = setTimeout(() => setWiping(true), 220);
+    const doneTimer = setTimeout(() => setDismissed(true), 680);
 
     return () => {
       clearTimeout(wipeTimer);
       clearTimeout(doneTimer);
       clearTimeout(skipTimerRef.current);
     };
-  }, []);
+  }, [dismissed]);
 
   if (dismissed) return null;
 
@@ -28,15 +32,15 @@ export default function IntroLoader() {
         if (wiping) return;
         setWiping(true);
         clearTimeout(skipTimerRef.current);
-        skipTimerRef.current = setTimeout(() => setDismissed(true), 450);
+        skipTimerRef.current = setTimeout(() => setDismissed(true), 320);
       }}
       role="presentation"
       title="Click to skip intro"
     >
       <div className="intro-panel" style={{ '--delay': '0ms' }} />
-      <div className="intro-panel" style={{ '--delay': '70ms' }} />
-      <div className="intro-panel" style={{ '--delay': '140ms' }} />
-      <div className="intro-panel" style={{ '--delay': '210ms' }} />
+      <div className="intro-panel" style={{ '--delay': '45ms' }} />
+      <div className="intro-panel" style={{ '--delay': '90ms' }} />
+      <div className="intro-panel" style={{ '--delay': '135ms' }} />
       <div className="intro-word-wrap">
         <span className="intro-word" lang="hi">
           नमस्ते.

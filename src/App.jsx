@@ -67,7 +67,7 @@ export default function App() {
           <span>
             © {CURRENT_YEAR} {portfolioData.profile.name}
           </span>
-          <span>Mumbai, India</span>
+          <span>{portfolioData.profile.location}</span>
         </div>
       </footer>
 

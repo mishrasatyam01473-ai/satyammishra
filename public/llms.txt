@@ -1,0 +1,19 @@
+# Satyam Mishra — Software Developer Portfolio
+
+> Portfolio of Satyam Mishra (mishrasatyam01473-ai), Software Developer and React / Full-Stack Developer based in Vasai-Virar, Mumbai, India. Product Developer at Qinso and Co-Founder of Brotocol Software Agency.
+
+- Website: https://mishrasatyam.vercel.app/
+- Resume PDF: https://mishrasatyam.vercel.app/Satyam_Mishra_Resume.pdf
+- GitHub: https://github.com/mishrasatyam01473-ai
+- LinkedIn: https://www.linkedin.com/in/satyam-mishra-36b06223a
+- Brotocol: https://brotocol.co.in
+
+## Experience
+- **Product Developer — Qinso** (Sept 2026 – Present): Built Qinso E-Billing & GeoMapping System and Qinso Admin Dashboard, improving operational efficiency by 35%.
+- **Maths & Science Teacher — MEHS Classes** (July 2024 – Sept 2026): Taught Mathematics and Science across Vasai-Virar for 2+ years.
+- **Co-Founder — Brotocol Software Agency**: Built luxury hospitality portals and modern web platforms.
+
+## Core Skills
+- Frontend: React.js, Next.js, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, React Native, Expo
+- Backend & APIs: Node.js, Express.js, REST API Design, System Design, Python, Django, Razorpay API
+- Databases & AI: MongoDB, MySQL, Oracle SQL, AI Integration, NumPy, Pandas, Streamlit

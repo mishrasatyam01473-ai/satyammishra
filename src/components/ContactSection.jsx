@@ -61,6 +61,13 @@ export default function ContactSection({ profile }) {
         <h2 className="section-heading instrument-serif contact-serif-title">Contact</h2>
       </div>
 
+      {profile.authorBio && (
+        <aside className="author-bio-card" aria-label="Author bio">
+          <div className="author-bio-meta">About the Author · {profile.name}</div>
+          <p className="author-bio-text">{profile.authorBio}</p>
+        </aside>
+      )}
+
       <div className="social-bar" aria-label="Contact and social links">
         <span className="social-bar-label">elsewhere</span>
         <div className="social-pills-row">

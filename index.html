@@ -75,6 +75,17 @@
       rel="stylesheet"
     />
 
+    <!-- Critical base background to prevent white/unstyled flash before CSS loads -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background-color: #141519;
+        color: #ede9e0;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+    </style>
+
     <!-- Structured Data -->
     <script type="application/ld+json">
       {
@@ -169,10 +180,11 @@
     </script>
   </head>
   <body>
-    <div id="root">
-      <main>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width: 760px; margin: 48px auto; padding: 0 24px; line-height: 1.65;">
         <nav aria-label="Breadcrumb">
-          <a href="https://mishrasatyam.vercel.app/">Home</a> /
+          <a href="https://mishrasatyam.vercel.app/" style="color: #e6c38e;">Home</a> /
           <span>Satyam Mishra</span>
         </nav>
         <h1>Hey, I'm Satyam Mishra — Software &amp; React Developer in Mumbai, India</h1>
@@ -186,22 +198,22 @@
         <p>Maths &amp; Science Teacher at MEHS Classes (July 2024 – Sept 2026) — Two years of teaching in Vasai-Virar.</p>
         <h2>Featured Projects</h2>
         <ul>
-          <li><a href="https://github.com/chaitanyachaitanyatoraskar-svg/dynamic-QR">Dynamic NFC &amp; QR Platform</a></li>
-          <li><a href="https://github.com/mishrasatyam01473-ai/JAGDAMB_RESTUARANT_WEBSITE">Jagdamb Juice Bar</a></li>
-          <li><a href="https://github.com/mishrasatyam01473-ai/brotocol_demo">XYZ Hotel · Guest Portal</a></li>
-          <li><a href="https://github.com/mishrasatyam01473-ai/crowd-funding-app">CrowdFunding Platform</a></li>
-          <li><a href="https://github.com/mishrasatyam01473-ai/ToDoApp">Daily To-Do &amp; Habit Tracker</a></li>
-          <li><a href="https://github.com/mishrasatyam01473-ai/AI-Background-remover">AI Background Remover</a></li>
+          <li><a href="https://github.com/chaitanyachaitanyatoraskar-svg/dynamic-QR" style="color: #e6c38e;">Dynamic NFC &amp; QR Platform</a></li>
+          <li><a href="https://github.com/mishrasatyam01473-ai/JAGDAMB_RESTUARANT_WEBSITE" style="color: #e6c38e;">Jagdamb Juice Bar</a></li>
+          <li><a href="https://github.com/mishrasatyam01473-ai/brotocol_demo" style="color: #e6c38e;">XYZ Hotel · Guest Portal</a></li>
+          <li><a href="https://github.com/mishrasatyam01473-ai/crowd-funding-app" style="color: #e6c38e;">CrowdFunding Platform</a></li>
+          <li><a href="https://github.com/mishrasatyam01473-ai/ToDoApp" style="color: #e6c38e;">Daily To-Do &amp; Habit Tracker</a></li>
+          <li><a href="https://github.com/mishrasatyam01473-ai/AI-Background-remover" style="color: #e6c38e;">AI Background Remover</a></li>
         </ul>
         <h2>Contact</h2>
         <p>
-          <a href="https://github.com/mishrasatyam01473-ai">GitHub</a> ·
-          <a href="https://www.linkedin.com/in/satyam-mishra-36b06223a">LinkedIn</a> ·
-          <a href="mailto:mishrasatyam01473@gmail.com">Email</a> ·
-          <a href="https://mishrasatyam.vercel.app/Satyam_Mishra_Resume.pdf">Resume</a>
+          <a href="https://github.com/mishrasatyam01473-ai" style="color: #e6c38e;">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/satyam-mishra-36b06223a" style="color: #e6c38e;">LinkedIn</a> ·
+          <a href="mailto:mishrasatyam01473@gmail.com" style="color: #e6c38e;">Email</a> ·
+          <a href="https://mishrasatyam.vercel.app/Satyam_Mishra_Resume.pdf" style="color: #e6c38e;">Resume</a>
         </p>
       </main>
-    </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

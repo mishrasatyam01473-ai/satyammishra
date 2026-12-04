@@ -5,23 +5,20 @@ import { useEffect, useRef, useState } from 'react';
  */
 export default function IntroLoader() {
   const [wiping, setWiping] = useState(false);
-  const [dismissed, setDismissed] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const [dismissed, setDismissed] = useState(false);
   const skipTimerRef = useRef(0);
 
   useEffect(() => {
-    if (dismissed) return undefined;
-
-    const wipeTimer = setTimeout(() => setWiping(true), 220);
-    const doneTimer = setTimeout(() => setDismissed(true), 680);
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wipeTimer = setTimeout(() => setWiping(true), isReduced ? 0 : 220);
+    const doneTimer = setTimeout(() => setDismissed(true), isReduced ? 0 : 680);
 
     return () => {
       clearTimeout(wipeTimer);
       clearTimeout(doneTimer);
       clearTimeout(skipTimerRef.current);
     };
-  }, [dismissed]);
+  }, []);
 
   if (dismissed) return null;
 

@@ -63,7 +63,7 @@ export default function ContactSection({ profile }) {
 
       {profile.authorBio && (
         <aside className="author-bio-card" aria-label="Author bio">
-          <div className="author-bio-meta">About the Author · {profile.name}</div>
+          <h3 className="author-bio-meta">About the Author · {profile.name}</h3>
           <p className="author-bio-text">{profile.authorBio}</p>
         </aside>
       )}

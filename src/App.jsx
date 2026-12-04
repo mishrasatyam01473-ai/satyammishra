@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import AmbientBackground from './components/AmbientBackground';
 import BottomDock from './components/BottomDock';
 import ContactSection from './components/ContactSection';
@@ -7,11 +7,11 @@ import ExperienceSection from './components/ExperienceSection';
 import Hero from './components/Hero';
 import IntroLoader from './components/IntroLoader';
 import Navbar from './components/Navbar';
-import ProjectModal from './components/ProjectModal';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import { portfolioData } from './data/portfolio';
 
+const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function App() {
@@ -64,7 +64,7 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="footer-inner">
-          <span>
+          <span suppressHydrationWarning>
             © {CURRENT_YEAR} {portfolioData.profile.name}
           </span>
           <span>{portfolioData.profile.location}</span>
@@ -72,7 +72,9 @@ export default function App() {
       </footer>
 
       <BottomDock profile={portfolioData.profile} />
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <Suspense fallback={null}>
+        <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      </Suspense>
     </div>
   );
 }

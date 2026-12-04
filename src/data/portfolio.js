@@ -2,16 +2,16 @@ export const portfolioData = {
   profile: {
     name: 'Satyam Mishra',
     handle: 'mishrasatyam01473-ai',
-    role: 'Software Developer · React & Full-Stack Developer',
+    role: 'Full Stack Developer · React & Web Developer',
     headlinePrefix: "Hey, I'm",
-    headlineSerif: 'Satyam.',
-    headlineSuffix: 'I build web apps & tools.',
+    headlineSerif: 'Satyam Mishra.',
+    headlineSuffix: 'Full-stack & React developer.',
     university: 'University of Mumbai',
     location: 'Vasai-Virar, Mumbai, India',
     email: 'mishrasatyam01473@gmail.com',
-    bio: "I'm a Software & React Developer in Vasai-Virar, Mumbai, India. I study IT at AVC College (University of Mumbai), build web products at Qinso, co-founded Brotocol Software Agency, and spent two years teaching maths and science.",
+    bio: "I'm a Full Stack & React Developer in Vasai-Virar, Mumbai, India. I study IT at AVC College (University of Mumbai), build web products at Qinso, co-founded Brotocol Software Agency, and spent two years teaching maths and science.",
     authorBio:
-      'Satyam Mishra (also searched as Sayam Mishra) is an India-based Software Developer and React Developer serving Vasai, Virar, and Mumbai. Currently a Product Developer at Qinso and Co-Founder of Brotocol Agency, shipping React interfaces, Node.js/Express backends, MongoDB apps, and Python AI utilities.',
+      'Satyam Mishra is an India-based Full Stack Developer and React Developer from Vasai-Virar, Mumbai. Currently a Product Developer at Qinso and Co-Founder of Brotocol Software Agency, building React interfaces, Node.js/Express APIs, MongoDB applications, and Python AI tools.',
     avatar: '/profile.jpg',
     avatarHover: '/avatar.jpg',
     socials: {

@@ -20,6 +20,7 @@ export default function App() {
   const [projectQuery, setProjectQuery] = useState('');
 
   useEffect(() => {
+    if (window.location.hostname.endsWith('github.io')) return undefined;
     let cancelled = false;
     (async () => {
       try {

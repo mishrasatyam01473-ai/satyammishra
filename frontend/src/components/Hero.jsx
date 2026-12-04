@@ -1,5 +1,10 @@
 import { useState } from 'react';
 
+function resolveAsset(src, fallback) {
+  const value = src || fallback;
+  return value.startsWith('/') ? `${import.meta.env.BASE_URL}${value.slice(1)}` : value;
+}
+
 /**
  * Hero section with curved name arc, 3D hover-flip portrait,
  * and click-to-copy `npx satyam` badge.
@@ -50,7 +55,7 @@ export default function Hero({ profile }) {
           <div className="avatar-flip-inner">
             <div className="avatar-face avatar-front">
               <img
-                src={profile.avatar}
+                src={resolveAsset(profile.avatar, '/profile.jpg')}
                 alt={profile.name}
                 className="hero-portrait"
                 width="136"
@@ -59,7 +64,7 @@ export default function Hero({ profile }) {
             </div>
             <div className="avatar-face avatar-back">
               <img
-                src={profile.avatarHover || '/avatar.jpg'}
+                src={resolveAsset(profile.avatarHover, '/avatar.jpg')}
                 alt={`${profile.name} avatar`}
                 className="hero-portrait hero-portrait-avatar"
                 width="136"

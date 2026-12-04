@@ -1,4 +1,4 @@
-export const fallbackPortfolio = {
+export const portfolioData = {
   profile: {
     name: 'Satyam Mishra',
     handle: 'mishrasatyam01473-ai',

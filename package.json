@@ -1,13 +1,21 @@
 {
   "name": "satyam-mishra-portfolio",
-  "version": "1.0.0",
   "private": true,
+  "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "npm --prefix frontend run dev",
-    "build": "node -e \"const fs=require('fs'),cp=require('child_process');if(!fs.existsSync('frontend/node_modules/vite'))cp.execSync('npm --prefix frontend install --include=dev',{stdio:'inherit'});cp.execSync('npm --prefix frontend run build',{stdio:'inherit'})\"",
-    "preview": "npm --prefix frontend run preview",
-    "lint": "npm --prefix frontend run lint",
-    "start": "npm --prefix backend start",
-    "install:all": "npm --prefix frontend install && npm --prefix backend install"
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "vite": "^8.4.0"
   }
 }

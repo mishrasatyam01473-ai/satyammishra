@@ -7,7 +7,6 @@ dist-ssr/
 *.local
 *.key
 *.pem
-data/github-cache.json
 *.log
 .vercel
 .DS_Store

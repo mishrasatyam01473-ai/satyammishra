@@ -10,39 +10,13 @@ import Navbar from './components/Navbar';
 import ProjectModal from './components/ProjectModal';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
-import { fallbackPortfolio } from './data/fallbackPortfolio';
+import { portfolioData } from './data/portfolio';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function App() {
-  const [portfolio, setPortfolio] = useState(fallbackPortfolio);
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectQuery, setProjectQuery] = useState('');
-
-  useEffect(() => {
-    const shouldFetchApi =
-      import.meta.env.DEV ||
-      import.meta.env.VITE_API_ENABLED === 'true' ||
-      window.location.hostname === 'localhost' ||
-      window.location.hostname === '127.0.0.1';
-    if (!shouldFetchApi) return undefined;
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await fetch('/api/portfolio');
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!cancelled && data?.projects?.length) {
-          setPortfolio(data);
-        }
-      } catch {
-        // Fallback data already loaded
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   // Gentle one-time reveal on scroll
   useEffect(() => {
@@ -75,29 +49,29 @@ export default function App() {
       <Navbar />
 
       <main className="main-content">
-        <Hero profile={portfolio.profile} />
-        <ExperienceSection experience={portfolio.experience} />
+        <Hero profile={portfolioData.profile} />
+        <ExperienceSection experience={portfolioData.experience} />
         <ProjectsSection
-          projects={portfolio.projects}
+          projects={portfolioData.projects}
           onSelectProject={setSelectedProject}
           query={projectQuery}
           onQueryChange={setProjectQuery}
         />
-        <SkillsSection skills={portfolio.skills} onSelectSkill={handleSelectSkill} />
-        <EducationSection education={portfolio.education} />
-        <ContactSection profile={portfolio.profile} />
+        <SkillsSection skills={portfolioData.skills} onSelectSkill={handleSelectSkill} />
+        <EducationSection education={portfolioData.education} />
+        <ContactSection profile={portfolioData.profile} />
       </main>
 
       <footer className="site-footer">
         <div className="footer-inner">
           <span>
-            © {CURRENT_YEAR} {portfolio.profile.name}
+            © {CURRENT_YEAR} {portfolioData.profile.name}
           </span>
           <span>Mumbai, India</span>
         </div>
       </footer>
 
-      <BottomDock profile={portfolio.profile} />
+      <BottomDock profile={portfolioData.profile} />
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   );

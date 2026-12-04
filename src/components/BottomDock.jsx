@@ -12,7 +12,7 @@ export default function BottomDock({ profile }) {
           projects
         </a>
         <a
-          href={`${import.meta.env.BASE_URL}Satyam_Mishra_Resume.pdf`}
+          href="/Satyam_Mishra_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="dock-item"

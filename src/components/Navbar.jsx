@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'home' },
-  { id: 'experience', label: 'experience' },
+  { id: 'about', label: 'about' },
   { id: 'projects', label: 'projects' },
   { id: 'contact', label: 'contact' },
 ];
@@ -10,8 +10,8 @@ const NAV_ITEMS = [
 /**
  * Sticky top navigation with scroll-progress bar and active section indicator.
  */
-export default function Navbar() {
-  const [activeId, setActiveId] = useState('hero');
+export default function Navbar({ isProjectPage = false, onNavigate }) {
+  const [activeId, setActiveId] = useState(isProjectPage ? 'projects' : 'hero');
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -23,6 +23,10 @@ export default function Navbar() {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    if (isProjectPage) {
+      return () => window.removeEventListener('scroll', onScroll);
+    }
 
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
     const observer = new IntersectionObserver(
@@ -42,7 +46,9 @@ export default function Navbar() {
       window.removeEventListener('scroll', onScroll);
       observer.disconnect();
     };
-  }, []);
+  }, [isProjectPage]);
+
+  const currentActive = isProjectPage ? 'projects' : activeId;
 
   return (
     <>
@@ -51,15 +57,23 @@ export default function Navbar() {
       </div>
       <header className="top-nav">
         <nav aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`nav-link ${activeId === item.id ? 'is-active' : ''}`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const href = item.id === 'hero' ? '/' : `/#${item.id}`;
+            return (
+              <a
+                key={item.id}
+                href={href}
+                className={`nav-link ${currentActive === item.id ? 'is-active' : ''}`}
+                onClick={(e) => {
+                  if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate(href);
+                }}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       </header>
     </>

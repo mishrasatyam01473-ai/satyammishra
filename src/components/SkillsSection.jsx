@@ -6,7 +6,7 @@ export default function SkillsSection({ skills = [], onSelectSkill }) {
   return (
     <section className="section-shell reveal-section">
       <div className="section-header">
-        <h2 className="section-heading">Skills</h2>
+        <h2 className="section-heading">Technical Skills</h2>
       </div>
 
       <div className="editorial-rows">

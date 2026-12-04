@@ -1,14 +1,20 @@
 /**
  * Floating bottom dock.
  */
-export default function BottomDock({ profile }) {
+export default function BottomDock({ profile, onNavigate }) {
+  const handleNav = (e, to) => {
+    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(to);
+  };
+
   return (
     <div className="bottom-dock-wrap" aria-label="Quick dock">
       <div className="bottom-dock">
-        <a href="#hero" className="dock-item">
+        <a href="/" className="dock-item" onClick={(e) => handleNav(e, '/')}>
           top
         </a>
-        <a href="#projects" className="dock-item">
+        <a href="/#projects" className="dock-item" onClick={(e) => handleNav(e, '/#projects')}>
           projects
         </a>
         <a
@@ -28,7 +34,11 @@ export default function BottomDock({ profile }) {
         >
           github ↗
         </a>
-        <a href="#contact" className="dock-item dock-accent">
+        <a
+          href="/#contact"
+          className="dock-item dock-accent"
+          onClick={(e) => handleNav(e, '/#contact')}
+        >
           contact
         </a>
       </div>

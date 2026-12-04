@@ -58,15 +58,8 @@ export default function ContactSection({ profile }) {
   return (
     <section id="contact" className="section-shell reveal-section">
       <div className="section-header">
-        <h2 className="section-heading instrument-serif contact-serif-title">Contact</h2>
+        <h2 className="section-heading instrument-serif contact-serif-title">Contact Satyam Mishra</h2>
       </div>
-
-      {profile.authorBio && (
-        <aside className="author-bio-card" aria-label="Author bio">
-          <h3 className="author-bio-meta">About the Author · {profile.name}</h3>
-          <p className="author-bio-text">{profile.authorBio}</p>
-        </aside>
-      )}
 
       <div className="social-bar" aria-label="Contact and social links">
         <span className="social-bar-label">elsewhere</span>

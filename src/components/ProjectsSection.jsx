@@ -21,6 +21,7 @@ function handleCardSpotlight(e) {
 export default function ProjectsSection({
   projects,
   onSelectProject,
+  onNavigate,
   query,
   onQueryChange,
 }) {
@@ -47,7 +48,7 @@ export default function ProjectsSection({
   return (
     <section id="projects" className="section-shell reveal-section">
       <div className="section-header">
-        <h2 className="section-heading">Projects</h2>
+        <h2 className="section-heading">Featured Projects</h2>
       </div>
 
       <div className="filter-toolbar">
@@ -111,6 +112,19 @@ export default function ProjectsSection({
                 </div>
 
                 <div className="repo-actions">
+                  {project.slug && (
+                    <a
+                      href={`/projects/${project.slug}`}
+                      className="repo-link-btn"
+                      onClick={(e) => {
+                        if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        onNavigate(`/projects/${project.slug}`);
+                      }}
+                    >
+                      details
+                    </a>
+                  )}
                   <button
                     type="button"
                     className="repo-link-btn"

@@ -7,7 +7,7 @@ export default function ExperienceSection({ experience = [] }) {
   return (
     <section id="experience" className="section-shell reveal-section">
       <div className="section-header">
-        <h2 className="section-heading">Experience</h2>
+        <h2 className="section-heading">My Development Journey</h2>
       </div>
 
       <div className="editorial-rows">

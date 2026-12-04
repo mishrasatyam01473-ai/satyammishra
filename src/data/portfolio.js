@@ -3,15 +3,15 @@ export const portfolioData = {
     name: 'Satyam Mishra',
     handle: 'mishrasatyam01473-ai',
     role: 'Full Stack Developer · React & Web Developer',
-    headlinePrefix: "Hey, I'm",
-    headlineSerif: 'Satyam Mishra.',
-    headlineSuffix: 'Full-stack & React developer.',
+    headlinePrefix: "Hi, I'm",
+    headlineSerif: 'Satyam Mishra',
+    headlineSuffix: '— Full Stack Developer',
     university: 'University of Mumbai',
     location: 'Vasai-Virar, Mumbai, India',
     email: 'mishrasatyam01473@gmail.com',
-    bio: "I'm a Full Stack & React Developer in Vasai-Virar, Mumbai, India. I study IT at AVC College (University of Mumbai), build web products at Qinso, co-founded Brotocol Software Agency, and spent two years teaching maths and science.",
-    authorBio:
-      'Satyam Mishra is an India-based Full Stack Developer and React Developer from Vasai-Virar, Mumbai. Currently a Product Developer at Qinso and Co-Founder of Brotocol Software Agency, building React interfaces, Node.js/Express APIs, MongoDB applications, and Python AI tools.',
+    bio: "I'm a Full Stack Developer in Vasai-Virar, Mumbai, India, specializing in React, JavaScript, Node.js, Express, and MongoDB. I study B.Sc. IT at AVC College (University of Mumbai), build products at Qinso, co-founded Brotocol, and spent two years teaching mathematics and science.",
+    about:
+      'I build fast, accessible web applications and practical developer tools from scratch—pairing clean React frontend interfaces with reliable Node.js, Express, MongoDB, and Python backends. Alongside my B.Sc. IT coursework at AVC College (University of Mumbai), I develop billing and geo-mapping workflows at Qinso, co-founded Brotocol to ship modern hospitality portals, and previously taught maths and science for over two years.',
     avatar: '/profile.jpg',
     avatarHover: '/avatar.jpg',
     socials: {
@@ -25,10 +25,13 @@ export const portfolioData = {
   projects: [
     {
       id: 'dynamic-QR',
+      slug: 'dynamic-nfc-qr-platform',
       repoName: 'dynamic-QR',
       title: 'Dynamic NFC & QR Platform',
       category: 'fullstack',
       featured: true,
+      problem:
+        'Printed QR codes and physical NFC tags normally break whenever a campaign URL or destination changes, forcing businesses to reprint physical materials.',
       summary:
         'Enterprise platform for permanent physical NFC tags and smart QR codes with dynamic cloud-controlled destinations. Features backend routing adapters, sub-30ms redirect latency, live scan metrics, and Vercel edge deployment.',
       highlights: [
@@ -45,10 +48,13 @@ export const portfolioData = {
     },
     {
       id: 1,
+      slug: 'jagdamb-juice-bar',
       repoName: 'JAGDAMB_RESTUARANT_WEBSITE',
       title: 'Jagdamb Juice Bar',
       category: 'web',
       featured: true,
+      problem:
+        'Local hospitality menus hosted as heavy PDFs or bloated template pages load slowly on mobile data and frustrate customers browsing on their phones.',
       summary:
         'Mobile landing page and borderless menu viewer I built for Jagdamb Juice Bar—no external CSS/font bloat, pure SVGs, and WebP images.',
       highlights: [
@@ -65,10 +71,13 @@ export const portfolioData = {
     },
     {
       id: 2,
+      slug: 'xyz-hotel-guest-portal',
       repoName: 'brotocol_demo',
       title: 'XYZ Hotel · Guest Portal',
       category: 'web',
       featured: true,
+      problem:
+        'Hotel guests often struggle to locate room service menus, Wi-Fi credentials, and direct front-desk support quickly from mobile devices.',
       summary:
         'Mobile concierge and digital guest portal for hotels—instant menu access, 1-tap Wi-Fi copy, and direct WhatsApp reception links.',
       highlights: [
@@ -85,10 +94,13 @@ export const portfolioData = {
     },
     {
       id: 3,
+      slug: 'crowdfunding-platform',
       repoName: 'crowd-funding-app',
       title: 'CrowdFunding Platform',
       category: 'fullstack',
       featured: true,
+      problem:
+        'Small campaign organizers need a straightforward fundraising flow that combines payment verification, donor tracking, and automated inquiry logging without heavy SaaS fees.',
       summary:
         'Full-stack fundraising app where creators launch campaigns, supporters donate through Razorpay, and inquiries are logged automatically.',
       highlights: [
@@ -105,10 +117,13 @@ export const portfolioData = {
     },
     {
       id: 4,
+      slug: 'daily-task-habit-tracker',
       repoName: 'ToDoApp',
       title: 'Daily To-Do & Habit Tracker',
       category: 'fullstack',
       featured: true,
+      problem:
+        'Many task apps require cloud accounts and internet connectivity even for private personal checklists and daily habit tracking.',
       summary:
         'Offline-first React Native + Expo app for daily tasks and streaks, locked with Expo SecureStore and a circular progress dial.',
       highlights: [
@@ -125,10 +140,13 @@ export const portfolioData = {
     },
     {
       id: 5,
+      slug: 'ai-background-remover',
       repoName: 'AI-Background-remover',
       title: 'AI Background Remover',
       category: 'ai',
       featured: true,
+      problem:
+        'Removing image backgrounds quickly for web assets or thumbnails often requires paid online tools or multi-step desktop image editors.',
       summary:
         'Small Python & Streamlit tool that strips image backgrounds and lets you preview and export a clean transparent PNG.',
       highlights: [

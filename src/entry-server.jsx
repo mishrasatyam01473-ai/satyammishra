@@ -1,11 +1,14 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
+import { portfolioData } from './data/portfolio.js';
 
-export function render() {
+export { portfolioData };
+
+export function render(pathname = '/') {
   return renderToString(
     <StrictMode>
-      <App />
+      <App initialPath={pathname} />
     </StrictMode>
   );
 }

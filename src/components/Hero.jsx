@@ -22,9 +22,9 @@ export default function Hero({ profile }) {
   return (
     <section id="hero" className="hero-section">
       <nav aria-label="Breadcrumb" className="breadcrumb-nav">
-        <a href="https://mishrasatyam.vercel.app/">Home</a>
+        <a href="/">Home</a>
         <span className="breadcrumb-sep" aria-hidden="true">/</span>
-        <span aria-current="page">Satyam Mishra · Software Developer</span>
+        <span aria-current="page">Satyam Mishra — Full Stack Developer</span>
       </nav>
 
       <div className="hero-avatar-stage">
@@ -57,7 +57,7 @@ export default function Hero({ profile }) {
             <div className="avatar-face avatar-front">
               <img
                 src={profile.avatar || '/profile.jpg'}
-                alt={`${profile.name} — Software Developer`}
+                alt="Satyam Mishra portrait"
                 className="hero-portrait"
                 width="156"
                 height="156"

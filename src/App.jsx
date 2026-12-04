@@ -91,10 +91,18 @@ export default function App({ initialPath }) {
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
   }, [activeProject]);
 
-  // Gentle one-time reveal on scroll
+  // Progressive reveal on scroll: sections stay visible (opacity: 1) for crawlers and non-JS
   useEffect(() => {
     if (activeProject) return undefined;
-    const nodes = document.querySelectorAll('.reveal-section');
+    const nodes = Array.from(document.querySelectorAll('.reveal-section'));
+    const viewH = window.innerHeight || 800;
+    for (const el of nodes) {
+      if (el.getBoundingClientRect().top < viewH * 0.95) {
+        el.classList.add('is-visible');
+      }
+    }
+    document.documentElement.classList.add('js-reveal');
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -104,9 +112,11 @@ export default function App({ initialPath }) {
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
     );
-    for (const el of nodes) observer.observe(el);
+    for (const el of nodes) {
+      if (!el.classList.contains('is-visible')) observer.observe(el);
+    }
     return () => observer.disconnect();
   }, [activeProject]);
 

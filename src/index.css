@@ -410,9 +410,12 @@ section[id] {
 }
 
 .reveal-section {
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal .reveal-section:not(.is-visible) {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-section.is-visible {

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 /**
  * Minimalist loading curtain displaying "नमस्ते." followed by a staggered 4-column wipe.
  */
-export default function IntroLoader({ onDone }) {
+export default function IntroLoader() {
   const [wiping, setWiping] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -11,14 +11,13 @@ export default function IntroLoader({ onDone }) {
     const wipeTimer = setTimeout(() => setWiping(true), 800);
     const doneTimer = setTimeout(() => {
       setDismissed(true);
-      onDone?.();
     }, 1500);
 
     return () => {
       clearTimeout(wipeTimer);
       clearTimeout(doneTimer);
     };
-  }, [onDone]);
+  }, []);
 
   if (dismissed) return null;
 
@@ -29,7 +28,6 @@ export default function IntroLoader({ onDone }) {
         setWiping(true);
         setTimeout(() => {
           setDismissed(true);
-          onDone?.();
         }, 450);
       }}
       role="presentation"

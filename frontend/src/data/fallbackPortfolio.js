@@ -19,10 +19,6 @@ export const fallbackPortfolio = {
       instagram: 'https://instagram.com/satyam.mishra_9',
       mastodon: 'https://mastodon.social/@satyam_mishra',
     },
-    githubStats: {
-      publicRepos: 12,
-      fromCache: true,
-    },
   },
   projects: [
     {

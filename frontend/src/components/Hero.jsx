@@ -12,12 +12,11 @@ export default function Hero({ profile }) {
   const handleCopyCli = async () => {
     try {
       await navigator.clipboard.writeText(cliCommand);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      // Clipboard API may be unavailable in restricted contexts
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (

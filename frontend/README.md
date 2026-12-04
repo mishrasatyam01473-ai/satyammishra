@@ -1,6 +1,6 @@
 # Satyam Mishra — Developer Portfolio (Frontend)
 
-React + Vite frontend for Satyam Mishra (`mishrasatyam01473-ai`), proxied to the Express backend (`../backend/server.js`) for live GitHub project syncing and contact form persistence.
+React + Vite frontend for Satyam Mishra (`mishrasatyam01473-ai`), proxied to the Express backend (`../backend/server.js`) for GitHub project feeds.
 
 ## Commands
 

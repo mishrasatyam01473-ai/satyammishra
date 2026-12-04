@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { safeHttpUrl } from '../utils/safeUrl';
 
 const FILTERS = [
   { key: 'all', label: 'all' },
@@ -82,59 +83,65 @@ export default function ProjectsSection({
         </div>
       ) : (
         <div className="projects-grid">
-          {filtered.map((project) => (
-            <article
-              key={project.id || project.repoName}
-              className="repo-card spotlight-card"
-              onMouseMove={handleCardSpotlight}
-            >
-              <div className="repo-card-top">
-                <h3 className="repo-title">{project.title}</h3>
-                <span className="mono-meta">
-                  {project.stars > 0 ? `★ ${project.stars} · ` : ''}
-                  {project.language || 'Web'}
-                </span>
-              </div>
-
-              <p className="repo-summary">{project.summary}</p>
-
-              <div className="tag-row">
-                {(project.stack || []).slice(0, 6).map((tech) => (
-                  <span key={tech} className="tech-chip">
-                    {tech}
+          {filtered.map((project) => {
+            const codeUrl = safeHttpUrl(project.htmlUrl);
+            const liveUrl = safeHttpUrl(project.homepage);
+            return (
+              <article
+                key={project.id || project.repoName}
+                className="repo-card spotlight-card"
+                onMouseMove={handleCardSpotlight}
+              >
+                <div className="repo-card-top">
+                  <h3 className="repo-title">{project.title}</h3>
+                  <span className="mono-meta">
+                    {project.stars > 0 ? `★ ${project.stars} · ` : ''}
+                    {project.language || 'Web'}
                   </span>
-                ))}
-              </div>
+                </div>
 
-              <div className="repo-actions">
-                <button
-                  type="button"
-                  className="repo-link-btn"
-                  onClick={() => onSelectProject(project)}
-                >
-                  notes
-                </button>
-                <a
-                  href={project.htmlUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="repo-link-btn"
-                >
-                  code ↗
-                </a>
-                {project.homepage && (
-                  <a
-                    href={project.homepage}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="repo-link-btn accent"
+                <p className="repo-summary">{project.summary}</p>
+
+                <div className="tag-row">
+                  {(project.stack || []).slice(0, 6).map((tech) => (
+                    <span key={tech} className="tech-chip">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="repo-actions">
+                  <button
+                    type="button"
+                    className="repo-link-btn"
+                    onClick={() => onSelectProject(project)}
                   >
-                    live ↗
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+                    notes
+                  </button>
+                  {codeUrl && (
+                    <a
+                      href={codeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="repo-link-btn"
+                    >
+                      code ↗
+                    </a>
+                  )}
+                  {liveUrl && (
+                    <a
+                      href={liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="repo-link-btn accent"
+                    >
+                      live ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
     </section>

@@ -27,9 +27,9 @@ export default function Hero({ profile }) {
   return (
     <section id="hero" className="hero-section">
       <div className="hero-avatar-stage">
-        <svg className="hero-arc-svg" viewBox="0 0 280 120" aria-hidden="true">
+        <svg className="hero-arc-svg" viewBox="0 0 320 165" aria-hidden="true">
           <defs>
-            <path id="satyamNameArc" d="M 32,108 A 110,110 0 0,1 248,108" />
+            <path id="satyamNameArc" d="M 46,152 A 114,114 0 0,1 274,152" />
           </defs>
           <text className="hero-arc-text">
             <textPath href="#satyamNameArc" startOffset="50%" textAnchor="middle">

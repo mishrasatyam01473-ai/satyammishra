@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * Minimalist loading curtain displaying "नमस्ते." followed by a staggered 4-column wipe.
@@ -6,16 +6,16 @@ import { useEffect, useState } from 'react';
 export default function IntroLoader() {
   const [wiping, setWiping] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const skipTimerRef = useRef(0);
 
   useEffect(() => {
     const wipeTimer = setTimeout(() => setWiping(true), 800);
-    const doneTimer = setTimeout(() => {
-      setDismissed(true);
-    }, 1500);
+    const doneTimer = setTimeout(() => setDismissed(true), 1500);
 
     return () => {
       clearTimeout(wipeTimer);
       clearTimeout(doneTimer);
+      clearTimeout(skipTimerRef.current);
     };
   }, []);
 
@@ -25,10 +25,10 @@ export default function IntroLoader() {
     <div
       className={`intro-loader ${wiping ? 'is-wiping' : ''}`}
       onClick={() => {
+        if (wiping) return;
         setWiping(true);
-        setTimeout(() => {
-          setDismissed(true);
-        }, 450);
+        clearTimeout(skipTimerRef.current);
+        skipTimerRef.current = setTimeout(() => setDismissed(true), 450);
       }}
       role="presentation"
       title="Click to skip intro"

@@ -1,19 +1,38 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { safeHttpUrl } from '../utils/safeUrl';
 
 /**
- * Clean modal for project notes and links.
+ * Clean modal for project notes and links with focus restoration and scroll locking.
  */
 export default function ProjectModal({ project, onClose }) {
+  const closeBtnRef = useRef(null);
+
   useEffect(() => {
-    if (!project) return;
+    if (!project) return undefined;
+
+    const prevFocused = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      if (prevFocused instanceof HTMLElement) {
+        prevFocused.focus();
+      }
+    };
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const repoUrl = safeHttpUrl(project.htmlUrl);
+  const demoUrl = safeHttpUrl(project.homepage);
 
   return (
     <div
@@ -26,7 +45,13 @@ export default function ProjectModal({ project, onClose }) {
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-top">
           <span className="mono-meta">{project.repoName}</span>
-          <button type="button" className="modal-close" onClick={onClose} aria-label="Close modal">
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="modal-close"
+            onClick={onClose}
+            aria-label="Close modal"
+          >
             ✕
           </button>
         </div>
@@ -53,17 +78,19 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         <div className="modal-footer">
-          <a
-            href={project.htmlUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="submit-btn"
-          >
-            source on github ↗
-          </a>
-          {project.homepage && (
+          {repoUrl && (
             <a
-              href={project.homepage}
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="submit-btn"
+            >
+              source on github ↗
+            </a>
+          )}
+          {demoUrl && (
+            <a
+              href={demoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="modal-demo-btn"

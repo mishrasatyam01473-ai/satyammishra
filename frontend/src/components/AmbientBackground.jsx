@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Subtle atmospheric canvas background inspired by dark studio WebGL depth.
+ * Subtle atmospheric canvas background with HiDPI scaling.
  */
 export default function AmbientBackground() {
   const canvasRef = useRef(null);
@@ -15,21 +15,31 @@ export default function AmbientBackground() {
     if (!ctx) return;
 
     let animId = 0;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const applySize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    applySize();
 
     const mouse = { x: width * 0.5, y: height * 0.28 };
     const handleMove = (e) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
     };
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
 
     window.addEventListener('mousemove', handleMove, { passive: true });
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', applySize);
 
     const count = Math.min(72, Math.max(28, Math.floor((width * height) / 22000)));
     const dots = Array.from({ length: count }, () => ({
@@ -45,7 +55,6 @@ export default function AmbientBackground() {
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Soft warm top ambient glow + subtle pointer luminance
       const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 420);
       glow.addColorStop(0, 'rgba(240, 196, 138, 0.048)');
       glow.addColorStop(0.55, 'rgba(241, 106, 75, 0.02)');
@@ -81,7 +90,7 @@ export default function AmbientBackground() {
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', handleMove);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', applySize);
     };
   }, []);
 

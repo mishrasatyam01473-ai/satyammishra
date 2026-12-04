@@ -20,7 +20,12 @@ export default function App() {
   const [projectQuery, setProjectQuery] = useState('');
 
   useEffect(() => {
-    if (window.location.hostname.endsWith('github.io')) return undefined;
+    const shouldFetchApi =
+      import.meta.env.DEV ||
+      import.meta.env.VITE_API_ENABLED === 'true' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    if (!shouldFetchApi) return undefined;
     let cancelled = false;
     (async () => {
       try {

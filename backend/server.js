@@ -17,6 +17,12 @@ const DATA_DIR = path.resolve(__dirname, '..', 'data');
 const PORTFOLIO_FILE = path.join(DATA_DIR, 'portfolio.json');
 const GITHUB_CACHE_FILE = path.join(DATA_DIR, 'github-cache.json');
 const CACHE_TTL_MS = 15 * 60 * 1000;
+const GITHUB_TIMEOUT_MS = 8000;
+
+let configCache = { mtimeMs: 0, data: null };
+let githubMemoryCache = null;
+let responseCache = { key: '', payload: null };
+const inFlightFetches = new Map();
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -43,6 +49,42 @@ app.use(
     })
 );
 
+function createRateLimiter({ windowMs, max, message }) {
+    const hits = new Map();
+    const timer = setInterval(() => {
+        const now = Date.now();
+        for (const [key, entry] of hits) {
+            if (now > entry.resetAt) hits.delete(key);
+        }
+    }, windowMs);
+    timer.unref();
+
+    return (req, res, next) => {
+        const key = req.ip || 'unknown';
+        const now = Date.now();
+        const record = hits.get(key);
+
+        if (!record || now > record.resetAt) {
+            if (hits.size > 10000) hits.clear();
+            hits.set(key, { count: 1, resetAt: now + windowMs });
+            return next();
+        }
+
+        if (record.count >= max) {
+            return res.status(429).json({ error: message });
+        }
+
+        record.count += 1;
+        return next();
+    };
+}
+
+const apiRateLimiter = createRateLimiter({
+    windowMs: 60 * 1000,
+    max: 120,
+    message: 'Too many requests. Please slow down and try again shortly.',
+});
+
 function readJsonSafe(filePath, fallback) {
     try {
         if (!fs.existsSync(filePath)) return fallback;
@@ -53,12 +95,27 @@ function readJsonSafe(filePath, fallback) {
     }
 }
 
-function writeJsonSafe(filePath, data) {
+async function writeJsonSafe(filePath, data) {
     try {
-        fs.mkdirSync(path.dirname(filePath), { recursive: true });
-        fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
+        await fs.promises.mkdir(path.dirname(filePath), { recursive: true });
+        await fs.promises.writeFile(filePath, JSON.stringify(data, null, 2), 'utf8');
     } catch (err) {
         console.error(`Failed to write ${filePath}:`, err.message);
+    }
+}
+
+function getPortfolioConfig() {
+    try {
+        const stat = fs.statSync(PORTFOLIO_FILE);
+        if (configCache.data && configCache.mtimeMs === stat.mtimeMs) {
+            return configCache;
+        }
+        const parsed = JSON.parse(fs.readFileSync(PORTFOLIO_FILE, 'utf8'));
+        configCache = { mtimeMs: stat.mtimeMs, data: parsed };
+        return configCache;
+    } catch (err) {
+        console.error(`Failed to load ${PORTFOLIO_FILE}:`, err.message);
+        return configCache.data ? configCache : { mtimeMs: 0, data: null };
     }
 }
 
@@ -76,61 +133,78 @@ function sanitizeHttpUrl(value) {
 }
 
 async function fetchGitHubData(username) {
-    const cached = readJsonSafe(GITHUB_CACHE_FILE, null);
+    if (!githubMemoryCache) {
+        githubMemoryCache = readJsonSafe(GITHUB_CACHE_FILE, null);
+    }
+
     const now = Date.now();
-
-    if (cached && cached.username === username && now - cached.fetchedAt < CACHE_TTL_MS) {
-        return cached;
+    if (
+        githubMemoryCache &&
+        githubMemoryCache.username === username &&
+        now - githubMemoryCache.fetchedAt < CACHE_TTL_MS
+    ) {
+        return githubMemoryCache;
     }
 
-    const headers = {
-        'User-Agent': 'Satyam-Portfolio-Backend',
-        Accept: 'application/vnd.github+json',
-    };
-
-    if (process.env.GITHUB_TOKEN) {
-        headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    if (inFlightFetches.has(username)) {
+        return inFlightFetches.get(username);
     }
 
-    try {
-        const reposRes = await fetch(
-            `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`,
-            { headers }
-        );
-
-        if (!reposRes.ok) {
-            throw new Error(`GitHub API responded with ${reposRes.status}`);
-        }
-
-        const repos = await reposRes.json();
-
-        const payload = {
-            username,
-            fetchedAt: now,
-            repos: Array.isArray(repos)
-                ? repos.map((repo) => ({
-                    id: repo.id,
-                    name: repo.name,
-                    description: repo.description,
-                    htmlUrl: sanitizeHttpUrl(repo.html_url),
-                    homepage: sanitizeHttpUrl(repo.homepage || ''),
-                    language: repo.language || 'Web',
-                    stars: repo.stargazers_count || 0,
-                    updatedAt: repo.updated_at,
-                    isFork: Boolean(repo.fork),
-                }))
-                : [],
+    const fetchPromise = (async () => {
+        const headers = {
+            'User-Agent': 'Satyam-Portfolio-Backend',
+            Accept: 'application/vnd.github+json',
         };
 
-        writeJsonSafe(GITHUB_CACHE_FILE, payload);
-        return payload;
-    } catch (err) {
-        console.warn('GitHub live fetch failed, falling back to cache:', err.message);
-        if (cached && Array.isArray(cached.repos)) {
-            return cached;
+        if (process.env.GITHUB_TOKEN) {
+            headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
         }
-        return null;
-    }
+
+        try {
+            const reposRes = await fetch(
+                `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`,
+                { headers, signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS) }
+            );
+
+            if (!reposRes.ok) {
+                throw new Error(`GitHub API responded with ${reposRes.status}`);
+            }
+
+            const repos = await reposRes.json();
+            const payload = {
+                username,
+                fetchedAt: Date.now(),
+                repos: Array.isArray(repos)
+                    ? repos.map((repo) => ({
+                        id: repo.id,
+                        name: repo.name,
+                        description: repo.description,
+                        htmlUrl: sanitizeHttpUrl(repo.html_url),
+                        homepage: sanitizeHttpUrl(repo.homepage || ''),
+                        language: repo.language || 'Web',
+                        stars: repo.stargazers_count || 0,
+                        updatedAt: repo.updated_at,
+                        isFork: Boolean(repo.fork),
+                    }))
+                    : [],
+            };
+
+            githubMemoryCache = payload;
+            void writeJsonSafe(GITHUB_CACHE_FILE, payload);
+            return payload;
+        } catch (err) {
+            console.warn('GitHub live fetch failed, falling back to cache:', err.message);
+            if (githubMemoryCache && Array.isArray(githubMemoryCache.repos)) {
+                return githubMemoryCache;
+            }
+            return null;
+        } finally {
+            inFlightFetches.delete(username);
+        }
+    })();
+
+    inFlightFetches.set(username, fetchPromise);
+    return fetchPromise;
 }
 
 function inferCategory(repo) {
@@ -210,19 +284,27 @@ function buildPortfolioResponse(config, githubData) {
     };
 }
 
+app.use('/api', apiRateLimiter);
+
 app.get('/api/health', (_req, res) => {
     res.json({ ok: true, service: 'satyam-portfolio-api', timestamp: new Date().toISOString() });
 });
 
 app.get('/api/portfolio', async (_req, res, next) => {
-    const config = readJsonSafe(PORTFOLIO_FILE, null);
+    const { mtimeMs, data: config } = getPortfolioConfig();
     if (!config) {
         return res.status(500).json({ error: 'Portfolio configuration not found.' });
     }
 
     try {
         const githubData = await fetchGitHubData(config.username);
+        const cacheKey = `${mtimeMs}:${githubData?.fetchedAt || 0}`;
+        if (responseCache.key === cacheKey && responseCache.payload) {
+            return res.json(responseCache.payload);
+        }
+
         const payload = buildPortfolioResponse(config, githubData);
+        responseCache = { key: cacheKey, payload };
         return res.json(payload);
     } catch (err) {
         return next(err);

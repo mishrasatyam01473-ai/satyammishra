@@ -1,10 +1,14 @@
 node_modules/
 dist/
+dist-ssr/
 .env
 .env.*
 !.env.example
+*.local
 *.key
 *.pem
-data/messages.json
 data/github-cache.json
 *.log
+.vercel
+.DS_Store
+.idea

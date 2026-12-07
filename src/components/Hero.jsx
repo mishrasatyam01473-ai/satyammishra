@@ -21,12 +21,6 @@ export default function Hero({ profile }) {
 
   return (
     <section id="hero" className="hero-section">
-      <nav aria-label="Breadcrumb" className="breadcrumb-nav">
-        <a href="/">Home</a>
-        <span className="breadcrumb-sep" aria-hidden="true">/</span>
-        <span aria-current="page">Satyam Mishra — Full Stack Developer</span>
-      </nav>
-
       <div className="hero-avatar-stage">
         <svg className="hero-arc-svg" viewBox="0 0 340 175" aria-hidden="true">
           <defs>

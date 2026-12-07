@@ -58,7 +58,7 @@ export default function ContactSection({ profile }) {
   return (
     <section id="contact" className="section-shell reveal-section">
       <div className="section-header">
-        <h2 className="section-heading instrument-serif contact-serif-title">Contact Satyam Mishra</h2>
+        <h2 className="section-heading instrument-serif contact-serif-title">Contact</h2>
       </div>
 
       <div className="social-bar" aria-label="Contact and social links">

@@ -4,7 +4,7 @@
 export const BASE_URL = 'https://mishrasatyam.vercel.app';
 export const HOME_TITLE = 'Satyam Mishra | Full Stack Developer & React Developer';
 export const HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio — Full Stack Developer in Vasai-Virar, Maharashtra specializing in React.js, JavaScript, Node.js, Express & MongoDB.";
+  "Explore Satyam Mishra's portfolio — Full Stack Developer in Mumbai, Maharashtra specializing in React.js, JavaScript, Node.js, Express & MongoDB.";
 
 /**
  * Builds a concise project meta description capped at 156 characters without trailing punctuation artifacts.

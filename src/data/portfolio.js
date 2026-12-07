@@ -12,8 +12,8 @@ export const portfolioData = {
     bio: "I'm a Full Stack Developer in Vasai-Virar, Mumbai, India, specializing in React, JavaScript, Node.js, Express, and MongoDB. I study B.Sc. IT at AVC College (University of Mumbai), build products at Qinso, co-founded Brotocol, and spent two years teaching mathematics and science.",
     about:
       'I build fast, accessible web applications and practical developer tools from scratch—pairing clean React frontend interfaces with reliable Node.js, Express, MongoDB, and Python backends. Alongside my B.Sc. IT coursework at AVC College (University of Mumbai), I develop billing and geo-mapping workflows at Qinso, co-founded Brotocol to ship modern hospitality portals, and previously taught maths and science for over two years.',
-    avatar: '/profile.jpg',
-    avatarHover: '/avatar.jpg',
+    avatar: '/profile.webp',
+    avatarHover: '/avatar.webp',
     socials: {
       github: 'https://github.com/mishrasatyam01473-ai',
       linkedin: 'https://www.linkedin.com/in/satyam-mishra-36b06223a',

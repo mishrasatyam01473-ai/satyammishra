@@ -50,7 +50,7 @@
       ]
     },
     {
-      "source": "/(profile\\.jpg|avatar\\.jpg|og-image\\.png|favicon\\.png|favicon\\.ico|site\\.webmanifest)",
+      "source": "/(profile\\.jpg|profile\\.webp|avatar\\.jpg|avatar\\.webp|og-image\\.png|favicon\\.png|favicon\\.ico|site\\.webmanifest)",
       "headers": [
         {
           "key": "Cache-Control",

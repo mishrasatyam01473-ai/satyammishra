@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { BASE_URL, buildProjectDescription } from '../src/utils/seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -8,7 +9,6 @@ const distDir = path.join(rootDir, 'dist');
 const distHtmlPath = path.join(distDir, 'index.html');
 const ssrDir = path.join(rootDir, 'dist-ssr');
 const ssrEntryPath = path.join(ssrDir, 'entry-server.js');
-const BASE_URL = 'https://mishrasatyam.vercel.app';
 
 function escapeHtml(value) {
   return String(value)
@@ -16,14 +16,6 @@ function escapeHtml(value) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-function buildProjectDescription(project) {
-  const stack = (project.stack || []).slice(0, 3).join(', ');
-  const full = `${project.summary} Stack: ${stack}.`;
-  if (full.length <= 156) return full;
-  const trimmed = full.slice(0, 155);
-  return `${trimmed.slice(0, trimmed.lastIndexOf(' '))}.`;
 }
 
 function buildProjectHtml(template, project, appHtml) {

@@ -12,21 +12,10 @@ import ProjectDetailPage from './components/ProjectDetailPage';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import { portfolioData } from './data/portfolio';
+import { BASE_URL, buildProjectDescription, HOME_DESCRIPTION, HOME_TITLE } from './utils/seo';
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
-const BASE_URL = 'https://mishrasatyam.vercel.app';
-const HOME_TITLE = 'Satyam Mishra | Full Stack Developer & React Developer';
-const HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio — Full Stack Developer in Vasai-Virar, Maharashtra specializing in React.js, JavaScript, Node.js, Express & MongoDB.";
-
-function buildMetaDescription(project) {
-  const stack = (project.stack || []).slice(0, 3).join(', ');
-  const full = `${project.summary} Stack: ${stack}.`;
-  if (full.length <= 156) return full;
-  const trimmed = full.slice(0, 155);
-  return `${trimmed.slice(0, trimmed.lastIndexOf(' '))}.`;
-}
 
 function normalizePath(rawPath = '/') {
   const clean = rawPath.split('#')[0].split('?')[0].replace(/\/+$/, '');
@@ -88,7 +77,7 @@ export default function App({ initialPath }) {
       ? `${activeProject.title} — Satyam Mishra | Full Stack Developer`
       : HOME_TITLE;
     const pageDescription = activeProject
-      ? buildMetaDescription(activeProject)
+      ? buildProjectDescription(activeProject)
       : HOME_DESCRIPTION;
     const canonicalUrl = activeProject
       ? `${BASE_URL}/projects/${activeProject.slug}`
@@ -97,6 +86,11 @@ export default function App({ initialPath }) {
     document.title = pageTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', pageDescription);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageTitle);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', pageDescription);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', pageTitle);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', pageDescription);
   }, [activeProject]);
 
   // Progressive reveal on scroll: sections stay visible (opacity: 1) for crawlers and non-JS
@@ -134,9 +128,15 @@ export default function App({ initialPath }) {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const relatedProjects = activeProject
-    ? portfolioData.projects.filter((p) => p.slug && p.slug !== activeProject.slug).slice(0, 3)
-    : [];
+  const relatedProjects = (() => {
+    if (!activeProject) return [];
+    const slugged = portfolioData.projects.filter((p) => p.slug);
+    const idx = slugged.findIndex((p) => p.slug === activeProject.slug);
+    if (idx === -1 || slugged.length <= 1) return [];
+    return [1, 2, 3]
+      .filter((offset) => offset < slugged.length)
+      .map((offset) => slugged[(idx + offset) % slugged.length]);
+  })();
 
   return (
     <div className="app-shell">

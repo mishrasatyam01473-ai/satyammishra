@@ -56,7 +56,7 @@ export default function Hero({ profile }) {
           <div className="avatar-flip-inner">
             <div className="avatar-face avatar-front">
               <img
-                src={profile.avatar || '/profile.jpg'}
+                src={profile.avatar || '/profile.webp'}
                 alt="Satyam Mishra portrait"
                 className="hero-portrait"
                 width="156"
@@ -67,7 +67,7 @@ export default function Hero({ profile }) {
             </div>
             <div className="avatar-face avatar-back">
               <img
-                src={profile.avatarHover || '/avatar.jpg'}
+                src={profile.avatarHover || '/avatar.webp'}
                 alt={`${profile.name} illustrated avatar`}
                 className="hero-portrait hero-portrait-avatar"
                 width="156"

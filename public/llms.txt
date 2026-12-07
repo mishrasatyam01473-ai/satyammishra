@@ -1,19 +1,25 @@
-# Satyam Mishra — Software Developer Portfolio
+# Satyam Mishra — Full Stack Developer Portfolio
 
-> Portfolio of Satyam Mishra (mishrasatyam01473-ai), Software Developer and React / Full-Stack Developer based in Vasai-Virar, Mumbai, India. Product Developer at Qinso and Co-Founder of Brotocol Software Agency.
+> Portfolio of [Satyam Mishra](https://mishrasatyam.vercel.app/) (`mishrasatyam01473-ai`), Full Stack & React Developer based in Vasai-Virar, Mumbai, Maharashtra, India. Product Developer at Qinso and Co-Founder of Brotocol Software Agency.
 
-- Website: https://mishrasatyam.vercel.app/
-- Resume PDF: https://mishrasatyam.vercel.app/Satyam_Mishra_Resume.pdf
-- GitHub: https://github.com/mishrasatyam01473-ai
-- LinkedIn: https://www.linkedin.com/in/satyam-mishra-36b06223a
-- Brotocol: https://brotocol.co.in
+## Core Pages
+- [Home & Portfolio Overview](https://mishrasatyam.vercel.app/): Experience, featured projects, technical skills, education, and contact channels.
+- [Resume PDF](https://mishrasatyam.vercel.app/Satyam_Mishra_Resume.pdf): Printable ATS resume for Satyam Mishra.
+- [Sitemap XML](https://mishrasatyam.vercel.app/sitemap.xml): Canonical indexable URLs.
 
-## Experience
-- **Product Developer — Qinso** (Sept 2026 – Present): Built Qinso E-Billing & GeoMapping System and Qinso Admin Dashboard, improving operational efficiency by 35%.
-- **Maths & Science Teacher — MEHS Classes** (July 2024 – Sept 2026): Taught Mathematics and Science across Vasai-Virar for 2+ years.
-- **Co-Founder — Brotocol Software Agency**: Built luxury hospitality portals and modern web platforms.
+## Featured Project Case Studies
+- [Dynamic NFC & QR Platform](https://mishrasatyam.vercel.app/projects/dynamic-nfc-qr-platform): Cloud-managed dynamic NFC tags and smart QR routing adapters.
+- [Jagdamb Juice Bar](https://mishrasatyam.vercel.app/projects/jagdamb-juice-bar): Lightweight mobile landing page and menu viewer.
+- [XYZ Hotel Guest Portal](https://mishrasatyam.vercel.app/projects/xyz-hotel-guest-portal): Digital hospitality concierge with menu access and 1-tap Wi-Fi copy.
+- [CrowdFunding Platform](https://mishrasatyam.vercel.app/projects/crowdfunding-platform): Fundraising app with Razorpay integration and automated inquiry logging.
+- [Daily To-Do & Habit Tracker](https://mishrasatyam.vercel.app/projects/daily-task-habit-tracker): Offline-first React Native + Expo task and streak tracker.
+- [AI Background Remover](https://mishrasatyam.vercel.app/projects/ai-background-remover): Python and Streamlit background removal utility.
+- [SmartKidz Hub](https://mishrasatyam.vercel.app/projects/smartkidz-hub): Parental focus timer, screen-freeze, and AI quiz web app.
+- [Interest & Tax Calculator](https://mishrasatyam.vercel.app/projects/interest-tax-calculator): Investment return, loan, and income tax slab estimator.
+- [Citizen HelpDesk](https://mishrasatyam.vercel.app/projects/citizen-helpdesk): Civic document checklist and application guide.
+- [Text & File to Speech](https://mishrasatyam.vercel.app/projects/text-file-to-speech): Browser-based speech utility powered by the Web Speech API.
 
-## Core Skills
-- Frontend: React.js, Next.js, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, React Native, Expo
-- Backend & APIs: Node.js, Express.js, REST API Design, System Design, Python, Django, Razorpay API
-- Databases & AI: MongoDB, MySQL, Oracle SQL, AI Integration, NumPy, Pandas, Streamlit
+## Verified Profiles
+- [GitHub (@mishrasatyam01473-ai)](https://github.com/mishrasatyam01473-ai)
+- [LinkedIn](https://www.linkedin.com/in/satyam-mishra-36b06223a)
+- [Brotocol](https://brotocol.co.in)

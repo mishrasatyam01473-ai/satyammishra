@@ -18,10 +18,18 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
+function buildProjectDescription(project) {
+  const stack = (project.stack || []).slice(0, 3).join(', ');
+  const full = `${project.summary} Stack: ${stack}.`;
+  if (full.length <= 156) return full;
+  const trimmed = full.slice(0, 155);
+  return `${trimmed.slice(0, trimmed.lastIndexOf(' '))}.`;
+}
+
 function buildProjectHtml(template, project, appHtml) {
   const canonicalUrl = `${BASE_URL}/projects/${project.slug}`;
   const title = `${project.title} — Satyam Mishra | Full Stack Developer`;
-  const description = `${project.summary} Built by Satyam Mishra using ${(project.stack || []).join(', ')}.`;
+  const description = buildProjectDescription(project);
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',

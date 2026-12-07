@@ -163,10 +163,13 @@ export const portfolioData = {
     },
     {
       id: 6,
+      slug: 'smartkidz-hub',
       repoName: 'SmartKidz-HuB',
       title: 'SmartKidz Hub',
       category: 'ai',
       featured: false,
+      problem:
+        'Parents often lack lightweight browser-based tools to limit distracting screen time while keeping children engaged in constructive learning activities.',
       summary:
         'API-backed parental control web app to help kids reduce phone addiction with focus timers, screen-freeze controls, and AI-driven IQ quizzes.',
       highlights: [
@@ -183,10 +186,13 @@ export const portfolioData = {
     },
     {
       id: 7,
+      slug: 'interest-tax-calculator',
       repoName: 'Intrest-Calculator',
       title: 'Interest & Tax Calculator',
       category: 'web',
       featured: false,
+      problem:
+        'Individuals comparing savings returns, loan repayments, and income tax slabs often have to switch between disconnected calculators and static tables.',
       summary:
         'Calculator for investment returns, loan payables, and income tax slab estimates in one place.',
       highlights: [
@@ -203,15 +209,19 @@ export const portfolioData = {
     },
     {
       id: 8,
+      slug: 'citizen-helpdesk',
       repoName: 'Ctitizen-HelpDesk',
       title: 'Citizen HelpDesk',
       category: 'web',
       featured: false,
+      problem:
+        'Applicants applying for civic forms and official documents frequently face delays because required supporting paperwork lists are scattered across portals.',
       summary:
         'Reference site listing required citizen documents, supporting paperwork checklists, and where to apply.',
       highlights: [
         'Clear checklist of supporting documents for each form',
         'Guidance on where and how to submit applications',
+        'Fast static lookup organized by document type',
       ],
       stack: ['JavaScript', 'HTML5', 'CSS3'],
       language: 'HTML',
@@ -222,15 +232,19 @@ export const portfolioData = {
     },
     {
       id: 9,
+      slug: 'text-file-to-speech',
       repoName: 'text-file-to-speech',
       title: 'Text & File to Speech',
       category: 'ai',
       featured: false,
+      problem:
+        'Users who want to listen to notes, study materials, or plain text files often do not want to install desktop software or upload files to remote servers.',
       summary:
         'Browser utility that reads typed text or uploaded text files out loud using the Web Speech API.',
       highlights: [
         'Supports direct text input and local file uploads',
         'Runs right in the browser with zero setup',
+        'Client-side synthesis powered by the browser Web Speech API',
       ],
       stack: ['JavaScript', 'Web Speech API', 'HTML5'],
       language: 'HTML',

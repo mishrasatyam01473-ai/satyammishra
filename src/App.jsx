@@ -16,9 +16,17 @@ import { portfolioData } from './data/portfolio';
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
 const BASE_URL = 'https://mishrasatyam.vercel.app';
-const HOME_TITLE = 'Satyam Mishra | Full Stack Developer Portfolio';
+const HOME_TITLE = 'Satyam Mishra | Full Stack Developer & React Developer';
 const HOME_DESCRIPTION =
-  'Explore the portfolio of Satyam Mishra, a Full Stack Developer in Mumbai & Vasai-Virar specializing in React, JavaScript, Node.js, Express and MongoDB. Discover projects, technical skills and work.';
+  "Explore Satyam Mishra's portfolio — Full Stack Developer in Vasai-Virar, Maharashtra specializing in React.js, JavaScript, Node.js, Express & MongoDB.";
+
+function buildMetaDescription(project) {
+  const stack = (project.stack || []).slice(0, 3).join(', ');
+  const full = `${project.summary} Stack: ${stack}.`;
+  if (full.length <= 156) return full;
+  const trimmed = full.slice(0, 155);
+  return `${trimmed.slice(0, trimmed.lastIndexOf(' '))}.`;
+}
 
 function normalizePath(rawPath = '/') {
   const clean = rawPath.split('#')[0].split('?')[0].replace(/\/+$/, '');
@@ -80,7 +88,7 @@ export default function App({ initialPath }) {
       ? `${activeProject.title} — Satyam Mishra | Full Stack Developer`
       : HOME_TITLE;
     const pageDescription = activeProject
-      ? `${activeProject.summary} Built by Satyam Mishra using ${(activeProject.stack || []).join(', ')}.`
+      ? buildMetaDescription(activeProject)
       : HOME_DESCRIPTION;
     const canonicalUrl = activeProject
       ? `${BASE_URL}/projects/${activeProject.slug}`
@@ -164,8 +172,9 @@ export default function App({ initialPath }) {
 
       <footer className="site-footer">
         <div className="footer-inner">
-          <span suppressHydrationWarning>
-            © {CURRENT_YEAR} {portfolioData.profile.name}
+          <span>
+            © <time dateTime="2026-12-07" suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
+            {portfolioData.profile.name}
           </span>
           <span>{portfolioData.profile.location}</span>
         </div>

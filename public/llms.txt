@@ -1,6 +1,6 @@
 # Satyam Mishra — Full Stack Developer Portfolio
 
-> Portfolio of [Satyam Mishra](https://mishrasatyam.vercel.app/) (`mishrasatyam01473-ai`), Full Stack & React Developer based in Mumbai, Maharashtra, India. Product Developer at Qinso and Co-Founder of Brotocol Software Agency.
+> Portfolio of [Satyam Mishra](https://mishrasatyam.vercel.app/) (`mishrasatyam01473-ai`), Full Stack & React Developer based in Mumbai, Maharashtra, India. Product Developer at Qinso.
 
 ## Core Pages
 - [Home & Portfolio Overview](https://mishrasatyam.vercel.app/): Experience, featured projects, technical skills, education, and contact channels.
@@ -22,4 +22,3 @@
 ## Verified Profiles
 - [GitHub (@mishrasatyam01473-ai)](https://github.com/mishrasatyam01473-ai)
 - [LinkedIn](https://www.linkedin.com/in/satyam-mishra-36b06223a)
-- [Brotocol](https://brotocol.co.in)

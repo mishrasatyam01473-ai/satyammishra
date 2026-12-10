@@ -41,6 +41,10 @@ export default function AmbientBackground() {
     window.addEventListener('mousemove', handleMove, { passive: true });
     window.addEventListener('resize', applySize);
 
+    let auroraMode = false;
+    const waves = [];
+    const sparks = [];
+
     const count = Math.min(72, Math.max(28, Math.floor((width * height) / 22000)));
     const dots = Array.from({ length: count }, () => ({
       x: Math.random() * width,
@@ -52,18 +56,66 @@ export default function AmbientBackground() {
       warm: Math.random() > 0.72,
     }));
 
+    const handleOrbPulse = (e) => {
+      const detail = e.detail || {};
+      const originX = typeof detail.x === 'number' ? detail.x : width * 0.5;
+      const originY = typeof detail.y === 'number' ? detail.y : height * 0.5;
+      auroraMode = Boolean(detail.active);
+
+      const maxR = Math.hypot(width, height) * 0.72;
+      waves.push(
+        { x: originX, y: originY, r: 12, maxR, speed: 9.5, alpha: 0.78, color: '241, 106, 75' },
+        { x: originX, y: originY, r: 2, maxR: maxR * 0.85, speed: 6.5, alpha: 0.72, color: '240, 196, 138' }
+      );
+
+      for (let i = 0; i < 26; i += 1) {
+        const angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.22;
+        const speed = 1.6 + Math.random() * 4.2;
+        sparks.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.016 + Math.random() * 0.014,
+          size: 1.3 + Math.random() * 2.1,
+          warm: i % 2 === 0,
+        });
+      }
+
+      for (const d of dots) {
+        const dx = d.x - originX;
+        const dy = d.y - originY;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1 && dist < 280) {
+          const impulse = (1 - dist / 280) * 1.45;
+          d.vx += (dx / dist) * impulse;
+          d.vy += (dy / dist) * impulse;
+        }
+      }
+    };
+
+    window.addEventListener('portfolio:orb-pulse', handleOrbPulse);
+
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 420);
-      glow.addColorStop(0, 'rgba(240, 196, 138, 0.048)');
-      glow.addColorStop(0.55, 'rgba(241, 106, 75, 0.02)');
+      const glowRadius = auroraMode ? 520 : 420;
+      const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, glowRadius);
+      glow.addColorStop(0, auroraMode ? 'rgba(241, 106, 75, 0.09)' : 'rgba(240, 196, 138, 0.048)');
+      glow.addColorStop(0.55, auroraMode ? 'rgba(240, 196, 138, 0.045)' : 'rgba(241, 106, 75, 0.02)');
       glow.addColorStop(1, 'rgba(20, 21, 25, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
       for (const d of dots) {
         if (!reduceMotion) {
+          d.vx *= 0.992;
+          d.vy *= 0.992;
+          if (Math.hypot(d.vx, d.vy) < 0.06) {
+            d.vx += (Math.random() - 0.5) * 0.012;
+            d.vy += (Math.random() - 0.5) * 0.012;
+          }
           d.x += d.vx;
           d.y += d.vy;
           if (d.x < 0) d.x = width;
@@ -73,10 +125,63 @@ export default function AmbientBackground() {
         }
 
         ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.arc(d.x, d.y, auroraMode ? d.r * 1.25 : d.r, 0, Math.PI * 2);
+        const dotAlpha = auroraMode ? Math.min(0.75, d.alpha * 1.55) : d.alpha;
         ctx.fillStyle = d.warm
-          ? `rgba(240, 196, 138, ${d.alpha})`
-          : `rgba(238, 242, 244, ${d.alpha * 0.8})`;
+          ? `rgba(240, 196, 138, ${dotAlpha})`
+          : `rgba(238, 242, 244, ${dotAlpha * 0.8})`;
+        ctx.fill();
+      }
+
+      if (auroraMode && !reduceMotion) {
+        ctx.lineWidth = 0.7;
+        for (let i = 0; i < dots.length; i += 1) {
+          for (let j = i + 1; j < dots.length; j += 1) {
+            const dist = Math.hypot(dots[i].x - dots[j].x, dots[i].y - dots[j].y);
+            if (dist < 118) {
+              const lineAlpha = (1 - dist / 118) * 0.19;
+              ctx.strokeStyle = `rgba(240, 196, 138, ${lineAlpha})`;
+              ctx.beginPath();
+              ctx.moveTo(dots[i].x, dots[i].y);
+              ctx.lineTo(dots[j].x, dots[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      for (let i = waves.length - 1; i >= 0; i -= 1) {
+        const w = waves[i];
+        w.r += w.speed;
+        const progress = w.r / w.maxR;
+        const ringAlpha = Math.max(0, w.alpha * (1 - progress));
+        if (ringAlpha <= 0.01 || progress >= 1) {
+          waves.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+        ctx.lineWidth = 1.8 * (1 - progress) + 0.4;
+        ctx.strokeStyle = `rgba(${w.color}, ${ringAlpha})`;
+        ctx.stroke();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i -= 1) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.95;
+        sp.vy *= 0.95;
+        sp.life -= sp.decay;
+        if (sp.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+        ctx.fillStyle = sp.warm
+          ? `rgba(240, 196, 138, ${sp.life})`
+          : `rgba(241, 106, 75, ${sp.life})`;
         ctx.fill();
       }
 
@@ -91,6 +196,7 @@ export default function AmbientBackground() {
       cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('resize', applySize);
+      window.removeEventListener('portfolio:orb-pulse', handleOrbPulse);
     };
   }, []);
 

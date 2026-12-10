@@ -1120,6 +1120,112 @@ html.js-reveal .reveal-section:not(.is-visible) {
   }
 }
 
+/* ==========================================================================
+   Draggable Aura Orb & Constellation Effect
+   ========================================================================== */
+
+.app-shell.is-aurora {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(241, 106, 75, 0.08), transparent 46%),
+    radial-gradient(circle at 82% 72%, rgba(240, 196, 138, 0.08), transparent 50%);
+}
+
+.floating-orb {
+  position: fixed;
+  right: 26px;
+  bottom: 84px;
+  z-index: 65;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 196, 138, 0.36);
+  background: radial-gradient(circle at 35% 30%, rgba(240, 196, 138, 0.22), rgba(24, 26, 32, 0.94) 68%);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(240, 196, 138, 0.16);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.floating-orb:hover {
+  transform: scale(1.07);
+  border-color: var(--coral);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.56),
+    0 0 24px rgba(241, 106, 75, 0.28);
+}
+
+.floating-orb.is-dragging {
+  cursor: grabbing;
+  transform: scale(1.1);
+  border-color: var(--gold);
+  transition: none;
+}
+
+.floating-orb.is-aurora {
+  color: var(--coral);
+  border-color: var(--coral);
+  background: radial-gradient(circle at 35% 30%, rgba(241, 106, 75, 0.28), rgba(24, 26, 32, 0.95) 68%);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(241, 106, 75, 0.36);
+}
+
+.floating-orb.is-pulsing::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  animation: orbRingRipple 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+.floating-orb-icon {
+  width: 22px;
+  height: 22px;
+  animation: orbSlowSpin 14s linear infinite;
+}
+
+.floating-orb.is-aurora .floating-orb-icon {
+  animation-duration: 5s;
+}
+
+@keyframes orbSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbRingRipple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+}
+
+@media (max-width: 640px) {
+  .floating-orb {
+    right: 16px;
+    bottom: 74px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-section {
     opacity: 1;

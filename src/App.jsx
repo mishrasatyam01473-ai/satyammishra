@@ -5,6 +5,7 @@ import BottomDock from './components/BottomDock';
 import ContactSection from './components/ContactSection';
 import EducationSection from './components/EducationSection';
 import ExperienceSection from './components/ExperienceSection';
+import FloatingOrb from './components/FloatingOrb';
 import Hero from './components/Hero';
 import IntroLoader from './components/IntroLoader';
 import Navbar from './components/Navbar';
@@ -46,6 +47,7 @@ export default function App({ initialPath }) {
   );
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectQuery, setProjectQuery] = useState('');
+  const [auroraActive, setAuroraActive] = useState(false);
 
   const activeProject = getProjectFromPath(pathname);
 
@@ -149,7 +151,7 @@ export default function App({ initialPath }) {
   })();
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${auroraActive ? 'is-aurora' : ''}`}>
       <AmbientBackground />
       <IntroLoader />
       <Navbar isProjectPage={Boolean(activeProject)} onNavigate={navigate} />
@@ -191,6 +193,7 @@ export default function App({ initialPath }) {
       </footer>
 
       <BottomDock profile={portfolioData.profile} onNavigate={navigate} />
+      <FloatingOrb auroraActive={auroraActive} onTriggerEffect={setAuroraActive} />
       <Suspense fallback={null}>
         <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       </Suspense>

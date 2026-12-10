@@ -6,7 +6,7 @@ const DRAG_THRESHOLD_PX = 5;
 
 const MODE_LABELS = {
   obsidian: 'Obsidian Dark',
-  blueprint: 'Blueprint Mode · 4s',
+  blueprint: 'Calm Twilight · 5s',
 };
 
 function clampPosition(x, y) {
@@ -172,8 +172,8 @@ export default function FloatingOrb({ themeMode = 'obsidian', onToggleEffect }) 
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
         aria-pressed={themeMode === 'blueprint'}
-        aria-label={`Drag anywhere or click for 4-second Blueprint wave effect (current: ${MODE_LABELS[themeMode] || 'Obsidian Dark'})`}
-        title="Drag me anywhere · Click for 4s Blueprint wave effect"
+        aria-label={`Drag anywhere or click for 5-second soft blue theme blend (current: ${MODE_LABELS[themeMode] || 'Obsidian Dark'})`}
+        title="Drag me anywhere · Click for 5s soothing blue wave"
       >
         <svg className="floating-orb-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.35" strokeDasharray="3 2.5" />

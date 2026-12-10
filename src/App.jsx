@@ -1,5 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
 import AboutSection from './components/AboutSection';
 import AmbientBackground from './components/AmbientBackground';
 import BottomDock from './components/BottomDock';
@@ -26,7 +25,7 @@ import {
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
-const BLUEPRINT_DURATION_MS = 4000;
+const BLUEPRINT_DURATION_MS = 5000;
 
 function normalizePath(rawPath = '/') {
   const clean = rawPath.split('#')[0].split('?')[0].replace(/\/+$/, '');
@@ -153,57 +152,25 @@ export default function App({ initialPath }) {
       .map((offset) => slugged[(idx + offset) % slugged.length]);
   })();
 
-  const runWaveTransition = useCallback((nextMode, x, y) => {
-    const applyTheme = () => {
-      if (nextMode === 'obsidian') {
-        delete document.documentElement.dataset.theme;
-      } else {
-        document.documentElement.dataset.theme = nextMode;
-      }
-      setThemeMode(nextMode);
-    };
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (typeof document.startViewTransition === 'function' && !reduceMotion) {
-      const originX = typeof x === 'number' ? x : window.innerWidth - 40;
-      const originY = typeof y === 'number' ? y : window.innerHeight - 108;
-      const maxRadius = Math.hypot(
-        Math.max(originX, window.innerWidth - originX),
-        Math.max(originY, window.innerHeight - originY)
-      );
-      const transition = document.startViewTransition(() => {
-        flushSync(applyTheme);
-      });
-      transition.ready.then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${originX}px ${originY}px)`,
-              `circle(${maxRadius}px at ${originX}px ${originY}px)`,
-            ],
-          },
-          {
-            duration: 560,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            pseudoElement: '::view-transition-new(root)',
-          }
-        );
-      });
+  const runWaveTransition = useCallback((nextMode) => {
+    if (nextMode === 'obsidian') {
+      delete document.documentElement.dataset.theme;
     } else {
-      applyTheme();
+      document.documentElement.dataset.theme = nextMode;
     }
+    setThemeMode(nextMode);
   }, []);
 
   const toggleBlueprintEffect = useCallback(
     (originX, originY, getCurrentCenter) => {
       clearTimeout(effectTimerRef.current);
       const nextMode = themeMode === 'blueprint' ? 'obsidian' : 'blueprint';
-      runWaveTransition(nextMode, originX, originY);
+      runWaveTransition(nextMode);
 
       if (nextMode === 'blueprint') {
         effectTimerRef.current = setTimeout(() => {
           const center = typeof getCurrentCenter === 'function' ? getCurrentCenter() : { x: originX, y: originY };
-          runWaveTransition('obsidian', center.x, center.y);
+          runWaveTransition('obsidian');
           window.dispatchEvent(
             new CustomEvent('portfolio:orb-pulse', {
               detail: { x: center.x, y: center.y, active: false },

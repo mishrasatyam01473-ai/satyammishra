@@ -23,30 +23,24 @@
 }
 
 :root[data-theme='blueprint'] {
-  --bg: #071323;
-  --surface: #0d1d34;
-  --surface-hover: #122745;
-  --border: rgba(56, 189, 248, 0.22);
-  --border-strong: rgba(56, 189, 248, 0.55);
-  --text: #eaf6ff;
-  --text-body: #b8d8f0;
-  --text-muted: #7aa3c7;
-  --coral: #38bdf8;
-  --coral-solid: #0284c7;
-  --gold: #5eead4;
-  --nav-bg: rgba(7, 19, 35, 0.9);
-  --chip-bg: rgba(56, 189, 248, 0.1);
-  --chip-border: rgba(56, 189, 248, 0.28);
-  --chip-text: #bae6fd;
-  --dock-hover-bg: rgba(56, 189, 248, 0.16);
-  --dock-hover-text: #ffffff;
-  --list-text: #c2e0f7;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+  --bg: #0b1523;
+  --surface: #111e31;
+  --surface-hover: #16263d;
+  --border: rgba(122, 180, 232, 0.16);
+  --border-strong: rgba(122, 180, 232, 0.36);
+  --text: #e6eff8;
+  --text-body: #b8cadb;
+  --text-muted: #7f9bb8;
+  --coral: #7ab4e8;
+  --coral-solid: #3d7cb8;
+  --gold: #8bd3c7;
+  --nav-bg: rgba(11, 21, 35, 0.9);
+  --chip-bg: rgba(122, 180, 232, 0.09);
+  --chip-border: rgba(122, 180, 232, 0.22);
+  --chip-text: #c2ddf5;
+  --dock-hover-bg: rgba(122, 180, 232, 0.14);
+  --dock-hover-text: #f0f6fc;
+  --list-text: #c2d4e6;
 }
 
 *,
@@ -62,6 +56,7 @@ html {
   background-color: var(--bg);
   color: var(--text);
   overflow-x: clip;
+  transition: background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1), color 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
@@ -72,6 +67,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  transition: background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1), color 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::selection {
@@ -244,6 +240,7 @@ section[id] {
     radial-gradient(ellipse 75% 420px at 50% 0%, rgba(240, 196, 138, 0.055), rgba(241, 106, 75, 0.02) 52%, transparent 100%),
     radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 100% 100%, 28px 28px;
+  transition: background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1), color 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .main-content {
@@ -1158,13 +1155,64 @@ html.js-reveal .reveal-section:not(.is-visible) {
    Draggable Circular Wave Orb & Blueprint / Daylight Modes
    ========================================================================== */
 
-.app-shell.mode-blueprint {
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-    linear-gradient(rgba(56, 189, 248, 0.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.11) 1px, transparent 1px);
-  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(122, 180, 232, 0.14), transparent 65%),
+    radial-gradient(circle at 80% 80%, rgba(139, 211, 199, 0.08), transparent 55%),
+    linear-gradient(rgba(122, 180, 232, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 180, 232, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell.mode-blueprint::before {
+  opacity: 1;
+}
+
+.hero-headline,
+.hero-serif,
+.hero-bio,
+.section-heading,
+.exp-date,
+.exp-role,
+.exp-company,
+.edu-inst,
+.exp-summary,
+.repo-title,
+.repo-summary,
+.mono-meta,
+.nav-link,
+.site-footer,
+.spec-label {
+  transition:
+    color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.top-nav nav,
+.repo-card,
+.tech-chip,
+.stack-pill,
+.social-pill,
+.bottom-dock,
+.cli-badge,
+.filter-capsule,
+.submit-btn,
+.modal-demo-btn,
+.repo-link-btn,
+.floating-orb-toast {
+  transition:
+    background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s ease;
 }
 
 .floating-orb-wrap {
@@ -1236,11 +1284,11 @@ html.js-reveal .reveal-section:not(.is-visible) {
 }
 
 .floating-orb.mode-blueprint {
-  border-color: #38bdf8;
-  color: #38bdf8;
+  border-color: #7ab4e8;
+  color: #7ab4e8;
   box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.5),
-    0 0 24px rgba(56, 189, 248, 0.35);
+    0 10px 28px rgba(0, 0, 0, 0.42),
+    0 0 22px rgba(122, 180, 232, 0.28);
 }
 
 .floating-orb.is-pulsing::after {

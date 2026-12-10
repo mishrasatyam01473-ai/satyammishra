@@ -64,21 +64,21 @@ export default function AmbientBackground() {
 
       const maxR = Math.hypot(width, height) * 0.72;
       waves.push(
-        { x: originX, y: originY, r: 12, maxR, speed: 9.5, alpha: 0.78, color: '241, 106, 75' },
-        { x: originX, y: originY, r: 2, maxR: maxR * 0.85, speed: 6.5, alpha: 0.72, color: '240, 196, 138' }
+        { x: originX, y: originY, r: 14, maxR, speed: 5.4, alpha: 0.42, color: '122, 180, 232' },
+        { x: originX, y: originY, r: 4, maxR: maxR * 0.85, speed: 3.9, alpha: 0.34, color: '139, 211, 199' }
       );
 
-      for (let i = 0; i < 26; i += 1) {
-        const angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.22;
-        const speed = 1.6 + Math.random() * 4.2;
+      for (let i = 0; i < 18; i += 1) {
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.25;
+        const speed = 1.0 + Math.random() * 2.4;
         sparks.push({
           x: originX,
           y: originY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1,
-          decay: 0.016 + Math.random() * 0.014,
-          size: 1.3 + Math.random() * 2.1,
+          decay: 0.012 + Math.random() * 0.01,
+          size: 1.2 + Math.random() * 1.6,
           warm: i % 2 === 0,
         });
       }

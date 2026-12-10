@@ -150,7 +150,7 @@ export default function FloatingOrb({ themeMode = 'obsidian', onToggleEffect }) 
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
         aria-pressed={themeMode === 'blueprint'}
-        aria-label="Drag anywhere or click for 5-second soothing blue wave"
+        aria-label="Drag anywhere or click for 10-second soothing blue wave"
       >
         <svg className="floating-orb-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.35" strokeDasharray="3 2.5" />

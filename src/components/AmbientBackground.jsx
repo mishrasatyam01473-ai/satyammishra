@@ -41,7 +41,8 @@ export default function AmbientBackground() {
     window.addEventListener('mousemove', handleMove, { passive: true });
     window.addEventListener('resize', applySize);
 
-    let auroraMode = false;
+    let auroraTarget = 0;
+    let auroraBlend = 0;
     const waves = [];
     const sparks = [];
 
@@ -60,7 +61,7 @@ export default function AmbientBackground() {
       const detail = e.detail || {};
       const originX = typeof detail.x === 'number' ? detail.x : width * 0.5;
       const originY = typeof detail.y === 'number' ? detail.y : height * 0.5;
-      auroraMode = Boolean(detail.active);
+      auroraTarget = detail.active ? 1 : 0;
 
       const maxR = Math.hypot(width, height) * 0.72;
       waves.push(
@@ -100,10 +101,23 @@ export default function AmbientBackground() {
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const glowRadius = auroraMode ? 520 : 420;
+      auroraBlend += (auroraTarget - auroraBlend) * 0.04;
+      if (Math.abs(auroraTarget - auroraBlend) < 0.002) {
+        auroraBlend = auroraTarget;
+      }
+
+      const glowRadius = 420 + auroraBlend * 110;
       const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, glowRadius);
-      glow.addColorStop(0, auroraMode ? 'rgba(241, 106, 75, 0.09)' : 'rgba(240, 196, 138, 0.048)');
-      glow.addColorStop(0.55, auroraMode ? 'rgba(240, 196, 138, 0.045)' : 'rgba(241, 106, 75, 0.02)');
+      if (auroraBlend > 0.02) {
+        const r = Math.round(240 + (122 - 240) * auroraBlend);
+        const g = Math.round(196 + (180 - 196) * auroraBlend);
+        const b = Math.round(138 + (232 - 138) * auroraBlend);
+        glow.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${0.048 + auroraBlend * 0.032})`);
+        glow.addColorStop(0.55, `rgba(139, 211, 199, ${0.02 + auroraBlend * 0.022})`);
+      } else {
+        glow.addColorStop(0, 'rgba(240, 196, 138, 0.048)');
+        glow.addColorStop(0.55, 'rgba(241, 106, 75, 0.02)');
+      }
       glow.addColorStop(1, 'rgba(20, 21, 25, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -125,22 +139,27 @@ export default function AmbientBackground() {
         }
 
         ctx.beginPath();
-        ctx.arc(d.x, d.y, auroraMode ? d.r * 1.25 : d.r, 0, Math.PI * 2);
-        const dotAlpha = auroraMode ? Math.min(0.75, d.alpha * 1.55) : d.alpha;
-        ctx.fillStyle = d.warm
-          ? `rgba(240, 196, 138, ${dotAlpha})`
-          : `rgba(238, 242, 244, ${dotAlpha * 0.8})`;
+        ctx.arc(d.x, d.y, d.r * (1 + auroraBlend * 0.22), 0, Math.PI * 2);
+        const dotAlpha = Math.min(0.68, d.alpha * (1 + auroraBlend * 0.45));
+        if (d.warm) {
+          const r = Math.round(240 + (122 - 240) * auroraBlend);
+          const g = Math.round(196 + (180 - 196) * auroraBlend);
+          const b = Math.round(138 + (232 - 138) * auroraBlend);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${dotAlpha})`;
+        } else {
+          ctx.fillStyle = `rgba(238, 242, 244, ${dotAlpha * 0.8})`;
+        }
         ctx.fill();
       }
 
-      if (auroraMode && !reduceMotion) {
+      if (auroraBlend > 0.02 && !reduceMotion) {
         ctx.lineWidth = 0.7;
         for (let i = 0; i < dots.length; i += 1) {
           for (let j = i + 1; j < dots.length; j += 1) {
             const dist = Math.hypot(dots[i].x - dots[j].x, dots[i].y - dots[j].y);
             if (dist < 118) {
-              const lineAlpha = (1 - dist / 118) * 0.19;
-              ctx.strokeStyle = `rgba(240, 196, 138, ${lineAlpha})`;
+              const lineAlpha = (1 - dist / 118) * 0.16 * auroraBlend;
+              ctx.strokeStyle = `rgba(122, 180, 232, ${lineAlpha})`;
               ctx.beginPath();
               ctx.moveTo(dots[i].x, dots[i].y);
               ctx.lineTo(dots[j].x, dots[j].y);

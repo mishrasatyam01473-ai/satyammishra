@@ -56,7 +56,7 @@ html {
   background-color: var(--bg);
   color: var(--text);
   overflow-x: clip;
-  transition: background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1), color 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1), color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
@@ -67,7 +67,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  transition: background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1), color 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1), color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::selection {
@@ -240,7 +240,7 @@ section[id] {
     radial-gradient(ellipse 75% 420px at 50% 0%, rgba(240, 196, 138, 0.055), rgba(241, 106, 75, 0.02) 52%, transparent 100%),
     radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 100% 100%, 28px 28px;
-  transition: background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1), color 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1), color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .main-content {
@@ -1168,7 +1168,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
     linear-gradient(rgba(122, 180, 232, 0.032) 1px, transparent 1px),
     linear-gradient(90deg, rgba(122, 180, 232, 0.032) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .app-shell.mode-blueprint::before {
@@ -1178,10 +1178,14 @@ html.js-reveal .reveal-section:not(.is-visible) {
 .hero-headline,
 .hero-serif,
 .hero-bio,
+.hero-arc-text,
+.section-header,
 .section-heading,
+.exp-row,
 .exp-date,
 .exp-role,
 .exp-company,
+.exp-sublist,
 .edu-inst,
 .exp-summary,
 .repo-title,
@@ -1189,10 +1193,13 @@ html.js-reveal .reveal-section:not(.is-visible) {
 .mono-meta,
 .nav-link,
 .site-footer,
-.spec-label {
+.spec-label,
+.project-detail-hero,
+.project-inline-link {
   transition:
-    color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    fill 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .top-nav nav,
@@ -1200,18 +1207,24 @@ html.js-reveal .reveal-section:not(.is-visible) {
 .tech-chip,
 .stack-pill,
 .social-pill,
+.social-icon-box,
+.filter-pill,
+.dock-item,
 .bottom-dock,
 .cli-badge,
 .filter-capsule,
+.avatar-ring,
+.scroll-progress-fill,
 .submit-btn,
 .modal-demo-btn,
+.modal-dialog,
 .repo-link-btn {
   transition:
-    background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.22s ease;
+    background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s ease;
 }
 
 .floating-orb-wrap {
@@ -1240,7 +1253,12 @@ html.js-reveal .reveal-section:not(.is-visible) {
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.38),
     0 0 18px rgba(240, 196, 138, 0.18);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  transition:
+    transform 0.22s ease,
+    background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .floating-orb:hover {

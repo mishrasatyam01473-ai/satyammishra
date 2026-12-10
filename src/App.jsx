@@ -25,7 +25,7 @@ import {
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
-const BLUEPRINT_DURATION_MS = 5000;
+const BLUEPRINT_DURATION_MS = 10000;
 
 function normalizePath(rawPath = '/') {
   const clean = rawPath.split('#')[0].split('?')[0].replace(/\/+$/, '');

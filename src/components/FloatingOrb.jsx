@@ -6,8 +6,7 @@ const DRAG_THRESHOLD_PX = 5;
 
 const MODE_LABELS = {
   obsidian: 'Obsidian Dark',
-  blueprint: 'Blueprint Grid',
-  paper: 'Studio Daylight',
+  blueprint: 'Blueprint Mode · 4s',
 };
 
 function clampPosition(x, y) {
@@ -21,10 +20,9 @@ function clampPosition(x, y) {
 }
 
 /**
- * Draggable circular orb button that sweeps a radial transition wave across the page
- * to cycle between Obsidian Dark, Blueprint Grid, and Studio Daylight atmospheres.
+ * Draggable circular orb button that sweeps a 4-second Blueprint wave effect across the page on click.
  */
-export default function FloatingOrb({ themeMode = 'obsidian', onCycleTheme }) {
+export default function FloatingOrb({ themeMode = 'obsidian', onToggleEffect }) {
   const buttonRef = useRef(null);
   const labelTimerRef = useRef(0);
   const dragRef = useRef({
@@ -69,17 +67,19 @@ export default function FloatingOrb({ themeMode = 'obsidian', onCycleTheme }) {
     clearTimeout(labelTimerRef.current);
     labelTimerRef.current = setTimeout(() => setShowLabel(false), 1600);
 
-    onTriggerOrCycle(cx, cy);
+    const nextMode = onToggleEffect?.(cx, cy, () => {
+      const cur = buttonRef.current;
+      if (!cur) return { x: cx, y: cy };
+      const r = cur.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
 
-    function onTriggerOrCycle(x, y) {
-      const nextMode = onCycleTheme?.(x, y);
-      window.dispatchEvent(
-        new CustomEvent('portfolio:orb-pulse', {
-          detail: { x, y, active: nextMode === 'blueprint' },
-        })
-      );
-    }
-  }, [onCycleTheme]);
+    window.dispatchEvent(
+      new CustomEvent('portfolio:orb-pulse', {
+        detail: { x: cx, y: cy, active: nextMode === 'blueprint' },
+      })
+    );
+  }, [onToggleEffect]);
 
   const handlePointerDown = (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -171,8 +171,9 @@ export default function FloatingOrb({ themeMode = 'obsidian', onCycleTheme }) {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
-        aria-label={`Drag anywhere or click to switch theme (current: ${MODE_LABELS[themeMode]})`}
-        title="Drag me anywhere · Click for circular wave theme shift"
+        aria-pressed={themeMode === 'blueprint'}
+        aria-label={`Drag anywhere or click for 4-second Blueprint wave effect (current: ${MODE_LABELS[themeMode] || 'Obsidian Dark'})`}
+        title="Drag me anywhere · Click for 4s Blueprint wave effect"
       >
         <svg className="floating-orb-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.35" strokeDasharray="3 2.5" />

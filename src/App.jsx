@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import AboutSection from './components/AboutSection';
 import AmbientBackground from './components/AmbientBackground';
@@ -26,7 +26,7 @@ import {
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
-const THEME_CYCLE = ['obsidian', 'blueprint', 'paper'];
+const BLUEPRINT_DURATION_MS = 4000;
 
 function normalizePath(rawPath = '/') {
   const clean = rawPath.split('#')[0].split('?')[0].replace(/\/+$/, '');
@@ -50,6 +50,7 @@ export default function App({ initialPath }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectQuery, setProjectQuery] = useState('');
   const [themeMode, setThemeMode] = useState('obsidian');
+  const effectTimerRef = useRef(0);
 
   const activeProject = getProjectFromPath(pathname);
 
@@ -152,48 +153,71 @@ export default function App({ initialPath }) {
       .map((offset) => slugged[(idx + offset) % slugged.length]);
   })();
 
-  const cycleTheme = useCallback(
-    (originX, originY) => {
-      const nextMode = THEME_CYCLE[(THEME_CYCLE.indexOf(themeMode) + 1) % THEME_CYCLE.length];
-      const applyTheme = () => {
-        if (nextMode === 'obsidian') {
-          delete document.documentElement.dataset.theme;
-        } else {
-          document.documentElement.dataset.theme = nextMode;
-        }
-        setThemeMode(nextMode);
-      };
-
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (typeof document.startViewTransition === 'function' && !reduceMotion) {
-        const x = typeof originX === 'number' ? originX : window.innerWidth - 40;
-        const y = typeof originY === 'number' ? originY : window.innerHeight - 108;
-        const maxRadius = Math.hypot(
-          Math.max(x, window.innerWidth - x),
-          Math.max(y, window.innerHeight - y)
-        );
-        const transition = document.startViewTransition(() => {
-          flushSync(applyTheme);
-        });
-        transition.ready.then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`],
-            },
-            {
-              duration: 560,
-              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-              pseudoElement: '::view-transition-new(root)',
-            }
-          );
-        });
+  const runWaveTransition = useCallback((nextMode, x, y) => {
+    const applyTheme = () => {
+      if (nextMode === 'obsidian') {
+        delete document.documentElement.dataset.theme;
       } else {
-        applyTheme();
+        document.documentElement.dataset.theme = nextMode;
       }
+      setThemeMode(nextMode);
+    };
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof document.startViewTransition === 'function' && !reduceMotion) {
+      const originX = typeof x === 'number' ? x : window.innerWidth - 40;
+      const originY = typeof y === 'number' ? y : window.innerHeight - 108;
+      const maxRadius = Math.hypot(
+        Math.max(originX, window.innerWidth - originX),
+        Math.max(originY, window.innerHeight - originY)
+      );
+      const transition = document.startViewTransition(() => {
+        flushSync(applyTheme);
+      });
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${originX}px ${originY}px)`,
+              `circle(${maxRadius}px at ${originX}px ${originY}px)`,
+            ],
+          },
+          {
+            duration: 560,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      });
+    } else {
+      applyTheme();
+    }
+  }, []);
+
+  const toggleBlueprintEffect = useCallback(
+    (originX, originY, getCurrentCenter) => {
+      clearTimeout(effectTimerRef.current);
+      const nextMode = themeMode === 'blueprint' ? 'obsidian' : 'blueprint';
+      runWaveTransition(nextMode, originX, originY);
+
+      if (nextMode === 'blueprint') {
+        effectTimerRef.current = setTimeout(() => {
+          const center = typeof getCurrentCenter === 'function' ? getCurrentCenter() : { x: originX, y: originY };
+          runWaveTransition('obsidian', center.x, center.y);
+          window.dispatchEvent(
+            new CustomEvent('portfolio:orb-pulse', {
+              detail: { x: center.x, y: center.y, active: false },
+            })
+          );
+        }, BLUEPRINT_DURATION_MS);
+      }
+
       return nextMode;
     },
-    [themeMode]
+    [runWaveTransition, themeMode]
   );
+
+  useEffect(() => () => clearTimeout(effectTimerRef.current), []);
 
   return (
     <div className={`app-shell mode-${themeMode}`}>
@@ -238,7 +262,7 @@ export default function App({ initialPath }) {
       </footer>
 
       <BottomDock profile={portfolioData.profile} onNavigate={navigate} />
-      <FloatingOrb themeMode={themeMode} onCycleTheme={cycleTheme} />
+      <FloatingOrb themeMode={themeMode} onToggleEffect={toggleBlueprintEffect} />
       <Suspense fallback={null}>
         <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       </Suspense>

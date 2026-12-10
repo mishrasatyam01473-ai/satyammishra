@@ -24,7 +24,7 @@ export default function BottomDock({ profile, onNavigate }) {
           className="dock-item"
           title="Open Resume PDF"
         >
-          resume pdf ↗
+          resume ↗
         </a>
         <a
           href={profile.socials.github}
@@ -32,7 +32,7 @@ export default function BottomDock({ profile, onNavigate }) {
           rel="noopener noreferrer"
           className="dock-item"
         >
-          github profile ↗
+          github ↗
         </a>
         <a
           href="/#contact"

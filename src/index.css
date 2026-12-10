@@ -1205,8 +1205,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
 .filter-capsule,
 .submit-btn,
 .modal-demo-btn,
-.repo-link-btn,
-.floating-orb-toast {
+.repo-link-btn {
   transition:
     background-color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 1.15s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1222,29 +1221,6 @@ html.js-reveal .reveal-section:not(.is-visible) {
   z-index: 65;
   width: 50px;
   height: 50px;
-}
-
-.floating-orb-toast {
-  position: absolute;
-  top: 50%;
-  right: calc(100% + 10px);
-  transform: translateY(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--nav-bg);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  white-space: nowrap;
-  pointer-events: none;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
-
-.floating-orb-wrap.label-right .floating-orb-toast {
-  left: calc(100% + 10px);
-  right: auto;
 }
 
 .floating-orb {

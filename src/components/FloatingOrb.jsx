@@ -4,11 +4,6 @@ const ORB_SIZE = 50;
 const EDGE_MARGIN = 14;
 const DRAG_THRESHOLD_PX = 5;
 
-const MODE_LABELS = {
-  obsidian: 'Obsidian Dark',
-  blueprint: 'Calm Twilight · 5s',
-};
-
 function clampPosition(x, y) {
   if (typeof window === 'undefined') return { x, y };
   const maxX = Math.max(EDGE_MARGIN, window.innerWidth - ORB_SIZE - EDGE_MARGIN);
@@ -20,11 +15,10 @@ function clampPosition(x, y) {
 }
 
 /**
- * Draggable circular orb button that sweeps a 4-second Blueprint wave effect across the page on click.
+ * Draggable circular orb button that blends a 5-second calm twilight blue effect on click.
  */
 export default function FloatingOrb({ themeMode = 'obsidian', onToggleEffect }) {
   const buttonRef = useRef(null);
-  const labelTimerRef = useRef(0);
   const dragRef = useRef({
     active: false,
     moved: false,
@@ -38,17 +32,13 @@ export default function FloatingOrb({ themeMode = 'obsidian', onToggleEffect }) 
   const [pos, setPos] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const [pulsing, setPulsing] = useState(false);
-  const [showLabel, setShowLabel] = useState(false);
 
   useEffect(() => {
     const onResize = () => {
       setPos((prev) => (prev ? clampPosition(prev.x, prev.y) : prev));
     };
     window.addEventListener('resize', onResize);
-    return () => {
-      window.removeEventListener('resize', onResize);
-      clearTimeout(labelTimerRef.current);
-    };
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   const triggerOrbEffect = useCallback(() => {
@@ -62,10 +52,7 @@ export default function FloatingOrb({ themeMode = 'obsidian', onToggleEffect }) 
     }
 
     setPulsing(true);
-    setShowLabel(true);
     setTimeout(() => setPulsing(false), 620);
-    clearTimeout(labelTimerRef.current);
-    labelTimerRef.current = setTimeout(() => setShowLabel(false), 1600);
 
     const nextMode = onToggleEffect?.(cx, cy, () => {
       const cur = buttonRef.current;
@@ -150,18 +137,9 @@ export default function FloatingOrb({ themeMode = 'obsidian', onToggleEffect }) 
   const positionStyle = pos
     ? { left: `${pos.x}px`, top: `${pos.y}px`, right: 'auto', bottom: 'auto' }
     : undefined;
-  const dockOnLeft = pos && typeof window !== 'undefined' && pos.x < window.innerWidth / 2;
 
   return (
-    <div
-      className={`floating-orb-wrap ${dockOnLeft ? 'label-right' : 'label-left'}`}
-      style={positionStyle}
-    >
-      {showLabel && (
-        <span className="floating-orb-toast" role="status" aria-live="polite">
-          {MODE_LABELS[themeMode] || 'Obsidian Dark'}
-        </span>
-      )}
+    <div className="floating-orb-wrap" style={positionStyle}>
       <button
         ref={buttonRef}
         type="button"
@@ -172,8 +150,7 @@ export default function FloatingOrb({ themeMode = 'obsidian', onToggleEffect }) 
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
         aria-pressed={themeMode === 'blueprint'}
-        aria-label={`Drag anywhere or click for 5-second soft blue theme blend (current: ${MODE_LABELS[themeMode] || 'Obsidian Dark'})`}
-        title="Drag me anywhere · Click for 5s soothing blue wave"
+        aria-label="Drag anywhere or click for 5-second soothing blue wave"
       >
         <svg className="floating-orb-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.35" strokeDasharray="3 2.5" />

@@ -2,10 +2,10 @@ export const portfolioData = {
   profile: {
     name: 'Satyam Mishra',
     handle: 'mishrasatyam01473-ai',
-    role: 'Full Stack Developer · React & Web Developer',
+    role: 'React & Full-Stack Developer · Mumbai',
     headlinePrefix: "Hi, I'm",
     headlineSerif: 'Satyam Mishra',
-    headlineSuffix: '— Full Stack Developer',
+    headlineSuffix: '— React & Full-Stack Developer',
     university: 'University of Mumbai',
     location: 'Mumbai, India',
     email: 'mishrasatyam01473@gmail.com',

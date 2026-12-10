@@ -4,7 +4,7 @@
  */
 export default function SkillsSection({ skills = [], onSelectSkill }) {
   return (
-    <section className="section-shell reveal-section">
+    <section id="skills" className="section-shell reveal-section">
       <div className="section-header">
         <h2 className="section-heading">Technical Skills</h2>
       </div>
@@ -12,7 +12,7 @@ export default function SkillsSection({ skills = [], onSelectSkill }) {
       <div className="editorial-rows">
         {skills.map((group) => (
           <div key={group.group} className="spec-row">
-            <h3 className="spec-label">{group.group}</h3>
+            <div className="spec-label">{group.group}</div>
             <div className="spec-pills">
               {(group.items || []).map((item) => (
                 <button

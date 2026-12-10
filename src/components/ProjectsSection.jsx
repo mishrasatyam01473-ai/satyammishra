@@ -94,7 +94,22 @@ export default function ProjectsSection({
                 onMouseMove={handleCardSpotlight}
               >
                 <div className="repo-card-top">
-                  <h3 className="repo-title">{project.title}</h3>
+                  <h3 className="repo-title">
+                    {project.slug ? (
+                      <a
+                        href={`/projects/${project.slug}`}
+                        onClick={(e) => {
+                          if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                          e.preventDefault();
+                          onNavigate(`/projects/${project.slug}`);
+                        }}
+                      >
+                        {project.title}
+                      </a>
+                    ) : (
+                      project.title
+                    )}
+                  </h3>
                   <span className="mono-meta">
                     {project.stars > 0 ? `★ ${project.stars} · ` : ''}
                     {project.language || 'Web'}
@@ -112,19 +127,6 @@ export default function ProjectsSection({
                 </div>
 
                 <div className="repo-actions">
-                  {project.slug && (
-                    <a
-                      href={`/projects/${project.slug}`}
-                      className="repo-link-btn"
-                      onClick={(e) => {
-                        if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                        e.preventDefault();
-                        onNavigate(`/projects/${project.slug}`);
-                      }}
-                    >
-                      details
-                    </a>
-                  )}
                   <button
                     type="button"
                     className="repo-link-btn"
@@ -139,7 +141,7 @@ export default function ProjectsSection({
                       rel="noopener noreferrer"
                       className="repo-link-btn"
                     >
-                      code ↗
+                      {project.repoName} ↗
                     </a>
                   )}
                   {liveUrl && (
@@ -149,7 +151,7 @@ export default function ProjectsSection({
                       rel="noopener noreferrer"
                       className="repo-link-btn accent"
                     >
-                      live ↗
+                      {project.title} live ↗
                     </a>
                   )}
                 </div>

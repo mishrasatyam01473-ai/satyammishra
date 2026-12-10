@@ -3,7 +3,7 @@
  */
 export default function EducationSection({ education = [] }) {
   return (
-    <section className="section-shell reveal-section">
+    <section id="education" className="section-shell reveal-section">
       <div className="section-header">
         <h2 className="section-heading">Education</h2>
       </div>
@@ -13,7 +13,7 @@ export default function EducationSection({ education = [] }) {
           <div key={item.degree} className="exp-row">
             <div className="exp-date">{item.period}</div>
             <div className="exp-body">
-              <h3 className="exp-role">{item.degree}</h3>
+              <div className="exp-role">{item.degree}</div>
               <p className="edu-inst">{item.institution}</p>
               {item.detail && <p className="exp-summary">{item.detail}</p>}
             </div>

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { BASE_URL, buildProjectDescription } from '../src/utils/seo.js';
+import { BASE_URL, buildProjectDescription, buildProjectTitle } from '../src/utils/seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -20,7 +20,7 @@ function escapeHtml(value) {
 
 function buildProjectHtml(template, project, appHtml) {
   const canonicalUrl = `${BASE_URL}/projects/${project.slug}`;
-  const title = `${project.title} — Satyam Mishra | Full Stack Developer`;
+  const title = buildProjectTitle(project);
   const description = buildProjectDescription(project);
 
   const breadcrumbSchema = {

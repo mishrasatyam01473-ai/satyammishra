@@ -626,6 +626,14 @@ html.js-reveal .reveal-section:not(.is-visible) {
   color: var(--text);
 }
 
+.repo-title a {
+  transition: color 0.18s ease;
+}
+
+.repo-title a:hover {
+  color: var(--gold);
+}
+
 .repo-summary {
   font-size: 0.88rem;
   color: var(--text-body);

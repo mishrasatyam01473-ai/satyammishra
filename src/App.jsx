@@ -12,7 +12,15 @@ import ProjectDetailPage from './components/ProjectDetailPage';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import { portfolioData } from './data/portfolio';
-import { BASE_URL, buildProjectDescription, HOME_DESCRIPTION, HOME_TITLE } from './utils/seo';
+import {
+  BASE_URL,
+  buildProjectDescription,
+  buildProjectTitle,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  OG_HOME_DESCRIPTION,
+  OG_HOME_TITLE,
+} from './utils/seo';
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
@@ -73,12 +81,13 @@ export default function App({ initialPath }) {
 
   // Keep client-side route metadata synchronized on SPA navigation
   useEffect(() => {
-    const pageTitle = activeProject
-      ? `${activeProject.title} — Satyam Mishra | Full Stack Developer`
-      : HOME_TITLE;
+    const pageTitle = activeProject ? buildProjectTitle(activeProject) : HOME_TITLE;
     const pageDescription = activeProject
       ? buildProjectDescription(activeProject)
       : HOME_DESCRIPTION;
+    const ogTitle = activeProject ? pageTitle : OG_HOME_TITLE;
+    const ogDescription = activeProject ? pageDescription : OG_HOME_DESCRIPTION;
+    const ogType = activeProject ? 'article' : 'website';
     const canonicalUrl = activeProject
       ? `${BASE_URL}/projects/${activeProject.slug}`
       : `${BASE_URL}/`;
@@ -86,11 +95,12 @@ export default function App({ initialPath }) {
     document.title = pageTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', pageDescription);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
+    document.querySelector('meta[property="og:type"]')?.setAttribute('content', ogType);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageTitle);
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', pageDescription);
-    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', pageTitle);
-    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', pageDescription);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', ogTitle);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', ogDescription);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', ogTitle);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', ogDescription);
   }, [activeProject]);
 
   // Progressive reveal on scroll: sections stay visible (opacity: 1) for crawlers and non-JS
@@ -173,7 +183,7 @@ export default function App({ initialPath }) {
       <footer className="site-footer">
         <div className="footer-inner">
           <span>
-            © <time dateTime="2026-12-07" suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
+            © <time dateTime="2026-12-10" suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
             {portfolioData.profile.name}
           </span>
           <span>{portfolioData.profile.location}</span>

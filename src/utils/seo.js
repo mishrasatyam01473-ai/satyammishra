@@ -2,9 +2,19 @@
  * Shared SEO metadata helpers used by both client runtime and SSR prerendering.
  */
 export const BASE_URL = 'https://mishrasatyam.vercel.app';
-export const HOME_TITLE = 'Satyam Mishra | Full Stack Developer & React Developer';
+export const HOME_TITLE = 'Satyam Mishra | React & Full-Stack Developer in Mumbai';
 export const HOME_DESCRIPTION =
   "Explore Satyam Mishra's portfolio — Full Stack Developer in Mumbai, Maharashtra specializing in React.js, JavaScript, Node.js, Express & MongoDB.";
+export const OG_HOME_TITLE = 'Satyam Mishra | React & Full-Stack Developer';
+export const OG_HOME_DESCRIPTION =
+  "Explore Satyam Mishra's portfolio, development projects, technical skills, and expertise in React.js, JavaScript, Node.js, Express.js, and MongoDB.";
+
+/**
+ * Generates a unique, non-repetitive page title for an individual project route.
+ */
+export function buildProjectTitle(project) {
+  return `${project.title} — Satyam Mishra | Portfolio`;
+}
 
 /**
  * Builds a concise project meta description capped at 156 characters without trailing punctuation artifacts.

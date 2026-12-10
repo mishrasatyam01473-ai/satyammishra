@@ -15,7 +15,7 @@ export default function BottomDock({ profile, onNavigate }) {
           top
         </a>
         <a href="/#projects" className="dock-item" onClick={(e) => handleNav(e, '/#projects')}>
-          projects
+          work
         </a>
         <a
           href="/Satyam_Mishra_Resume.pdf"
@@ -24,7 +24,7 @@ export default function BottomDock({ profile, onNavigate }) {
           className="dock-item"
           title="Open Resume PDF"
         >
-          resume ↗
+          resume pdf ↗
         </a>
         <a
           href={profile.socials.github}
@@ -32,14 +32,14 @@ export default function BottomDock({ profile, onNavigate }) {
           rel="noopener noreferrer"
           className="dock-item"
         >
-          github ↗
+          github profile ↗
         </a>
         <a
           href="/#contact"
           className="dock-item dock-accent"
           onClick={(e) => handleNav(e, '/#contact')}
         >
-          contact
+          get in touch
         </a>
       </div>
     </div>

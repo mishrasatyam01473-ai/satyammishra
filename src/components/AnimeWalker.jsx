@@ -7,12 +7,12 @@ const WAVE_AFTER_STILL_MS = 2300;
 function getMetrics() {
   const vw = window.innerWidth;
   if (vw <= 640) {
-    return { w: 46, h: 66, margin: 12, top: 58, bottom: 76 };
+    return { w: 46, h: 83, margin: 12, top: 58, bottom: 76 };
   }
   if (vw <= 1023) {
-    return { w: 52, h: 74, margin: 14, top: 64, bottom: 82 };
+    return { w: 52, h: 94, margin: 14, top: 64, bottom: 82 };
   }
-  return { w: 58, h: 82, margin: 18, top: 68, bottom: 84 };
+  return { w: 58, h: 105, margin: 18, top: 68, bottom: 84 };
 }
 
 function clampTarget(x, y, m = getMetrics()) {
@@ -24,10 +24,19 @@ function clampTarget(x, y, m = getMetrics()) {
   };
 }
 
-function pickRandomPoint() {
+function pickRandomPoint(awayFromX = null, awayFromY = null) {
   const m = getMetrics();
   const maxX = Math.max(m.margin, window.innerWidth - m.w - m.margin);
   const maxY = Math.max(m.top, window.innerHeight - m.h - m.bottom);
+
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const x = m.margin + Math.random() * Math.max(1, maxX - m.margin);
+    const y = m.top + Math.random() * Math.max(1, maxY - m.top);
+    if (awayFromX === null || Math.hypot(x - awayFromX, y - awayFromY) > 140) {
+      return { x, y };
+    }
+  }
+
   return {
     x: m.margin + Math.random() * Math.max(1, maxX - m.margin),
     y: m.top + Math.random() * Math.max(1, maxY - m.top),
@@ -35,8 +44,9 @@ function pickRandomPoint() {
 }
 
 /**
- * Miniature animated anime Satyam character that follows pointer/touch input with a
- * 2-second delay, adapts cleanly to mobile/tablet touch, and waves "Hii!" when stationary.
+ * Tall, lean anime Satyam character wearing a checkered shirt with folded sleeves,
+ * slim trousers, and sneakers. Follows pointer/touch input with a 2-second delay,
+ * waves "Hii!" when the cursor rests, and moves to a new spot on every screen click.
  */
 export default function AnimeWalker() {
   const wrapRef = useRef(null);
@@ -47,11 +57,11 @@ export default function AnimeWalker() {
     if (reduceMotion || !node) return undefined;
 
     const metrics = getMetrics();
-    const start = clampTarget(window.innerWidth * 0.16, window.innerHeight * 0.68, metrics);
+    const start = clampTarget(window.innerWidth * 0.16, window.innerHeight * 0.65, metrics);
     const state = {
       x: start.x,
       y: start.y,
-      tx: start.x + 70,
+      tx: start.x + 80,
       ty: start.y - 16,
       pauseUntil: 0,
       hasInteracted: false,
@@ -59,12 +69,12 @@ export default function AnimeWalker() {
       stillX: start.x,
       stillY: start.y,
       stillSince: performance.now(),
+      clickRushUntil: 0,
       walking: false,
       facingLeft: false,
       waving: false,
     };
 
-    /** Queue of pointer/finger positions released 2000ms after capture */
     const trail = [];
 
     node.style.transform = `translate3d(${start.x.toFixed(1)}px, ${start.y.toFixed(1)}px, 0)`;
@@ -72,8 +82,8 @@ export default function AnimeWalker() {
 
     const pickOffsetNearSpot = (px, py, isGreetingSpot = false) => {
       const m = getMetrics();
-      const spread = isGreetingSpot ? 34 : 52;
-      const offsetX = (px > window.innerWidth * 0.72 ? -1 : 1) * (m.w * 0.75 + Math.random() * spread);
+      const spread = isGreetingSpot ? 32 : 52;
+      const offsetX = (px > window.innerWidth * 0.72 ? -1 : 1) * (m.w * 0.78 + Math.random() * spread);
       const offsetY = (Math.random() - 0.5) * spread;
       return clampTarget(px - m.w / 2 + offsetX, py - m.h * 0.65 + offsetY, m);
     };
@@ -120,10 +130,30 @@ export default function AnimeWalker() {
     };
 
     let hopTimer = 0;
-    const onOrbPulse = () => {
+    const onScreenClick = (e) => {
+      const now = performance.now();
+      trail.length = 0;
+      state.hasInteracted = true;
+      state.pauseUntil = 0;
+      state.clickRushUntil = now + 2600;
+      state.stillX = e.clientX;
+      state.stillY = e.clientY;
+      state.stillSince = now;
+
+      if (state.waving) {
+        state.waving = false;
+        node.classList.remove('is-waving');
+      }
+
+      node.classList.remove('is-hopping');
+      void node.offsetWidth;
       node.classList.add('is-hopping');
       clearTimeout(hopTimer);
-      hopTimer = setTimeout(() => node.classList.remove('is-hopping'), 550);
+      hopTimer = setTimeout(() => node.classList.remove('is-hopping'), 520);
+
+      const next = pickRandomPoint(state.x, state.y);
+      state.tx = next.x;
+      state.ty = next.y;
     };
 
     const onResize = () => {
@@ -139,7 +169,7 @@ export default function AnimeWalker() {
     window.addEventListener('mousemove', onMouseMove, { passive: true });
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: true });
-    window.addEventListener('portfolio:orb-pulse', onOrbPulse);
+    window.addEventListener('click', onScreenClick);
     window.addEventListener('resize', onResize);
 
     let rafId = 0;
@@ -149,7 +179,7 @@ export default function AnimeWalker() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // Consume queued positions once they reach the 2-second delay threshold
+      // Consume queued pointer/touch spots once they reach the 2-second delay threshold
       let delayedTarget = null;
       while (trail.length > 0 && now - trail[0].at >= FOLLOW_DELAY_MS) {
         delayedTarget = trail.shift();
@@ -167,7 +197,7 @@ export default function AnimeWalker() {
 
       if (dist > 6) {
         if (now >= state.pauseUntil) {
-          const speed = state.hasInteracted ? 138 : 74;
+          const speed = now < state.clickRushUntil ? 210 : state.hasInteracted ? 142 : 78;
           const move = Math.min(dist, speed * dt);
           const vx = (dx / dist) * move;
           const vy = (dy / dist) * move;
@@ -207,7 +237,6 @@ export default function AnimeWalker() {
           now - state.stillSince >= WAVE_AFTER_STILL_MS;
 
         if (userKeptStill) {
-          // Turn toward user's stationary cursor/touch spot and greet with "Hii!"
           const faceTowardCursor = state.stillX < state.x + getMetrics().w / 2;
           if (faceTowardCursor !== state.facingLeft) {
             state.facingLeft = faceTowardCursor;
@@ -224,7 +253,6 @@ export default function AnimeWalker() {
         }
       }
 
-      // Keep speech bubble safely inside viewport left/right edges
       node.classList.toggle('bubble-left', state.x > window.innerWidth - 110);
       node.classList.toggle('bubble-right', state.x < 46);
       node.style.transform = `translate3d(${state.x.toFixed(1)}px, ${state.y.toFixed(1)}px, 0)`;
@@ -240,7 +268,7 @@ export default function AnimeWalker() {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchmove', onTouchMove);
-      window.removeEventListener('portfolio:orb-pulse', onOrbPulse);
+      window.removeEventListener('click', onScreenClick);
       window.removeEventListener('resize', onResize);
     };
   }, []);
@@ -249,93 +277,110 @@ export default function AnimeWalker() {
     <div ref={wrapRef} className="anime-walker" aria-hidden="true">
       <div className="walker-bubble">Hii! 👋</div>
       <div className="anime-walker-sprite">
-        <svg viewBox="0 0 80 112" fill="none" className="anime-walker-svg">
+        <svg viewBox="0 0 84 152" fill="none" className="anime-walker-svg">
           <defs>
-            <pattern id="satyamCheckShirt" width="6" height="6" patternUnits="userSpaceOnUse">
-              <rect width="6" height="6" fill="#ede7dc" />
-              <path d="M 6 0 L 0 0 0 6" stroke="#3c3532" strokeWidth="0.7" fill="none" opacity="0.65" />
+            <pattern id="satyamCheckShirt" width="5.5" height="5.5" patternUnits="userSpaceOnUse">
+              <rect width="5.5" height="5.5" fill="#ede7dc" />
+              <path d="M 5.5 0 L 0 0 0 5.5" stroke="#3c3532" strokeWidth="0.65" fill="none" opacity="0.65" />
             </pattern>
           </defs>
 
-          <ellipse className="walker-shadow" cx="40" cy="105" rx="18" ry="4" fill="rgba(0,0,0,0.42)" />
+          <ellipse className="walker-shadow" cx="42" cy="145" rx="16" ry="3.8" fill="rgba(0,0,0,0.42)" />
 
-          {/* Back Arm */}
+          {/* Back Arm: Folded shirt sleeve to elbow + bare forearm */}
           <g className="walker-arm walker-arm-back">
-            <path d="M 28 54 L 19 72" stroke="url(#satyamCheckShirt)" strokeWidth="7" strokeLinecap="round" />
-            <circle cx="18.5" cy="73.5" r="3.4" fill="#d5956c" />
+            <path d="M 30 55 L 23 68" stroke="url(#satyamCheckShirt)" strokeWidth="6.2" strokeLinecap="round" />
+            <path d="M 20.5 66.5 L 25.5 69" stroke="#f5efe6" strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M 20.5 66.5 L 25.5 69" stroke="#3c3532" strokeWidth="0.7" strokeLinecap="round" />
+            <path d="M 23 69.5 L 18.5 83" stroke="#d5956c" strokeWidth="4.4" strokeLinecap="round" />
+            <circle cx="18.2" cy="84" r="2.7" fill="#d5956c" />
           </g>
 
-          {/* Back Leg */}
+          {/* Back Leg: Tall slim trousers + detailed sneaker */}
           <g className="walker-leg walker-leg-back">
-            <path d="M 35 79 L 33 98" stroke="#1e222b" strokeWidth="7.5" strokeLinecap="round" />
-            <ellipse cx="34.5" cy="100" rx="5.5" ry="3.2" fill="#e8e4dc" />
-            <path d="M 30 100 H 39" stroke="#e8836b" strokeWidth="1.4" strokeLinecap="round" />
+            <path d="M 37.5 89 L 35.5 135" stroke="#1b1f29" strokeWidth="7.2" strokeLinecap="round" />
+            {/* Sneaker */}
+            <path d="M 31 134 C 31 131.5 38 131.5 40 134 L 44.5 137 C 46 138 45.5 140.5 44 140.5 H 31.5 Z" fill="#2a3140" />
+            <rect x="30.8" y="139.2" width="15" height="2.8" rx="1.4" fill="#ebe7de" />
+            <path d="M 35 135.8 L 38.5 137.4" stroke="#e8836b" strokeWidth="1.2" strokeLinecap="round" />
           </g>
 
-          {/* Torso - Checkered Shirt */}
-          <path d="M 28 50 Q 40 47 52 50 L 53 80 Q 40 82 27 80 Z" fill="url(#satyamCheckShirt)" stroke="#3c3532" strokeWidth="1" />
-          <path d="M 34 50 L 40 58 L 46 50" fill="#d5956c" stroke="#3c3532" strokeWidth="0.9" />
-          <path d="M 32 50 L 38 56 L 34 58 Z" fill="#f2ede4" stroke="#3c3532" strokeWidth="0.8" />
-          <path d="M 48 50 L 42 56 L 46 58 Z" fill="#f2ede4" stroke="#3c3532" strokeWidth="0.8" />
-          <line x1="40" y1="58" x2="40" y2="80" stroke="#3c3532" strokeWidth="0.8" opacity="0.55" />
+          {/* Lean Tapered Torso: Checkered shirt + open collar */}
+          <path d="M 30 51 Q 42 48.5 54 51 L 51.5 89 Q 42 90.5 32.5 89 Z" fill="url(#satyamCheckShirt)" stroke="#3c3532" strokeWidth="0.95" />
+          <path d="M 36.5 51 L 42 58.5 L 47.5 51" fill="#d5956c" stroke="#3c3532" strokeWidth="0.8" />
+          <path d="M 34.5 51 L 40 56.5 L 36.5 58.5 Z" fill="#f3eee5" stroke="#3c3532" strokeWidth="0.75" />
+          <path d="M 49.5 51 L 44 56.5 L 47.5 58.5 Z" fill="#f3eee5" stroke="#3c3532" strokeWidth="0.75" />
+          <line x1="42" y1="58.5" x2="42" y2="89" stroke="#3c3532" strokeWidth="0.7" opacity="0.5" />
+          <circle cx="42" cy="66" r="0.9" fill="#5e544e" />
+          <circle cx="42" cy="74" r="0.9" fill="#5e544e" />
+          <circle cx="42" cy="82" r="0.9" fill="#5e544e" />
 
-          {/* Front Leg */}
+          {/* Slim Waistband & Belt */}
+          <rect x="32.3" y="87" width="19.4" height="3.2" rx="1" fill="#24201f" />
+          <rect x="40.2" y="87.2" width="3.6" height="2.8" rx="0.6" fill="#d8b37b" />
+
+          {/* Front Leg: Tall slim trousers + detailed sneaker */}
           <g className="walker-leg walker-leg-front">
-            <path d="M 45 79 L 47 98" stroke="#252a36" strokeWidth="7.5" strokeLinecap="round" />
-            <ellipse cx="48.5" cy="100" rx="5.5" ry="3.2" fill="#f3efe8" />
-            <path d="M 44 100 H 53" stroke="#e8836b" strokeWidth="1.4" strokeLinecap="round" />
+            <path d="M 46.5 89 L 48.5 135" stroke="#232836" strokeWidth="7.4" strokeLinecap="round" />
+            {/* Sneaker */}
+            <path d="M 44 134 C 44 131.5 51 131.5 53 134 L 58 137 C 59.5 138 59 140.5 57.5 140.5 H 44.5 Z" fill="#323a4c" />
+            <rect x="43.8" y="139.2" width="15.4" height="2.8" rx="1.4" fill="#f4f0e8" />
+            <path d="M 48 135.8 L 51.8 137.4" stroke="#e8836b" strokeWidth="1.3" strokeLinecap="round" />
           </g>
 
-          {/* Front Arm */}
+          {/* Front Arm: Folded shirt sleeve to elbow + bare forearm */}
           <g className="walker-arm walker-arm-front">
-            <path d="M 52 54 L 61 72" stroke="url(#satyamCheckShirt)" strokeWidth="7" strokeLinecap="round" />
-            <circle cx="61.5" cy="73.5" r="3.4" fill="#d5956c" />
+            <path d="M 54 55 L 61 68" stroke="url(#satyamCheckShirt)" strokeWidth="6.2" strokeLinecap="round" />
+            <path d="M 58.5 69 L 63.5 66.5" stroke="#f5efe6" strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M 58.5 69 L 63.5 66.5" stroke="#3c3532" strokeWidth="0.7" strokeLinecap="round" />
+            <path d="M 61 69.5 L 65.5 83" stroke="#d5956c" strokeWidth="4.4" strokeLinecap="round" />
+            <circle cx="65.8" cy="84" r="2.7" fill="#d5956c" />
           </g>
 
-          {/* Neck */}
-          <rect x="36" y="43" width="8" height="8" rx="3" fill="#c9875e" />
+          {/* Lean Neck */}
+          <rect x="38.5" y="43.5" width="7" height="8.5" rx="3" fill="#c9875e" />
 
           {/* Head + Anime Likeness */}
           <g className="walker-head">
             <path
-              d="M 19 30 C 16 14 27 4 40 5 C 53 4 64 14 61 30 C 62 37 59 42 55 43 L 25 43 C 21 42 18 37 19 30 Z"
+              d="M 22 29 C 19 14 29 5 42 6 C 55 5 65 14 62 29 C 63 36 60 41 56 42 L 28 42 C 24 41 21 36 22 29 Z"
               fill="#191617"
             />
-            <ellipse cx="22.5" cy="31" rx="2.8" ry="4" fill="#cb8a62" />
-            <ellipse cx="57.5" cy="31" rx="2.8" ry="4" fill="#cb8a62" />
+            <ellipse cx="25.5" cy="30" rx="2.5" ry="3.8" fill="#cb8a62" />
+            <ellipse cx="58.5" cy="30" rx="2.5" ry="3.8" fill="#cb8a62" />
             <path
-              d="M 23 24 C 23 15 30 11 40 11 C 50 11 57 15 57 24 C 57 36 50 45 40 46 C 30 45 23 36 23 24 Z"
+              d="M 26 24 C 26 15.5 32.5 11.5 42 11.5 C 51.5 11.5 58 15.5 58 24 C 58 35.5 51.5 44.5 42 45.5 C 32.5 44.5 26 35.5 26 24 Z"
               fill="#d8986f"
             />
             <path
-              d="M 26 36 C 28 43 34 46 40 46 C 46 46 52 43 54 36 C 51 41 46 43.5 40 43.5 C 34 43.5 29 41 26 36 Z"
+              d="M 29 35.5 C 31 42 36 45.5 42 45.5 C 48 45.5 53 42 55 35.5 C 52 40.5 47.5 43 42 43 C 36.5 43 32 40.5 29 35.5 Z"
               fill="#2a2220"
               opacity="0.7"
             />
-            <path d="M 27.5 23.5 Q 32 21.5 35.8 23.2" stroke="#1e1918" strokeWidth="1.9" strokeLinecap="round" />
-            <path d="M 44.2 23.2 Q 48 21.5 52.5 23.5" stroke="#1e1918" strokeWidth="1.9" strokeLinecap="round" />
+            <path d="M 30 23.2 Q 34.5 21.4 38 23" stroke="#1e1918" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M 46 23 Q 49.5 21.4 54 23.2" stroke="#1e1918" strokeWidth="1.8" strokeLinecap="round" />
 
             <g className="walker-eyes">
-              <ellipse cx="32" cy="28" rx="3.4" ry="3.8" fill="#ffffff" />
-              <circle cx="32.4" cy="28.2" r="2.3" fill="#231917" />
-              <circle cx="31.5" cy="27" r="0.9" fill="#ffffff" />
+              <ellipse cx="34.5" cy="27.8" rx="3.2" ry="3.6" fill="#ffffff" />
+              <circle cx="34.9" cy="28" r="2.1" fill="#231917" />
+              <circle cx="34" cy="26.8" r="0.85" fill="#ffffff" />
 
-              <ellipse cx="48" cy="28" rx="3.4" ry="3.8" fill="#ffffff" />
-              <circle cx="48.4" cy="28.2" r="2.3" fill="#231917" />
-              <circle cx="47.5" cy="27" r="0.9" fill="#ffffff" />
+              <ellipse cx="49.5" cy="27.8" rx="3.2" ry="3.6" fill="#ffffff" />
+              <circle cx="49.9" cy="28" r="2.1" fill="#231917" />
+              <circle cx="49" cy="26.8" r="0.85" fill="#ffffff" />
             </g>
 
-            <path d="M 40 28.5 L 39 33 L 41.2 33.4" stroke="#b9754f" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 33.5 35.6 Q 40 34 46.5 35.6" stroke="#1e1918" strokeWidth="1.8" strokeLinecap="round" />
-            <path d="M 35 37.5 Q 40 41 45 37.5 Z" fill="#f7f4ef" stroke="#9e5a42" strokeWidth="0.7" />
-            <ellipse cx="40" cy="42.3" rx="2.2" ry="1.1" fill="#211b19" />
+            <path d="M 42 28.2 L 41 32.6 L 43.2 33" stroke="#b9754f" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 36 35.2 Q 42 33.7 48 35.2" stroke="#1e1918" strokeWidth="1.7" strokeLinecap="round" />
+            <path d="M 37.4 37.2 Q 42 40.4 46.6 37.2 Z" fill="#f7f4ef" stroke="#9e5a42" strokeWidth="0.65" />
+            <ellipse cx="42" cy="41.8" rx="2" ry="1" fill="#211b19" />
 
             <path
-              d="M 18 26 C 17 12 27 4 38 6 C 41 3 56 4 62 20 C 60 15 53 12 46 14 C 41 16 39 19 37 14 C 31 13 24 17 22 26 Z"
+              d="M 21 25.5 C 20 12 29.5 5 40 6.5 C 43 3.5 57 4.5 63 19.5 C 61 15 54.5 12.2 48 14.2 C 43 16 41 19 39 14.2 C 33 13.2 26.5 17 25 25.5 Z"
               fill="#1e1a1b"
             />
-            <path d="M 27 8 C 32 6 37 8 39 13" stroke="#3b3332" strokeWidth="1.3" strokeLinecap="round" />
-            <path d="M 45 7 C 51 8 56 12 58 18" stroke="#3b3332" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M 29.5 8.5 C 34 6.5 39 8.5 41 13" stroke="#3b3332" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M 47 7.5 C 52.5 8.5 57 12.2 59 17.5" stroke="#3b3332" strokeWidth="1.15" strokeLinecap="round" />
           </g>
         </svg>
       </div>

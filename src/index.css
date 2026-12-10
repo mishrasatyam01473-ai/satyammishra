@@ -1329,7 +1329,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
   top: 0;
   left: 0;
   width: 58px;
-  height: 82px;
+  height: 105px;
   z-index: 45;
   pointer-events: none;
   will-change: transform;
@@ -1389,14 +1389,14 @@ html.js-reveal .reveal-section:not(.is-visible) {
 @media (max-width: 1023px) {
   .anime-walker {
     width: 52px;
-    height: 74px;
+    height: 94px;
   }
 }
 
 @media (max-width: 640px) {
   .anime-walker {
     width: 46px;
-    height: 66px;
+    height: 83px;
   }
 
   .walker-bubble {
@@ -1436,7 +1436,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
 }
 
 .anime-walker.is-idle .walker-head {
-  transform-origin: 40px 44px;
+  transform-origin: 42px 44px;
   animation: walkerHeadBreath 2.6s ease-in-out infinite alternate;
 }
 
@@ -1445,24 +1445,24 @@ html.js-reveal .reveal-section:not(.is-visible) {
 }
 
 .walker-eyes {
-  transform-origin: 40px 28px;
+  transform-origin: 42px 27.8px;
   animation: walkerBlink 4.6s ease-in-out infinite;
 }
 
 .walker-leg-front {
-  transform-origin: 45px 79px;
+  transform-origin: 46.5px 89px;
 }
 
 .walker-leg-back {
-  transform-origin: 35px 79px;
+  transform-origin: 37.5px 89px;
 }
 
 .walker-arm-front {
-  transform-origin: 52px 54px;
+  transform-origin: 54px 55px;
 }
 
 .walker-arm-back {
-  transform-origin: 28px 54px;
+  transform-origin: 30px 55px;
 }
 
 .anime-walker.is-walking .walker-leg-front {

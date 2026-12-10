@@ -10,9 +10,64 @@
   --coral: #e8836b;
   --coral-solid: #c95d45;
   --gold: #e6c38e;
+  --nav-bg: rgba(24, 26, 32, 0.88);
+  --chip-bg: rgba(237, 233, 224, 0.06);
+  --chip-border: rgba(237, 233, 224, 0.09);
+  --chip-text: #ddd8ce;
+  --dock-hover-bg: rgba(255, 255, 255, 0.08);
+  --dock-hover-text: #ffffff;
+  --list-text: #cfd2da;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root[data-theme='blueprint'] {
+  --bg: #071323;
+  --surface: #0d1d34;
+  --surface-hover: #122745;
+  --border: rgba(56, 189, 248, 0.22);
+  --border-strong: rgba(56, 189, 248, 0.55);
+  --text: #eaf6ff;
+  --text-body: #b8d8f0;
+  --text-muted: #7aa3c7;
+  --coral: #38bdf8;
+  --coral-solid: #0284c7;
+  --gold: #5eead4;
+  --nav-bg: rgba(7, 19, 35, 0.9);
+  --chip-bg: rgba(56, 189, 248, 0.1);
+  --chip-border: rgba(56, 189, 248, 0.28);
+  --chip-text: #bae6fd;
+  --dock-hover-bg: rgba(56, 189, 248, 0.16);
+  --dock-hover-text: #ffffff;
+  --list-text: #c2e0f7;
+}
+
+:root[data-theme='paper'] {
+  --bg: #f4efe6;
+  --surface: #fffdf8;
+  --surface-hover: #f9f3e7;
+  --border: rgba(20, 21, 25, 0.12);
+  --border-strong: rgba(194, 72, 44, 0.38);
+  --text: #16181f;
+  --text-body: #3d4049;
+  --text-muted: #656975;
+  --coral: #c2482c;
+  --coral-solid: #b53f24;
+  --gold: #8c5a18;
+  --nav-bg: rgba(255, 253, 248, 0.9);
+  --chip-bg: rgba(20, 21, 25, 0.05);
+  --chip-border: rgba(20, 21, 25, 0.14);
+  --chip-text: #2c2f38;
+  --dock-hover-bg: rgba(20, 21, 25, 0.07);
+  --dock-hover-text: #141519;
+  --list-text: #343741;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 *,
@@ -175,7 +230,7 @@ button {
   gap: clamp(20px, 4vw, 38px);
   padding: 9px 22px;
   border-radius: 999px;
-  background: rgba(24, 26, 32, 0.88);
+  background: var(--nav-bg);
   border: 1px solid var(--border);
   backdrop-filter: blur(12px);
   pointer-events: auto;
@@ -652,9 +707,9 @@ html.js-reveal .reveal-section:not(.is-visible) {
   font-size: 0.71rem;
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(237, 233, 224, 0.06);
-  border: 1px solid rgba(237, 233, 224, 0.09);
-  color: #ddd8ce;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  color: var(--chip-text);
 }
 
 .repo-actions {
@@ -927,7 +982,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #cfd2da;
+  color: var(--list-text);
   font-size: 0.88rem;
 }
 
@@ -980,7 +1035,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
   gap: 4px;
   padding: 6px 8px;
   border-radius: 999px;
-  background: rgba(24, 26, 32, 0.9);
+  background: var(--nav-bg);
   border: 1px solid var(--border-strong);
   backdrop-filter: blur(12px);
 }
@@ -994,8 +1049,8 @@ html.js-reveal .reveal-section:not(.is-visible) {
 }
 
 .dock-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  background: var(--dock-hover-bg);
+  color: var(--dock-hover-text);
 }
 
 .dock-accent {
@@ -1121,25 +1176,70 @@ html.js-reveal .reveal-section:not(.is-visible) {
 }
 
 /* ==========================================================================
-   Draggable Aura Orb & Constellation Effect
+   Draggable Circular Wave Orb & Blueprint / Daylight Modes
    ========================================================================== */
 
-.app-shell.is-aurora {
+.app-shell.mode-blueprint {
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(241, 106, 75, 0.08), transparent 46%),
-    radial-gradient(circle at 82% 72%, rgba(240, 196, 138, 0.08), transparent 50%);
+    linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(56, 189, 248, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
 }
 
-.floating-orb {
+.app-shell.mode-paper {
+  background-image: radial-gradient(rgba(20, 21, 25, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.app-shell.mode-paper .ambient-canvas {
+  opacity: 0.35;
+}
+
+.app-shell.mode-paper .repo-card {
+  box-shadow: 0 10px 26px -18px rgba(20, 21, 25, 0.22);
+}
+
+.floating-orb-wrap {
   position: fixed;
   right: 26px;
   bottom: 84px;
   z-index: 65;
   width: 50px;
   height: 50px;
+}
+
+.floating-orb-toast {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--nav-bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.floating-orb-wrap.label-right .floating-orb-toast {
+  left: calc(100% + 10px);
+  right: auto;
+}
+
+.floating-orb {
+  position: relative;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  border: 1px solid rgba(240, 196, 138, 0.36);
-  background: radial-gradient(circle at 35% 30%, rgba(240, 196, 138, 0.22), rgba(24, 26, 32, 0.94) 68%);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
   color: var(--gold);
   display: inline-flex;
   align-items: center;
@@ -1148,16 +1248,17 @@ html.js-reveal .reveal-section:not(.is-visible) {
   touch-action: none;
   user-select: none;
   box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.48),
-    0 0 18px rgba(240, 196, 138, 0.16);
+    0 10px 26px rgba(0, 0, 0, 0.38),
+    0 0 18px rgba(240, 196, 138, 0.18);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
 .floating-orb:hover {
   transform: scale(1.07);
   border-color: var(--coral);
+  color: var(--coral);
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.56),
+    0 12px 30px rgba(0, 0, 0, 0.44),
     0 0 24px rgba(241, 106, 75, 0.28);
 }
 
@@ -1168,13 +1269,20 @@ html.js-reveal .reveal-section:not(.is-visible) {
   transition: none;
 }
 
-.floating-orb.is-aurora {
-  color: var(--coral);
-  border-color: var(--coral);
-  background: radial-gradient(circle at 35% 30%, rgba(241, 106, 75, 0.28), rgba(24, 26, 32, 0.95) 68%);
+.floating-orb.mode-blueprint {
+  border-color: #38bdf8;
+  color: #38bdf8;
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.52),
-    0 0 28px rgba(241, 106, 75, 0.36);
+    0 10px 28px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(56, 189, 248, 0.35);
+}
+
+.floating-orb.mode-paper {
+  border-color: #c2482c;
+  color: #c2482c;
+  box-shadow:
+    0 10px 26px rgba(20, 21, 25, 0.16),
+    0 0 16px rgba(194, 72, 44, 0.2);
 }
 
 .floating-orb.is-pulsing::after {
@@ -1182,8 +1290,8 @@ html.js-reveal .reveal-section:not(.is-visible) {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 1.5px solid var(--gold);
-  animation: orbRingRipple 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  border: 1.5px solid var(--coral);
+  animation: orbRingRipple 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   pointer-events: none;
 }
 
@@ -1191,10 +1299,6 @@ html.js-reveal .reveal-section:not(.is-visible) {
   width: 22px;
   height: 22px;
   animation: orbSlowSpin 14s linear infinite;
-}
-
-.floating-orb.is-aurora .floating-orb-icon {
-  animation-duration: 5s;
 }
 
 @keyframes orbSlowSpin {
@@ -1213,14 +1317,17 @@ html.js-reveal .reveal-section:not(.is-visible) {
   }
   100% {
     opacity: 0;
-    transform: scale(2.15);
+    transform: scale(2.2);
   }
 }
 
 @media (max-width: 640px) {
-  .floating-orb {
+  .floating-orb-wrap {
     right: 16px;
     bottom: 74px;
+  }
+
+  .floating-orb {
     width: 46px;
     height: 46px;
   }

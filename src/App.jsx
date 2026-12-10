@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import AboutSection from './components/AboutSection';
 import AmbientBackground from './components/AmbientBackground';
 import BottomDock from './components/BottomDock';
@@ -25,6 +26,7 @@ import {
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
+const THEME_CYCLE = ['obsidian', 'blueprint', 'paper'];
 
 function normalizePath(rawPath = '/') {
   const clean = rawPath.split('#')[0].split('?')[0].replace(/\/+$/, '');
@@ -47,7 +49,7 @@ export default function App({ initialPath }) {
   );
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectQuery, setProjectQuery] = useState('');
-  const [auroraActive, setAuroraActive] = useState(false);
+  const [themeMode, setThemeMode] = useState('obsidian');
 
   const activeProject = getProjectFromPath(pathname);
 
@@ -150,8 +152,51 @@ export default function App({ initialPath }) {
       .map((offset) => slugged[(idx + offset) % slugged.length]);
   })();
 
+  const cycleTheme = useCallback(
+    (originX, originY) => {
+      const nextMode = THEME_CYCLE[(THEME_CYCLE.indexOf(themeMode) + 1) % THEME_CYCLE.length];
+      const applyTheme = () => {
+        if (nextMode === 'obsidian') {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = nextMode;
+        }
+        setThemeMode(nextMode);
+      };
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof document.startViewTransition === 'function' && !reduceMotion) {
+        const x = typeof originX === 'number' ? originX : window.innerWidth - 40;
+        const y = typeof originY === 'number' ? originY : window.innerHeight - 108;
+        const maxRadius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+        const transition = document.startViewTransition(() => {
+          flushSync(applyTheme);
+        });
+        transition.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`],
+            },
+            {
+              duration: 560,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            }
+          );
+        });
+      } else {
+        applyTheme();
+      }
+      return nextMode;
+    },
+    [themeMode]
+  );
+
   return (
-    <div className={`app-shell ${auroraActive ? 'is-aurora' : ''}`}>
+    <div className={`app-shell mode-${themeMode}`}>
       <AmbientBackground />
       <IntroLoader />
       <Navbar isProjectPage={Boolean(activeProject)} onNavigate={navigate} />
@@ -193,7 +238,7 @@ export default function App({ initialPath }) {
       </footer>
 
       <BottomDock profile={portfolioData.profile} onNavigate={navigate} />
-      <FloatingOrb auroraActive={auroraActive} onTriggerEffect={setAuroraActive} />
+      <FloatingOrb themeMode={themeMode} onCycleTheme={cycleTheme} />
       <Suspense fallback={null}>
         <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       </Suspense>

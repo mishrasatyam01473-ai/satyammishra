@@ -1,30 +1,42 @@
 import { useEffect, useRef } from 'react';
 
-const CHAR_WIDTH = 58;
-const CHAR_HEIGHT = 82;
-const MARGIN = 18;
+const FOLLOW_DELAY_MS = 2000;
+const STILL_THRESHOLD_PX = 12;
+const WAVE_AFTER_STILL_MS = 2300;
 
-function clampTarget(x, y) {
-  const maxX = Math.max(MARGIN, window.innerWidth - CHAR_WIDTH - MARGIN);
-  const maxY = Math.max(MARGIN + 46, window.innerHeight - CHAR_HEIGHT - 74);
+function getMetrics() {
+  const vw = window.innerWidth;
+  if (vw <= 640) {
+    return { w: 46, h: 66, margin: 12, top: 58, bottom: 76 };
+  }
+  if (vw <= 1023) {
+    return { w: 52, h: 74, margin: 14, top: 64, bottom: 82 };
+  }
+  return { w: 58, h: 82, margin: 18, top: 68, bottom: 84 };
+}
+
+function clampTarget(x, y, m = getMetrics()) {
+  const maxX = Math.max(m.margin, window.innerWidth - m.w - m.margin);
+  const maxY = Math.max(m.top, window.innerHeight - m.h - m.bottom);
   return {
-    x: Math.min(Math.max(MARGIN, x), maxX),
-    y: Math.min(Math.max(MARGIN + 46, y), maxY),
+    x: Math.min(Math.max(m.margin, x), maxX),
+    y: Math.min(Math.max(m.top, y), maxY),
   };
 }
 
 function pickRandomPoint() {
-  const maxX = Math.max(MARGIN, window.innerWidth - CHAR_WIDTH - MARGIN);
-  const maxY = Math.max(MARGIN + 46, window.innerHeight - CHAR_HEIGHT - 74);
+  const m = getMetrics();
+  const maxX = Math.max(m.margin, window.innerWidth - m.w - m.margin);
+  const maxY = Math.max(m.top, window.innerHeight - m.h - m.bottom);
   return {
-    x: MARGIN + Math.random() * Math.max(1, maxX - MARGIN),
-    y: MARGIN + 46 + Math.random() * Math.max(1, maxY - (MARGIN + 46)),
+    x: m.margin + Math.random() * Math.max(1, maxX - m.margin),
+    y: m.top + Math.random() * Math.max(1, maxY - m.top),
   };
 }
 
 /**
- * Miniature animated anime character styled after Satyam's portrait avatar
- * that wanders across the viewport and playfully follows the user's cursor.
+ * Miniature animated anime Satyam character that follows pointer/touch input with a
+ * 2-second delay, adapts cleanly to mobile/tablet touch, and waves "Hii!" when stationary.
  */
 export default function AnimeWalker() {
   const wrapRef = useRef(null);
@@ -34,45 +46,77 @@ export default function AnimeWalker() {
     const node = wrapRef.current;
     if (reduceMotion || !node) return undefined;
 
-    const start = clampTarget(window.innerWidth * 0.16, window.innerHeight * 0.68);
+    const metrics = getMetrics();
+    const start = clampTarget(window.innerWidth * 0.16, window.innerHeight * 0.68, metrics);
     const state = {
       x: start.x,
       y: start.y,
-      tx: start.x + 90,
-      ty: start.y - 20,
+      tx: start.x + 70,
+      ty: start.y - 16,
       pauseUntil: 0,
-      lastMouseAt: 0,
-      mouseX: start.x,
-      mouseY: start.y,
+      hasInteracted: false,
+      lastSampleAt: 0,
+      stillX: start.x,
+      stillY: start.y,
+      stillSince: performance.now(),
       walking: false,
       facingLeft: false,
+      waving: false,
     };
+
+    /** Queue of pointer/finger positions released 2000ms after capture */
+    const trail = [];
 
     node.style.transform = `translate3d(${start.x.toFixed(1)}px, ${start.y.toFixed(1)}px, 0)`;
     node.classList.add('is-ready', 'is-idle');
 
-    const pickOffsetNearCursor = (mx, my) => {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 54 + Math.random() * 88;
-      return clampTarget(
-        mx - CHAR_WIDTH / 2 + Math.cos(angle) * dist,
-        my - CHAR_HEIGHT * 0.6 + Math.sin(angle) * dist
-      );
+    const pickOffsetNearSpot = (px, py, isGreetingSpot = false) => {
+      const m = getMetrics();
+      const spread = isGreetingSpot ? 34 : 52;
+      const offsetX = (px > window.innerWidth * 0.72 ? -1 : 1) * (m.w * 0.75 + Math.random() * spread);
+      const offsetY = (Math.random() - 0.5) * spread;
+      return clampTarget(px - m.w / 2 + offsetX, py - m.h * 0.65 + offsetY, m);
     };
 
-    let moveCooldown = 0;
-    const onMouseMove = (e) => {
-      state.mouseX = e.clientX;
-      state.mouseY = e.clientY;
-      state.lastMouseAt = performance.now();
+    const recordPointer = (clientX, clientY, forceSample = false) => {
+      const now = performance.now();
+      state.hasInteracted = true;
 
-      if (state.lastMouseAt - moveCooldown > 240) {
-        moveCooldown = state.lastMouseAt;
-        const next = pickOffsetNearCursor(e.clientX, e.clientY);
-        state.tx = next.x;
-        state.ty = next.y;
-        state.pauseUntil = 0;
+      const movedSinceStill = Math.hypot(clientX - state.stillX, clientY - state.stillY);
+      if (movedSinceStill > STILL_THRESHOLD_PX || forceSample) {
+        state.stillX = clientX;
+        state.stillY = clientY;
+        state.stillSince = now;
+
+        if (state.waving) {
+          state.waving = false;
+          node.classList.remove('is-waving');
+        }
       }
+
+      if (forceSample || now - state.lastSampleAt >= 85) {
+        state.lastSampleAt = now;
+        trail.push({ x: clientX, y: clientY, at: now });
+        if (trail.length > 64) {
+          trail.shift();
+        }
+      }
+    };
+
+    const onMouseMove = (e) => {
+      recordPointer(e.clientX, e.clientY, false);
+    };
+
+    const onTouchStart = (e) => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      recordPointer(t.clientX, t.clientY, true);
+    };
+
+    const onTouchMove = (e) => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      recordPointer(t.clientX, t.clientY, false);
     };
 
     let hopTimer = 0;
@@ -80,22 +124,21 @@ export default function AnimeWalker() {
       node.classList.add('is-hopping');
       clearTimeout(hopTimer);
       hopTimer = setTimeout(() => node.classList.remove('is-hopping'), 550);
-      const next = pickRandomPoint();
-      state.tx = next.x;
-      state.ty = next.y;
-      state.pauseUntil = 0;
     };
 
     const onResize = () => {
-      const clamped = clampTarget(state.x, state.y);
+      const m = getMetrics();
+      const clamped = clampTarget(state.x, state.y, m);
       state.x = clamped.x;
       state.y = clamped.y;
-      const nextT = clampTarget(state.tx, state.ty);
+      const nextT = clampTarget(state.tx, state.ty, m);
       state.tx = nextT.x;
       state.ty = nextT.y;
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
     window.addEventListener('portfolio:orb-pulse', onOrbPulse);
     window.addEventListener('resize', onResize);
 
@@ -106,13 +149,25 @@ export default function AnimeWalker() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
+      // Consume queued positions once they reach the 2-second delay threshold
+      let delayedTarget = null;
+      while (trail.length > 0 && now - trail[0].at >= FOLLOW_DELAY_MS) {
+        delayedTarget = trail.shift();
+      }
+      if (delayedTarget) {
+        const next = pickOffsetNearSpot(delayedTarget.x, delayedTarget.y, trail.length === 0);
+        state.tx = next.x;
+        state.ty = next.y;
+        state.pauseUntil = 0;
+      }
+
       const dx = state.tx - state.x;
       const dy = state.ty - state.y;
       const dist = Math.hypot(dx, dy);
 
       if (dist > 6) {
         if (now >= state.pauseUntil) {
-          const speed = now - state.lastMouseAt < 2500 ? 128 : 74;
+          const speed = state.hasInteracted ? 138 : 74;
           const move = Math.min(dist, speed * dt);
           const vx = (dx / dist) * move;
           const vy = (dy / dist) * move;
@@ -123,6 +178,11 @@ export default function AnimeWalker() {
             state.walking = true;
             node.classList.add('is-walking');
             node.classList.remove('is-idle');
+          }
+
+          if (state.waving) {
+            state.waving = false;
+            node.classList.remove('is-waving');
           }
 
           if (Math.abs(vx) > 0.15) {
@@ -138,19 +198,37 @@ export default function AnimeWalker() {
           state.walking = false;
           node.classList.remove('is-walking');
           node.classList.add('is-idle');
-          state.pauseUntil = now + 1100 + Math.random() * 1900;
+          state.pauseUntil = now + 1300 + Math.random() * 1400;
         }
-        if (now >= state.pauseUntil) {
-          const nearCursor = now - state.lastMouseAt < 5000;
-          const next = nearCursor
-            ? pickOffsetNearCursor(state.mouseX, state.mouseY)
-            : pickRandomPoint();
+
+        const userKeptStill =
+          state.hasInteracted &&
+          trail.length === 0 &&
+          now - state.stillSince >= WAVE_AFTER_STILL_MS;
+
+        if (userKeptStill) {
+          // Turn toward user's stationary cursor/touch spot and greet with "Hii!"
+          const faceTowardCursor = state.stillX < state.x + getMetrics().w / 2;
+          if (faceTowardCursor !== state.facingLeft) {
+            state.facingLeft = faceTowardCursor;
+            node.classList.toggle('is-left', faceTowardCursor);
+          }
+          if (!state.waving) {
+            state.waving = true;
+            node.classList.add('is-waving');
+          }
+        } else if (now >= state.pauseUntil && !state.hasInteracted) {
+          const next = pickRandomPoint();
           state.tx = next.x;
           state.ty = next.y;
         }
       }
 
+      // Keep speech bubble safely inside viewport left/right edges
+      node.classList.toggle('bubble-left', state.x > window.innerWidth - 110);
+      node.classList.toggle('bubble-right', state.x < 46);
       node.style.transform = `translate3d(${state.x.toFixed(1)}px, ${state.y.toFixed(1)}px, 0)`;
+
       rafId = requestAnimationFrame(step);
     };
 
@@ -160,6 +238,8 @@ export default function AnimeWalker() {
       cancelAnimationFrame(rafId);
       clearTimeout(hopTimer);
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('portfolio:orb-pulse', onOrbPulse);
       window.removeEventListener('resize', onResize);
     };
@@ -167,6 +247,7 @@ export default function AnimeWalker() {
 
   return (
     <div ref={wrapRef} className="anime-walker" aria-hidden="true">
+      <div className="walker-bubble">Hii! 👋</div>
       <div className="anime-walker-sprite">
         <svg viewBox="0 0 80 112" fill="none" className="anime-walker-svg">
           <defs>
@@ -216,34 +297,24 @@ export default function AnimeWalker() {
 
           {/* Head + Anime Likeness */}
           <g className="walker-head">
-            {/* Back / Side Hair Volume */}
             <path
               d="M 19 30 C 16 14 27 4 40 5 C 53 4 64 14 61 30 C 62 37 59 42 55 43 L 25 43 C 21 42 18 37 19 30 Z"
               fill="#191617"
             />
-
-            {/* Ears */}
             <ellipse cx="22.5" cy="31" rx="2.8" ry="4" fill="#cb8a62" />
             <ellipse cx="57.5" cy="31" rx="2.8" ry="4" fill="#cb8a62" />
-
-            {/* Face */}
             <path
               d="M 23 24 C 23 15 30 11 40 11 C 50 11 57 15 57 24 C 57 36 50 45 40 46 C 30 45 23 36 23 24 Z"
               fill="#d8986f"
             />
-
-            {/* Chin & Jaw Beard */}
             <path
               d="M 26 36 C 28 43 34 46 40 46 C 46 46 52 43 54 36 C 51 41 46 43.5 40 43.5 C 34 43.5 29 41 26 36 Z"
               fill="#2a2220"
               opacity="0.7"
             />
-
-            {/* Eyebrows */}
             <path d="M 27.5 23.5 Q 32 21.5 35.8 23.2" stroke="#1e1918" strokeWidth="1.9" strokeLinecap="round" />
             <path d="M 44.2 23.2 Q 48 21.5 52.5 23.5" stroke="#1e1918" strokeWidth="1.9" strokeLinecap="round" />
 
-            {/* Anime Eyes with Blink */}
             <g className="walker-eyes">
               <ellipse cx="32" cy="28" rx="3.4" ry="3.8" fill="#ffffff" />
               <circle cx="32.4" cy="28.2" r="2.3" fill="#231917" />
@@ -254,31 +325,17 @@ export default function AnimeWalker() {
               <circle cx="47.5" cy="27" r="0.9" fill="#ffffff" />
             </g>
 
-            {/* Nose */}
             <path d="M 40 28.5 L 39 33 L 41.2 33.4" stroke="#b9754f" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-
-            {/* Moustache + Smile */}
             <path d="M 33.5 35.6 Q 40 34 46.5 35.6" stroke="#1e1918" strokeWidth="1.8" strokeLinecap="round" />
             <path d="M 35 37.5 Q 40 41 45 37.5 Z" fill="#f7f4ef" stroke="#9e5a42" strokeWidth="0.7" />
             <ellipse cx="40" cy="42.3" rx="2.2" ry="1.1" fill="#211b19" />
 
-            {/* Wavy Curtained Front Hair Bangs */}
             <path
               d="M 18 26 C 17 12 27 4 38 6 C 41 3 56 4 62 20 C 60 15 53 12 46 14 C 41 16 39 19 37 14 C 31 13 24 17 22 26 Z"
               fill="#1e1a1b"
             />
-            <path
-              d="M 27 8 C 32 6 37 8 39 13"
-              stroke="#3b3332"
-              strokeWidth="1.3"
-              strokeLinecap="round"
-            />
-            <path
-              d="M 45 7 C 51 8 56 12 58 18"
-              stroke="#3b3332"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-            />
+            <path d="M 27 8 C 32 6 37 8 39 13" stroke="#3b3332" strokeWidth="1.3" strokeLinecap="round" />
+            <path d="M 45 7 C 51 8 56 12 58 18" stroke="#3b3332" strokeWidth="1.2" strokeLinecap="round" />
           </g>
         </svg>
       </div>

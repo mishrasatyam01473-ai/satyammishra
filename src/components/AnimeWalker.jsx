@@ -6,12 +6,12 @@ const WAVE_AFTER_STILL_MS = 2000;
 function getMetrics() {
   const vw = window.innerWidth;
   if (vw <= 640) {
-    return { w: 46, h: 83, margin: 12, top: 58, bottom: 76 };
+    return { w: 46, h: 96, margin: 12, top: 58, bottom: 76 };
   }
   if (vw <= 1023) {
-    return { w: 52, h: 94, margin: 14, top: 64, bottom: 82 };
+    return { w: 52, h: 109, margin: 14, top: 64, bottom: 82 };
   }
-  return { w: 58, h: 105, margin: 18, top: 68, bottom: 84 };
+  return { w: 58, h: 122, margin: 18, top: 68, bottom: 84 };
 }
 
 function clampTarget(x, y, m = getMetrics()) {
@@ -300,7 +300,7 @@ export default function AnimeWalker() {
     <div ref={wrapRef} className="anime-walker" aria-hidden="true">
       <div className="walker-bubble">Hii! 👋</div>
       <div className="anime-walker-sprite">
-        <svg viewBox="0 0 84 152" fill="none" className="anime-walker-svg">
+        <svg viewBox="0 0 84 176" fill="none" className="anime-walker-svg">
           <defs>
             <pattern id="satyamCheckShirt" width="5.5" height="5.5" patternUnits="userSpaceOnUse">
               <rect width="5.5" height="5.5" fill="#ede7dc" />
@@ -308,100 +308,108 @@ export default function AnimeWalker() {
             </pattern>
           </defs>
 
-          <ellipse className="walker-shadow" cx="42" cy="145" rx="16" ry="3.8" fill="rgba(0,0,0,0.42)" />
+          <ellipse className="walker-shadow" cx="42" cy="170" rx="16" ry="3.8" fill="rgba(0,0,0,0.45)" />
 
           {/* Back Arm: Folded shirt sleeve to elbow + bare forearm */}
           <g className="walker-arm walker-arm-back">
-            <path d="M 30 55 L 23 68" stroke="url(#satyamCheckShirt)" strokeWidth="6.2" strokeLinecap="round" />
-            <path d="M 20.5 66.5 L 25.5 69" stroke="#f5efe6" strokeWidth="2.8" strokeLinecap="round" />
-            <path d="M 20.5 66.5 L 25.5 69" stroke="#3c3532" strokeWidth="0.7" strokeLinecap="round" />
-            <path d="M 23 69.5 L 18.5 83" stroke="#d5956c" strokeWidth="4.4" strokeLinecap="round" />
-            <circle cx="18.2" cy="84" r="2.7" fill="#d5956c" />
+            <path d="M 27.5 54 L 32.5 56 L 26.5 72 L 21.5 70 Z" fill="url(#satyamCheckShirt)" stroke="#3c3532" strokeWidth="0.7" strokeLinejoin="round" />
+            <rect x="20.2" y="69.5" width="7" height="3.2" rx="1.2" transform="rotate(20 23.7 71)" fill="#f6f1e9" stroke="#3c3532" strokeWidth="0.7" />
+            <path d="M 23.5 72.5 L 18.8 92" stroke="#d5956c" strokeWidth="4.3" strokeLinecap="round" />
+            <circle cx="18.5" cy="93" r="2.7" fill="#d5956c" />
           </g>
 
-          {/* Back Leg: Tall slim trousers + detailed sneaker */}
+          {/* Back Leg: Tall 6'2 slim denim trousers + sneaker */}
           <g className="walker-leg walker-leg-back">
-            <path d="M 37.5 89 L 35.5 135" stroke="#1b1f29" strokeWidth="7.2" strokeLinecap="round" />
-            <path d="M 31 134 C 31 131.5 38 131.5 40 134 L 44.5 137 C 46 138 45.5 140.5 44 140.5 H 31.5 Z" fill="#2a3140" />
-            <rect x="30.8" y="139.2" width="15" height="2.8" rx="1.4" fill="#ebe7de" />
-            <path d="M 35 135.8 L 38.5 137.4" stroke="#e8836b" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M 33.8 98 H 40.8 L 39.2 158 H 32.8 Z" fill="#2c3a52" stroke="#435675" strokeWidth="0.7" strokeLinejoin="round" />
+            <path d="M 31 157 C 31 154.5 38 154.5 40 157 L 44.5 160 C 46 161 45.5 163.5 44 163.5 H 31.5 Z" fill="#2a3140" />
+            <rect x="30.8" y="162.2" width="15" height="2.8" rx="1.4" fill="#ebe7de" />
+            <path d="M 35 158.8 L 38.5 160.4" stroke="#e8836b" strokeWidth="1.2" strokeLinecap="round" />
           </g>
 
-          {/* Lean Tapered Torso: Checkered shirt + open collar */}
-          <path d="M 30 51 Q 42 48.5 54 51 L 51.5 89 Q 42 90.5 32.5 89 Z" fill="url(#satyamCheckShirt)" stroke="#3c3532" strokeWidth="0.95" />
-          <path d="M 36.5 51 L 42 58.5 L 47.5 51" fill="#d5956c" stroke="#3c3532" strokeWidth="0.8" />
-          <path d="M 34.5 51 L 40 56.5 L 36.5 58.5 Z" fill="#f3eee5" stroke="#3c3532" strokeWidth="0.75" />
-          <path d="M 49.5 51 L 44 56.5 L 47.5 58.5 Z" fill="#f3eee5" stroke="#3c3532" strokeWidth="0.75" />
-          <line x1="42" y1="58.5" x2="42" y2="89" stroke="#3c3532" strokeWidth="0.7" opacity="0.5" />
-          <circle cx="42" cy="66" r="0.9" fill="#5e544e" />
-          <circle cx="42" cy="74" r="0.9" fill="#5e544e" />
-          <circle cx="42" cy="82" r="0.9" fill="#5e544e" />
+          {/* Tall Lean Torso: Checkered shirt + open collar */}
+          <path d="M 30 53 Q 42 50.5 54 53 L 51 99 Q 42 100.5 33 99 Z" fill="url(#satyamCheckShirt)" stroke="#3c3532" strokeWidth="0.95" />
+          <path d="M 37 53 L 42 60.5 L 47 53" fill="#d5956c" stroke="#3c3532" strokeWidth="0.8" />
+          <path d="M 35 53 L 40 58.5 L 36.8 60.5 Z" fill="#f3eee5" stroke="#3c3532" strokeWidth="0.75" />
+          <path d="M 49 53 L 44 58.5 L 47.2 60.5 Z" fill="#f3eee5" stroke="#3c3532" strokeWidth="0.75" />
+          <line x1="42" y1="60.5" x2="42" y2="99" stroke="#3c3532" strokeWidth="0.7" opacity="0.5" />
+          <circle cx="42" cy="67" r="0.85" fill="#5e544e" />
+          <circle cx="42" cy="76" r="0.85" fill="#5e544e" />
+          <circle cx="42" cy="85" r="0.85" fill="#5e544e" />
+          <circle cx="42" cy="93" r="0.85" fill="#5e544e" />
 
           {/* Slim Waistband & Belt */}
-          <rect x="32.3" y="87" width="19.4" height="3.2" rx="1" fill="#24201f" />
-          <rect x="40.2" y="87.2" width="3.6" height="2.8" rx="0.6" fill="#d8b37b" />
+          <rect x="32.8" y="96.8" width="18.4" height="3.2" rx="1" fill="#24201f" />
+          <rect x="40.2" y="97" width="3.6" height="2.8" rx="0.6" fill="#d8b37b" />
 
-          {/* Front Leg: Tall slim trousers + detailed sneaker */}
+          {/* Front Leg: Tall 6'2 slim denim trousers + sneaker */}
           <g className="walker-leg walker-leg-front">
-            <path d="M 46.5 89 L 48.5 135" stroke="#232836" strokeWidth="7.4" strokeLinecap="round" />
-            <path d="M 44 134 C 44 131.5 51 131.5 53 134 L 58 137 C 59.5 138 59 140.5 57.5 140.5 H 44.5 Z" fill="#323a4c" />
-            <rect x="43.8" y="139.2" width="15.4" height="2.8" rx="1.4" fill="#f4f0e8" />
-            <path d="M 48 135.8 L 51.8 137.4" stroke="#e8836b" strokeWidth="1.3" strokeLinecap="round" />
+            <path d="M 43.2 98 H 50.4 L 51.8 158 H 45.2 Z" fill="#354561" stroke="#4f658a" strokeWidth="0.7" strokeLinejoin="round" />
+            <path d="M 44 157 C 44 154.5 51 154.5 53 157 L 58 160 C 59.5 161 59 163.5 57.5 163.5 H 44.5 Z" fill="#323a4c" />
+            <rect x="43.8" y="162.2" width="15.4" height="2.8" rx="1.4" fill="#f4f0e8" />
+            <path d="M 48 158.8 L 51.8 160.4" stroke="#e8836b" strokeWidth="1.3" strokeLinecap="round" />
           </g>
 
           {/* Front Arm: Folded shirt sleeve to elbow + bare forearm */}
           <g className="walker-arm walker-arm-front">
-            <path d="M 54 55 L 61 68" stroke="url(#satyamCheckShirt)" strokeWidth="6.2" strokeLinecap="round" />
-            <path d="M 58.5 69 L 63.5 66.5" stroke="#f5efe6" strokeWidth="2.8" strokeLinecap="round" />
-            <path d="M 58.5 69 L 63.5 66.5" stroke="#3c3532" strokeWidth="0.7" strokeLinecap="round" />
-            <path d="M 61 69.5 L 65.5 83" stroke="#d5956c" strokeWidth="4.4" strokeLinecap="round" />
-            <circle cx="65.8" cy="84" r="2.7" fill="#d5956c" />
+            <path d="M 51.5 56 L 56.5 54 L 62.5 70 L 57.5 72 Z" fill="url(#satyamCheckShirt)" stroke="#3c3532" strokeWidth="0.7" strokeLinejoin="round" />
+            <rect x="56.8" y="69.5" width="7" height="3.2" rx="1.2" transform="rotate(-20 60.3 71)" fill="#f6f1e9" stroke="#3c3532" strokeWidth="0.7" />
+            <path d="M 60.5 72.5 L 65.2 92" stroke="#d5956c" strokeWidth="4.3" strokeLinecap="round" />
+            <circle cx="65.5" cy="93" r="2.7" fill="#d5956c" />
           </g>
 
           {/* Lean Neck */}
-          <rect x="38.5" y="43.5" width="7" height="8.5" rx="3" fill="#c9875e" />
+          <rect x="39" y="45" width="6" height="9.5" rx="2.8" fill="#c9875e" />
 
-          {/* Head + Anime Likeness */}
+          {/* Head + Short Spiky Hair Likeness */}
           <g className="walker-head">
             <path
-              d="M 22 29 C 19 14 29 5 42 6 C 55 5 65 14 62 29 C 63 36 60 41 56 42 L 28 42 C 24 41 21 36 22 29 Z"
-              fill="#191617"
+              d="M 27.5 29 C 27 20 31.5 13 42 13 C 52.5 13 57 20 56.5 29 L 55 31 L 29 31 Z"
+              fill="#211d1d"
+              stroke="#463e3c"
+              strokeWidth="0.7"
             />
-            <ellipse cx="25.5" cy="30" rx="2.5" ry="3.8" fill="#cb8a62" />
-            <ellipse cx="58.5" cy="30" rx="2.5" ry="3.8" fill="#cb8a62" />
+            <ellipse cx="27.5" cy="30.5" rx="2.3" ry="3.5" fill="#cb8a62" />
+            <ellipse cx="56.5" cy="30.5" rx="2.3" ry="3.5" fill="#cb8a62" />
+
             <path
-              d="M 26 24 C 26 15.5 32.5 11.5 42 11.5 C 51.5 11.5 58 15.5 58 24 C 58 35.5 51.5 44.5 42 45.5 C 32.5 44.5 26 35.5 26 24 Z"
+              d="M 28.5 25 C 28.5 17 34 13.5 42 13.5 C 50 13.5 55.5 17 55.5 25 C 55.5 36.5 50 45.5 42 46.5 C 34 45.5 28.5 36.5 28.5 25 Z"
               fill="#d8986f"
             />
+
             <path
-              d="M 29 35.5 C 31 42 36 45.5 42 45.5 C 48 45.5 53 42 55 35.5 C 52 40.5 47.5 43 42 43 C 36.5 43 32 40.5 29 35.5 Z"
+              d="M 30.8 36.5 C 32.5 42.8 36.8 46.2 42 46.2 C 47.2 46.2 51.5 42.8 53.2 36.5 C 50.6 41 46.8 43.5 42 43.5 C 37.2 43.5 33.4 41 30.8 36.5 Z"
               fill="#2a2220"
-              opacity="0.7"
+              opacity="0.72"
             />
-            <path d="M 30 23.2 Q 34.5 21.4 38 23" stroke="#1e1918" strokeWidth="1.8" strokeLinecap="round" />
-            <path d="M 46 23 Q 49.5 21.4 54 23.2" stroke="#1e1918" strokeWidth="1.8" strokeLinecap="round" />
+
+            <path d="M 31.8 24 Q 35.5 22.3 38.6 23.8" stroke="#1e1918" strokeWidth="1.65" strokeLinecap="round" />
+            <path d="M 45.4 23.8 Q 48.5 22.3 52.2 24" stroke="#1e1918" strokeWidth="1.65" strokeLinecap="round" />
 
             <g className="walker-eyes">
-              <ellipse cx="34.5" cy="27.8" rx="3.2" ry="3.6" fill="#ffffff" />
-              <circle cx="34.9" cy="28" r="2.1" fill="#231917" />
-              <circle cx="34" cy="26.8" r="0.85" fill="#ffffff" />
+              <ellipse cx="35.5" cy="28.4" rx="2.9" ry="3.3" fill="#ffffff" />
+              <circle cx="35.9" cy="28.6" r="1.9" fill="#231917" />
+              <circle cx="35.1" cy="27.5" r="0.8" fill="#ffffff" />
 
-              <ellipse cx="49.5" cy="27.8" rx="3.2" ry="3.6" fill="#ffffff" />
-              <circle cx="49.9" cy="28" r="2.1" fill="#231917" />
-              <circle cx="49" cy="26.8" r="0.85" fill="#ffffff" />
+              <ellipse cx="48.5" cy="28.4" rx="2.9" ry="3.3" fill="#ffffff" />
+              <circle cx="48.9" cy="28.6" r="1.9" fill="#231917" />
+              <circle cx="48.1" cy="27.5" r="0.8" fill="#ffffff" />
             </g>
 
-            <path d="M 42 28.2 L 41 32.6 L 43.2 33" stroke="#b9754f" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 36 35.2 Q 42 33.7 48 35.2" stroke="#1e1918" strokeWidth="1.7" strokeLinecap="round" />
-            <path d="M 37.4 37.2 Q 42 40.4 46.6 37.2 Z" fill="#f7f4ef" stroke="#9e5a42" strokeWidth="0.65" />
-            <ellipse cx="42" cy="41.8" rx="2" ry="1" fill="#211b19" />
+            <path d="M 42 29 L 41.2 33.2 L 43 33.6" stroke="#b9754f" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 36.8 36 Q 42 34.5 47.2 36" stroke="#1e1918" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M 38 37.8 Q 42 40.8 46 37.8 Z" fill="#f7f4ef" stroke="#9e5a42" strokeWidth="0.65" />
+            <ellipse cx="42" cy="42.4" rx="1.9" ry="0.95" fill="#211b19" />
 
+            {/* Short Hair with Textured Spikes & Crisp Rim Outline */}
             <path
-              d="M 21 25.5 C 20 12 29.5 5 40 6.5 C 43 3.5 57 4.5 63 19.5 C 61 15 54.5 12.2 48 14.2 C 43 16 41 19 39 14.2 C 33 13.2 26.5 17 25 25.5 Z"
-              fill="#1e1a1b"
+              d="M 27.5 24 L 26.8 18 L 30.2 19 L 30.8 11.5 L 35.8 14.5 L 39.2 6.8 L 43.2 12.2 L 47.8 6.2 L 49.5 13.5 L 55 10.5 L 54.2 17 L 57.5 16.5 L 56.5 24 C 54.5 19.5 51 17.5 47.5 18.2 L 44.8 15.2 L 41.6 18.8 L 38.2 15.5 L 35.2 18.8 C 32 18 29.2 20 27.5 24 Z"
+              fill="#221d1e"
+              stroke="#4f4644"
+              strokeWidth="0.8"
+              strokeLinejoin="round"
             />
-            <path d="M 29.5 8.5 C 34 6.5 39 8.5 41 13" stroke="#3b3332" strokeWidth="1.2" strokeLinecap="round" />
-            <path d="M 47 7.5 C 52.5 8.5 57 12.2 59 17.5" stroke="#3b3332" strokeWidth="1.15" strokeLinecap="round" />
+            <path d="M 39.2 7.5 L 40.5 13.8" stroke="#524947" strokeWidth="1" strokeLinecap="round" />
+            <path d="M 47.6 7 L 46.8 13.5" stroke="#524947" strokeWidth="1" strokeLinecap="round" />
           </g>
         </svg>
       </div>

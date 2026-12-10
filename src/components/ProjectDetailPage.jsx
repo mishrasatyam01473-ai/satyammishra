@@ -74,6 +74,15 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
         </section>
       )}
 
+      {project.architecture && (
+        <section className="section-shell project-detail-block">
+          <div className="section-header">
+            <h2 className="section-heading">Architecture &amp; Implementation</h2>
+          </div>
+          <p className="exp-summary">{project.architecture}</p>
+        </section>
+      )}
+
       {project.highlights && project.highlights.length > 0 && (
         <section className="section-shell project-detail-block">
           <div className="section-header">
@@ -98,6 +107,33 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
             </span>
           ))}
         </div>
+      </section>
+
+      <section className="section-shell project-detail-block">
+        <div className="section-header">
+          <h2 className="section-heading">Built by Satyam Mishra</h2>
+        </div>
+        <p className="exp-summary">
+          Developed by{' '}
+          <a
+            href="/#about"
+            className="project-inline-link"
+            onClick={(e) => handleInternalLink(e, '/#about')}
+          >
+            Satyam Mishra
+          </a>{' '}
+          (React &amp; Full-Stack Developer in Mumbai, India) as part of an open-source engineering
+          portfolio built with React.js, JavaScript, Node.js, and Python. For collaboration or
+          project inquiries,{' '}
+          <a
+            href="/#contact"
+            className="project-inline-link"
+            onClick={(e) => handleInternalLink(e, '/#contact')}
+          >
+            reach out directly
+          </a>
+          .
+        </p>
       </section>
 
       {otherProjects.length > 0 && (

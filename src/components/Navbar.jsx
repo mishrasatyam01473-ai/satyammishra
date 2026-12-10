@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 const NAV_ITEMS = [
   { id: 'hero', label: 'home' },
   { id: 'about', label: 'about' },
+  { id: 'experience', label: 'experience' },
   { id: 'projects', label: 'projects' },
   { id: 'contact', label: 'contact' },
 ];

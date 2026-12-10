@@ -3,8 +3,7 @@ import { useEffect, useRef } from 'react';
 const STILL_THRESHOLD_PX = 12;
 const WAVE_AFTER_STILL_MS = 2000;
 
-function getMetrics() {
-  const vw = window.innerWidth;
+function getMetrics(vw = window.innerWidth) {
   if (vw <= 640) {
     return { w: 46, h: 96, margin: 12, top: 58, bottom: 76 };
   }
@@ -14,19 +13,18 @@ function getMetrics() {
   return { w: 58, h: 122, margin: 18, top: 68, bottom: 84 };
 }
 
-function clampTarget(x, y, m = getMetrics()) {
-  const maxX = Math.max(m.margin, window.innerWidth - m.w - m.margin);
-  const maxY = Math.max(m.top, window.innerHeight - m.h - m.bottom);
+function clampTarget(x, y, m, vw, vh) {
+  const maxX = Math.max(m.margin, vw - m.w - m.margin);
+  const maxY = Math.max(m.top, vh - m.h - m.bottom);
   return {
     x: Math.min(Math.max(m.margin, x), maxX),
     y: Math.min(Math.max(m.top, y), maxY),
   };
 }
 
-function pickRandomPoint(awayFromX = null, awayFromY = null) {
-  const m = getMetrics();
-  const maxX = Math.max(m.margin, window.innerWidth - m.w - m.margin);
-  const maxY = Math.max(m.top, window.innerHeight - m.h - m.bottom);
+function pickRandomPoint(m, vw, vh, awayFromX = null, awayFromY = null) {
+  const maxX = Math.max(m.margin, vw - m.w - m.margin);
+  const maxY = Math.max(m.top, vh - m.h - m.bottom);
 
   for (let attempt = 0; attempt < 8; attempt += 1) {
     const x = m.margin + Math.random() * Math.max(1, maxX - m.margin);
@@ -43,6 +41,16 @@ function pickRandomPoint(awayFromX = null, awayFromY = null) {
 }
 
 /**
+ * Computes a steady follow target slightly beside the cursor so the character
+ * glides toward the pointer without random side-to-side jitter.
+ */
+function getFollowTarget(mx, my, currentX, m, vw, vh) {
+  const center = currentX + m.w / 2;
+  const sideOffset = center <= mx ? -(m.w * 0.95) : m.w * 0.45;
+  return clampTarget(mx + sideOffset, my - m.h * 0.55, m, vw, vh);
+}
+
+/**
  * Tall, lean anime Satyam character with folded forearm sleeves, slim trousers,
  * and sneakers. Spawns at a random viewport spot, follows pointer/touch smoothly,
  * waves "Hii!" on character click or 2s cursor hold, and moves to a random spot on click.
@@ -55,13 +63,21 @@ export default function AnimeWalker() {
     const node = wrapRef.current;
     if (reduceMotion || !node) return undefined;
 
-    const start = pickRandomPoint();
-    const initialTarget = pickRandomPoint(start.x, start.y);
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+    let metrics = getMetrics(vw);
+
+    const start = pickRandomPoint(metrics, vw, vh);
+    const initialTarget = pickRandomPoint(metrics, vw, vh, start.x, start.y);
     const state = {
       x: start.x,
       y: start.y,
+      vx: 0,
+      vy: 0,
       tx: initialTarget.x,
       ty: initialTarget.y,
+      renderedX: start.x,
+      renderedY: start.y,
       pauseUntil: 0,
       lastMouseAt: 0,
       mouseX: start.x,
@@ -71,34 +87,28 @@ export default function AnimeWalker() {
       stillSince: performance.now(),
       hasPointerMoved: false,
       clickGreetUntil: 0,
+      randomMoveLockUntil: 0,
       walking: false,
       facingLeft: false,
       waving: false,
+      bubbleLeft: start.x > vw - 110,
+      bubbleRight: start.x < 46,
     };
 
-    node.style.transform = `translate3d(${start.x.toFixed(1)}px, ${start.y.toFixed(1)}px, 0)`;
+    node.style.transform = `translate3d(${start.x.toFixed(2)}px, ${start.y.toFixed(2)}px, 0)`;
+    node.classList.toggle('bubble-left', state.bubbleLeft);
+    node.classList.toggle('bubble-right', state.bubbleRight);
     node.classList.add('is-ready', 'is-idle');
 
-    const pickOffsetNearCursor = (mx, my) => {
-      const m = getMetrics();
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 54 + Math.random() * 88;
-      return clampTarget(
-        mx - m.w / 2 + Math.cos(angle) * dist,
-        my - m.h * 0.6 + Math.sin(angle) * dist,
-        m
-      );
-    };
-
-    let moveCooldown = 0;
     const handlePointerActivity = (clientX, clientY, forceUpdate = false) => {
       const now = performance.now();
+      const pointerDelta = Math.hypot(clientX - state.stillX, clientY - state.stillY);
       state.mouseX = clientX;
       state.mouseY = clientY;
       state.lastMouseAt = now;
       state.hasPointerMoved = true;
 
-      if (Math.hypot(clientX - state.stillX, clientY - state.stillY) > STILL_THRESHOLD_PX || forceUpdate) {
+      if (pointerDelta > STILL_THRESHOLD_PX || forceUpdate) {
         state.stillX = clientX;
         state.stillY = clientY;
         state.stillSince = now;
@@ -108,12 +118,15 @@ export default function AnimeWalker() {
         }
       }
 
-      if (forceUpdate || now - moveCooldown > 240) {
-        moveCooldown = now;
-        const next = pickOffsetNearCursor(clientX, clientY);
+      if (
+        forceUpdate ||
+        (now >= state.clickGreetUntil && (now >= state.randomMoveLockUntil || pointerDelta > STILL_THRESHOLD_PX))
+      ) {
+        const next = getFollowTarget(clientX, clientY, state.x, metrics, vw, vh);
         state.tx = next.x;
         state.ty = next.y;
         state.pauseUntil = 0;
+        state.randomMoveLockUntil = 0;
       }
     };
 
@@ -134,22 +147,26 @@ export default function AnimeWalker() {
     };
 
     let hopTimer = 0;
+    let hopRaf = 0;
     const triggerHop = () => {
+      cancelAnimationFrame(hopRaf);
       node.classList.remove('is-hopping');
-      void node.offsetWidth;
-      node.classList.add('is-hopping');
+      hopRaf = requestAnimationFrame(() => {
+        hopRaf = requestAnimationFrame(() => {
+          node.classList.add('is-hopping');
+        });
+      });
       clearTimeout(hopTimer);
       hopTimer = setTimeout(() => node.classList.remove('is-hopping'), 550);
     };
 
     const onScreenClick = (e) => {
       const now = performance.now();
-      const rect = node.getBoundingClientRect();
       const clickedCharacter =
-        e.clientX >= rect.left - 6 &&
-        e.clientX <= rect.right + 6 &&
-        e.clientY >= rect.top - 6 &&
-        e.clientY <= rect.bottom + 6;
+        e.clientX >= state.x - 8 &&
+        e.clientX <= state.x + metrics.w + 8 &&
+        e.clientY >= state.y - 8 &&
+        e.clientY <= state.y + metrics.h + 8;
 
       triggerHop();
 
@@ -158,6 +175,8 @@ export default function AnimeWalker() {
         state.pauseUntil = state.clickGreetUntil;
         state.tx = state.x;
         state.ty = state.y;
+        state.vx = 0;
+        state.vy = 0;
         state.walking = false;
         node.classList.remove('is-walking');
         node.classList.add('is-idle');
@@ -169,11 +188,12 @@ export default function AnimeWalker() {
       }
 
       state.clickGreetUntil = 0;
+      state.randomMoveLockUntil = now + 1100;
       if (state.waving) {
         state.waving = false;
         node.classList.remove('is-waving');
       }
-      const next = pickRandomPoint(state.x, state.y);
+      const next = pickRandomPoint(metrics, vw, vh, state.x, state.y);
       state.tx = next.x;
       state.ty = next.y;
       state.pauseUntil = 0;
@@ -181,18 +201,20 @@ export default function AnimeWalker() {
 
     const onOrbPulse = () => {
       triggerHop();
-      const next = pickRandomPoint(state.x, state.y);
+      const next = pickRandomPoint(metrics, vw, vh, state.x, state.y);
       state.tx = next.x;
       state.ty = next.y;
       state.pauseUntil = 0;
     };
 
     const onResize = () => {
-      const m = getMetrics();
-      const clamped = clampTarget(state.x, state.y, m);
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      metrics = getMetrics(vw);
+      const clamped = clampTarget(state.x, state.y, metrics, vw, vh);
       state.x = clamped.x;
       state.y = clamped.y;
-      const nextT = clampTarget(state.tx, state.ty, m);
+      const nextT = clampTarget(state.tx, state.ty, metrics, vw, vh);
       state.tx = nextT.x;
       state.ty = nextT.y;
     };
@@ -202,45 +224,62 @@ export default function AnimeWalker() {
     window.addEventListener('touchmove', onTouchMove, { passive: true });
     window.addEventListener('click', onScreenClick);
     window.addEventListener('portfolio:orb-pulse', onOrbPulse);
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', onResize, { passive: true });
 
     let rafId = 0;
     let lastTime = performance.now();
 
     const step = (now) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
       const dx = state.tx - state.x;
       const dy = state.ty - state.y;
       const dist = Math.hypot(dx, dy);
 
-      if (dist > 6) {
-        if (now >= state.pauseUntil) {
-          const speed = now - state.lastMouseAt < 2500 ? 128 : 74;
-          const move = Math.min(dist, speed * dt);
-          const vx = (dx / dist) * move;
-          const vy = (dy / dist) * move;
-          state.x += vx;
-          state.y += vy;
+      let desiredVx = 0;
+      let desiredVy = 0;
 
-          if (!state.walking) {
-            state.walking = true;
-            node.classList.add('is-walking');
-            node.classList.remove('is-idle');
-          }
+      if (dist > 4 && now >= state.pauseUntil) {
+        const maxSpeed = now - state.lastMouseAt < 2500 ? 155 : 92;
+        const targetSpeed = Math.min(maxSpeed, dist * 1.95);
+        desiredVx = (dx / dist) * targetSpeed;
+        desiredVy = (dy / dist) * targetSpeed;
+      }
 
-          if (state.waving && now >= state.clickGreetUntil) {
-            state.waving = false;
-            node.classList.remove('is-waving');
-          }
+      // Frame-rate independent exponential velocity smoothing for buttery acceleration/braking
+      const accelBlend = 1 - Math.exp(-9 * dt);
+      state.vx += (desiredVx - state.vx) * accelBlend;
+      state.vy += (desiredVy - state.vy) * accelBlend;
 
-          if (Math.abs(vx) > 0.15) {
-            const left = vx < 0;
-            if (left !== state.facingLeft) {
-              state.facingLeft = left;
-              node.classList.toggle('is-left', left);
-            }
+      const speed = Math.hypot(state.vx, state.vy);
+      if (speed > 2.5) {
+        state.x += state.vx * dt;
+        state.y += state.vy * dt;
+        const clamped = clampTarget(state.x, state.y, metrics, vw, vh);
+        state.x = clamped.x;
+        state.y = clamped.y;
+      } else if (dist <= 4) {
+        state.vx = 0;
+        state.vy = 0;
+      }
+
+      const isMoving = speed > 18 && dist > 6 && now >= state.pauseUntil;
+      if (isMoving) {
+        if (!state.walking) {
+          state.walking = true;
+          node.classList.add('is-walking');
+          node.classList.remove('is-idle');
+        }
+        if (state.waving && now >= state.clickGreetUntil) {
+          state.waving = false;
+          node.classList.remove('is-waving');
+        }
+        if (Math.abs(state.vx) > 20 && Math.abs(dx) > 12) {
+          const left = state.vx < 0;
+          if (left !== state.facingLeft) {
+            state.facingLeft = left;
+            node.classList.toggle('is-left', left);
           }
         }
       } else {
@@ -266,18 +305,31 @@ export default function AnimeWalker() {
         }
 
         if (now >= state.pauseUntil && !holdCursorStill && !clickGreetingActive) {
-          const nearCursor = now - state.lastMouseAt < 5000;
-          const next = nearCursor
-            ? pickOffsetNearCursor(state.mouseX, state.mouseY)
-            : pickRandomPoint(state.x, state.y);
+          const next = pickRandomPoint(metrics, vw, vh, state.x, state.y);
           state.tx = next.x;
           state.ty = next.y;
         }
       }
 
-      node.classList.toggle('bubble-left', state.x > window.innerWidth - 110);
-      node.classList.toggle('bubble-right', state.x < 46);
-      node.style.transform = `translate3d(${state.x.toFixed(1)}px, ${state.y.toFixed(1)}px, 0)`;
+      if (
+        Math.abs(state.x - state.renderedX) > 0.03 ||
+        Math.abs(state.y - state.renderedY) > 0.03
+      ) {
+        state.renderedX = state.x;
+        state.renderedY = state.y;
+        node.style.transform = `translate3d(${state.x.toFixed(2)}px, ${state.y.toFixed(2)}px, 0)`;
+
+        const nextBubbleLeft = state.x > vw - 110;
+        if (nextBubbleLeft !== state.bubbleLeft) {
+          state.bubbleLeft = nextBubbleLeft;
+          node.classList.toggle('bubble-left', nextBubbleLeft);
+        }
+        const nextBubbleRight = state.x < 46;
+        if (nextBubbleRight !== state.bubbleRight) {
+          state.bubbleRight = nextBubbleRight;
+          node.classList.toggle('bubble-right', nextBubbleRight);
+        }
+      }
 
       rafId = requestAnimationFrame(step);
     };
@@ -286,6 +338,7 @@ export default function AnimeWalker() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      cancelAnimationFrame(hopRaf);
       clearTimeout(hopTimer);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('touchstart', onTouchStart);

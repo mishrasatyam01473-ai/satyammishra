@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import AboutSection from './components/AboutSection';
 import AmbientBackground from './components/AmbientBackground';
+import AnimeWalker from './components/AnimeWalker';
 import BottomDock from './components/BottomDock';
 import ContactSection from './components/ContactSection';
 import EducationSection from './components/EducationSection';
@@ -230,6 +231,7 @@ export default function App({ initialPath }) {
 
       <BottomDock profile={portfolioData.profile} onNavigate={navigate} />
       <FloatingOrb themeMode={themeMode} onToggleEffect={toggleBlueprintEffect} />
+      <AnimeWalker />
       <Suspense fallback={null}>
         <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       </Suspense>

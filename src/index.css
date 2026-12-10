@@ -1321,6 +1321,152 @@ html.js-reveal .reveal-section:not(.is-visible) {
   }
 }
 
+/* ==========================================================================
+   Walking Anime Satyam Character
+   ========================================================================== */
+.anime-walker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 58px;
+  height: 82px;
+  z-index: 45;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.anime-walker.is-ready {
+  opacity: 1;
+}
+
+.anime-walker-sprite {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.22s ease;
+}
+
+.anime-walker.is-left .anime-walker-sprite {
+  transform: scaleX(-1);
+}
+
+.anime-walker-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+
+.anime-walker.is-walking .anime-walker-svg {
+  animation: walkerBob 0.3s ease-in-out infinite alternate;
+}
+
+.anime-walker.is-idle .walker-head {
+  transform-origin: 40px 44px;
+  animation: walkerHeadBreath 2.6s ease-in-out infinite alternate;
+}
+
+.anime-walker.is-hopping .anime-walker-svg {
+  animation: walkerHop 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.walker-eyes {
+  transform-origin: 40px 28px;
+  animation: walkerBlink 4.6s ease-in-out infinite;
+}
+
+.walker-leg-front {
+  transform-origin: 45px 79px;
+}
+
+.walker-leg-back {
+  transform-origin: 35px 79px;
+}
+
+.walker-arm-front {
+  transform-origin: 52px 54px;
+}
+
+.walker-arm-back {
+  transform-origin: 28px 54px;
+}
+
+.anime-walker.is-walking .walker-leg-front {
+  animation: walkerSwingFwd 0.3s ease-in-out infinite alternate;
+}
+
+.anime-walker.is-walking .walker-leg-back {
+  animation: walkerSwingBack 0.3s ease-in-out infinite alternate;
+}
+
+.anime-walker.is-walking .walker-arm-front {
+  animation: walkerSwingBack 0.3s ease-in-out infinite alternate;
+}
+
+.anime-walker.is-walking .walker-arm-back {
+  animation: walkerSwingFwd 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes walkerBob {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes walkerHeadBreath {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes walkerHop {
+  0% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-18px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes walkerSwingFwd {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes walkerSwingBack {
+  from {
+    transform: rotate(18deg);
+  }
+  to {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes walkerBlink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
 @media (max-width: 640px) {
   .floating-orb-wrap {
     right: 16px;

@@ -191,9 +191,11 @@ export default function App({ initialPath }) {
       </footer>
 
       <BottomDock profile={portfolioData.profile} onNavigate={navigate} />
-      <Suspense fallback={null}>
-        <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-      </Suspense>
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

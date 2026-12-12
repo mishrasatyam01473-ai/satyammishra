@@ -1,12 +1,9 @@
 export const portfolioData = {
   profile: {
     name: 'Satyam Mishra',
-    handle: 'mishrasatyam01473-ai',
-    role: 'React & Full-Stack Developer · Mumbai',
     headlinePrefix: "Hi, I'm",
     headlineSerif: 'Satyam Mishra',
     headlineSuffix: '— React & Full-Stack Developer',
-    university: 'University of Mumbai',
     location: 'Mumbai, India',
     email: 'mishrasatyam01473@gmail.com',
     bio: "I'm a Full Stack Developer in Mumbai, India, specializing in React, JavaScript, Node.js, Express, and MongoDB. I study B.Sc. IT at AVC College (University of Mumbai), build products at Qinso, and spent two years teaching mathematics and science.",
@@ -29,7 +26,6 @@ export const portfolioData = {
       repoName: 'dynamic-QR',
       title: 'Dynamic NFC & QR Platform',
       category: 'fullstack',
-      featured: true,
       problem:
         'Printed QR codes and physical NFC tags normally break whenever a campaign URL or destination changes, forcing businesses to reprint cards, packaging, or table stands. Teams also lack simple visibility into when and where tags are scanned.',
       architecture:
@@ -54,7 +50,6 @@ export const portfolioData = {
       repoName: 'JAGDAMB_RESTUARANT_WEBSITE',
       title: 'Jagdamb Juice Bar',
       category: 'web',
-      featured: true,
       problem:
         'Local hospitality menus hosted as heavy multi-megabyte PDFs or bloated template sites load slowly over mobile data networks and force customers to pinch and pan awkwardly while ordering at a table.',
       architecture:
@@ -79,7 +74,6 @@ export const portfolioData = {
       repoName: 'brotocol_demo',
       title: 'XYZ Hotel · Guest Portal',
       category: 'web',
-      featured: true,
       problem:
         'Hotel guests often struggle to locate dining menus, in-room Wi-Fi credentials, and direct front-desk support quickly from their phones without downloading a separate hospitality app or dialing extensions.',
       architecture:
@@ -104,7 +98,6 @@ export const portfolioData = {
       repoName: 'crowd-funding-app',
       title: 'CrowdFunding Platform',
       category: 'fullstack',
-      featured: true,
       problem:
         'Small campaign organizers and community fundraisers need a straightforward fundraising flow combining payment verification, donor visibility, and inquiry logging without complex enterprise setup or heavy third-party SaaS overhead.',
       architecture:
@@ -129,7 +122,6 @@ export const portfolioData = {
       repoName: 'ToDoApp',
       title: 'Daily To-Do & Habit Tracker',
       category: 'fullstack',
-      featured: true,
       problem:
         'Many task and habit trackers require mandatory cloud accounts, subscriptions, and constant internet connectivity even when users simply want a private personal checklist locked on their own phone.',
       architecture:
@@ -154,7 +146,6 @@ export const portfolioData = {
       repoName: 'AI-Background-remover',
       title: 'AI Background Remover',
       category: 'ai',
-      featured: true,
       problem:
         'Removing image backgrounds quickly for profile photos, thumbnails, or web UI assets often pushes users toward watermarked online editors or heavyweight desktop graphics software.',
       architecture:
@@ -179,7 +170,6 @@ export const portfolioData = {
       repoName: 'SmartKidz-HuB',
       title: 'SmartKidz Hub',
       category: 'ai',
-      featured: false,
       problem:
         'Parents often lack lightweight browser-based tools to limit distracting screen time on shared devices while keeping children engaged with age-appropriate educational exercises and quick reasoning challenges.',
       architecture:
@@ -204,7 +194,6 @@ export const portfolioData = {
       repoName: 'Intrest-Calculator',
       title: 'Interest & Tax Calculator',
       category: 'web',
-      featured: false,
       problem:
         'Individuals comparing savings returns, loan amortization, and income tax slabs frequently jump between multiple cluttered ad-heavy finance websites and static spreadsheets to double-check basic estimates.',
       architecture:
@@ -229,7 +218,6 @@ export const portfolioData = {
       repoName: 'Ctitizen-HelpDesk',
       title: 'Citizen HelpDesk',
       category: 'web',
-      featured: false,
       problem:
         'Applicants preparing civic paperwork and government applications regularly face preventable rejection or delays because required supporting document checklists are scattered across inconsistent PDF circulars.',
       architecture:
@@ -254,7 +242,6 @@ export const portfolioData = {
       repoName: 'text-file-to-speech',
       title: 'Text & File to Speech',
       category: 'ai',
-      featured: false,
       problem:
         'Students and readers who want to listen to plain notes, study guides, or local text files aloud often hesitate to upload private study material to remote servers or install bulky screen-reader suites.',
       architecture:
@@ -278,7 +265,6 @@ export const portfolioData = {
       repoName: 'portfolio-website',
       title: 'Portfolio v1',
       category: 'web',
-      featured: false,
       summary: 'My first personal portfolio written in plain HTML, CSS, and JavaScript.',
       highlights: ['Early vanilla HTML/CSS/JS build kept as an archive'],
       stack: ['HTML5', 'CSS3', 'JavaScript'],

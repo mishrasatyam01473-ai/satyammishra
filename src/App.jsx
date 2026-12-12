@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import AboutSection from './components/AboutSection';
 import AmbientBackground from './components/AmbientBackground';
 import BottomDock from './components/BottomDock';
@@ -36,6 +36,29 @@ function getProjectFromPath(pathname) {
   return portfolioData.projects.find((item) => item.slug === match[1]) || null;
 }
 
+const THEME_STORAGE_KEY = 'portfolio-theme';
+
+function subscribeTheme(callback) {
+  window.addEventListener('storage', callback);
+  window.addEventListener('portfolio:theme-change', callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener('portfolio:theme-change', callback);
+  };
+}
+
+function getThemeSnapshot() {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'sunlight' ? 'sunlight' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
+function getServerThemeSnapshot() {
+  return 'dark';
+}
+
 export default function App({ initialPath }) {
   const [pathname, setPathname] = useState(() =>
     initialPath !== undefined
@@ -46,41 +69,29 @@ export default function App({ initialPath }) {
   );
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectQuery, setProjectQuery] = useState('');
-  const [theme, setTheme] = useState('dark');
+  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   const activeProject = getProjectFromPath(pathname);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem('portfolio-theme');
-      if (saved === 'sunlight') {
-        document.documentElement.dataset.theme = 'sunlight';
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#fdf6df');
-        setTheme('sunlight');
-      }
-    } catch {
-      // Storage may be unavailable in restricted contexts
+    if (theme === 'sunlight') {
+      document.documentElement.dataset.theme = 'sunlight';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#fdf6df');
+    } else {
+      delete document.documentElement.dataset.theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#141519');
     }
-  }, []);
+  }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === 'sunlight' ? 'dark' : 'sunlight';
-      if (next === 'sunlight') {
-        document.documentElement.dataset.theme = 'sunlight';
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#fdf6df');
-      } else {
-        delete document.documentElement.dataset.theme;
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#141519');
-      }
-      try {
-        window.localStorage.setItem('portfolio-theme', next);
-      } catch {
-        // Ignore storage errors
-      }
-      return next;
-    });
-  }, []);
+    const next = theme === 'sunlight' ? 'dark' : 'sunlight';
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+    window.dispatchEvent(new Event('portfolio:theme-change'));
+  }, [theme]);
 
   const navigate = useCallback((target) => {
     if (typeof window === 'undefined') return;

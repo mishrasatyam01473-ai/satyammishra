@@ -53,7 +53,7 @@ export const portfolioData = {
       problem:
         'Local hospitality menus hosted as heavy multi-megabyte PDFs or bloated template sites load slowly over mobile data networks and force customers to pinch and pan awkwardly while ordering at a table.',
       architecture:
-        'Engineered as a lightweight HTML5, CSS3, and vanilla JavaScript single-page experience with zero third-party UI libraries or external font payloads. Menu photography is compressed into WebP images paired with inline SVGs so visitors can open the digital menu card smoothly on low-bandwidth mobile connections.',
+        'Engineered as a lightweight React and Vite single-page experience with zero external UI libraries or external font payloads. Menu photography is compressed into WebP images paired with inline SVGs so visitors can open the digital menu card smoothly on low-bandwidth mobile connections.',
       summary:
         'Mobile landing page and borderless menu viewer I built for Jagdamb Juice Bar—no external CSS/font bloat, pure SVGs, and WebP images.',
       highlights: [
@@ -61,7 +61,7 @@ export const portfolioData = {
         'Edge-to-edge pinch-to-zoom menu viewer',
         '5 focused components backed by one data file',
       ],
-      stack: ['JavaScript', 'CSS3', 'HTML5', 'WebP'],
+      stack: ['React', 'Vite', 'JavaScript', 'CSS3', 'HTML5', 'WebP'],
       language: 'JavaScript',
       stars: 0,
       htmlUrl: 'https://github.com/mishrasatyam01473-ai/JAGDAMB_RESTUARANT_WEBSITE',
@@ -77,7 +77,7 @@ export const portfolioData = {
       problem:
         'Hotel guests often struggle to locate dining menus, in-room Wi-Fi credentials, and direct front-desk support quickly from their phones without downloading a separate hospitality app or dialing extensions.',
       architecture:
-        'Structured using semantic HTML5, modern CSS3 layout utilities, and vanilla JavaScript browser APIs. Guests can browse dining and cocktail items immediately, copy Wi-Fi credentials with a single tap via the Clipboard API, and launch pre-filled WhatsApp or telephone concierge links with zero layout shift.',
+        'Built with React, Vite, semantic HTML5, and modern CSS3 utilities alongside browser Clipboard APIs. Guests can browse dining and cocktail items immediately, copy Wi-Fi credentials with a single tap, and launch pre-filled WhatsApp or telephone concierge links with zero layout shift.',
       summary:
         'Mobile concierge and digital guest portal for hotels—instant menu access, 1-tap Wi-Fi copy, and direct WhatsApp reception links.',
       highlights: [
@@ -85,7 +85,7 @@ export const portfolioData = {
         '1-tap Wi-Fi password copy and direct WhatsApp/phone concierge',
         'Zero cumulative layout shift on mobile',
       ],
-      stack: ['JavaScript', 'CSS3', 'HTML5'],
+      stack: ['React', 'Vite', 'JavaScript', 'CSS3', 'HTML5'],
       language: 'JavaScript',
       stars: 0,
       htmlUrl: 'https://github.com/mishrasatyam01473-ai/brotocol_demo',
@@ -101,7 +101,7 @@ export const portfolioData = {
       problem:
         'Small campaign organizers and community fundraisers need a straightforward fundraising flow combining payment verification, donor visibility, and inquiry logging without complex enterprise setup or heavy third-party SaaS overhead.',
       architecture:
-        'Implemented with a responsive HTML/CSS3/JavaScript client backed by Node.js server endpoints and Razorpay API checkout workflows. Creators authenticate to monitor contribution totals, supporters complete verified test or live Razorpay transactions, and incoming inquiries log cleanly into structured records.',
+        'Implemented with a React, React Router, and Vite frontend backed by a Node.js + Express REST API, MongoDB (Mongoose), Razorpay payment integration, and XLSX spreadsheet export workflows. Creators authenticate to monitor contribution totals while supporters complete verified Razorpay transactions.',
       summary:
         'Full-stack fundraising app where creators launch campaigns, supporters donate through Razorpay, and inquiries are logged automatically.',
       highlights: [
@@ -109,7 +109,7 @@ export const portfolioData = {
         'Creator signup/login and personal contribution dashboard',
         'Automated spreadsheet logging for inquiries and transactions',
       ],
-      stack: ['JavaScript', 'Node.js', 'Razorpay API', 'CSS3'],
+      stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'Razorpay API', 'React Router', 'Vite', 'XLSX', 'JavaScript', 'CSS3'],
       language: 'JavaScript',
       stars: 0,
       htmlUrl: 'https://github.com/mishrasatyam01473-ai/crowd-funding-app',
@@ -125,7 +125,7 @@ export const portfolioData = {
       problem:
         'Many task and habit trackers require mandatory cloud accounts, subscriptions, and constant internet connectivity even when users simply want a private personal checklist locked on their own phone.',
       architecture:
-        'Developed in React Native with Expo using local device storage rather than external servers. User passcodes are persisted safely via Expo SecureStore, while daily task completion and streak progress update live inside a custom SVG circular dial displaying pending and overdue task counts.',
+        'Developed in React Native with Expo using local Expo SQLite persistence and React Navigation rather than external servers. User passcodes are persisted safely via Expo SecureStore, while daily task completion and streak progress update live inside a custom React Native SVG circular dial.',
       summary:
         'Offline-first React Native + Expo app for daily tasks and streaks, locked with Expo SecureStore and a circular progress dial.',
       highlights: [
@@ -133,7 +133,7 @@ export const portfolioData = {
         'Circular SVG progress dial with pending and overdue counts',
         'Historical daily habit tracking',
       ],
-      stack: ['React Native', 'Expo', 'JavaScript', 'SecureStore'],
+      stack: ['React Native', 'Expo', 'SQLite', 'Expo SecureStore', 'React Navigation', 'JavaScript', 'React Native SVG'],
       language: 'JavaScript',
       stars: 0,
       htmlUrl: 'https://github.com/mishrasatyam01473-ai/ToDoApp',
@@ -149,7 +149,7 @@ export const portfolioData = {
       problem:
         'Removing image backgrounds quickly for profile photos, thumbnails, or web UI assets often pushes users toward watermarked online editors or heavyweight desktop graphics software.',
       architecture:
-        'Powered by a Python image-processing pipeline wrapped in a clean Streamlit interface. After a user uploads an image, the backend isolates the subject mask, renders an interactive before-and-after preview right in the browser, and outputs a ready-to-download transparent PNG.',
+        'Powered by a Python image-processing pipeline using rembg and Pillow (PIL) wrapped in a clean Streamlit interface. After a user uploads an image, the backend isolates the subject mask, renders an interactive before-and-after preview right in the browser, and outputs a ready-to-download transparent PNG.',
       summary:
         'Small Python & Streamlit tool that strips image backgrounds and lets you preview and export a clean transparent PNG.',
       highlights: [
@@ -157,7 +157,7 @@ export const portfolioData = {
         'Simple before/after preview in Streamlit',
         'One-click transparent PNG export',
       ],
-      stack: ['Python', 'Streamlit'],
+      stack: ['Python', 'Streamlit', 'rembg', 'Pillow (PIL)'],
       language: 'Python',
       stars: 0,
       htmlUrl: 'https://github.com/mishrasatyam01473-ai/AI-Background-remover',
@@ -173,7 +173,7 @@ export const portfolioData = {
       problem:
         'Parents often lack lightweight browser-based tools to limit distracting screen time on shared devices while keeping children engaged with age-appropriate educational exercises and quick reasoning challenges.',
       architecture:
-        'Built on vanilla JavaScript, semantic HTML5, and CSS3 styling integrated with external REST APIs for interactive quiz generation. Focus timer controls track study intervals, screen-freeze overlays discourage distraction during study windows, and quiz modules adapt dynamically per session.',
+        'Built with HTML5, Tailwind CSS, custom CSS3, and vanilla JavaScript integrated with external REST APIs for interactive quiz generation. Focus timer controls track study intervals, screen-freeze overlays discourage distraction during study windows, and quiz modules adapt dynamically per session.',
       summary:
         'API-backed parental control web app to help kids reduce phone addiction with focus timers, screen-freeze controls, and AI-driven IQ quizzes.',
       highlights: [
@@ -181,7 +181,7 @@ export const portfolioData = {
         'IQ quiz sessions with AI-driven questions',
         'Focus timer mode for kids and parents',
       ],
-      stack: ['REST API', 'JavaScript', 'HTML5', 'CSS3'],
+      stack: ['HTML5', 'Tailwind CSS', 'CSS3', 'JavaScript', 'REST API'],
       language: 'HTML',
       stars: 1,
       htmlUrl: 'https://github.com/mishrasatyam01473-ai/SmartKidz-HuB',
@@ -253,7 +253,7 @@ export const portfolioData = {
         'Runs right in the browser with zero setup',
         'Client-side synthesis powered by the browser Web Speech API',
       ],
-      stack: ['JavaScript', 'Web Speech API', 'HTML5'],
+      stack: ['JavaScript', 'Web Speech API', 'FileReader API', 'HTML5'],
       language: 'HTML',
       stars: 1,
       htmlUrl: 'https://github.com/mishrasatyam01473-ai/text-file-to-speech',
@@ -267,7 +267,7 @@ export const portfolioData = {
       category: 'web',
       summary: 'My first personal portfolio written in plain HTML, CSS, and JavaScript.',
       highlights: ['Early vanilla HTML/CSS/JS build kept as an archive'],
-      stack: ['HTML5', 'CSS3', 'JavaScript'],
+      stack: ['HTML5', 'CSS3', 'JavaScript', 'HTML5 Canvas'],
       language: 'HTML',
       stars: 0,
       htmlUrl: 'https://github.com/mishrasatyam01473-ai/portfolio-website',

@@ -302,7 +302,7 @@ export const portfolioData = {
       period: 'June 2024 – Mar 2027',
       degree: 'B.Sc. in Information Technology',
       institution: 'AVC College, Vasai (W) · University of Mumbai',
-      detail: 'Core IT coursework covering software development, testing, deployment, and maintenance.',
+      detail: '9.42 / 10.0 CGPA · Core IT coursework covering software development, testing, deployment, and maintenance.',
     },
     {
       period: 'June 2022 – Mar 2024',

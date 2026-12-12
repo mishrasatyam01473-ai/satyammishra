@@ -25,7 +25,7 @@ export default function AboutSection({ profile }) {
               </div>
               <div className="about-mini-card">
                 <span className="mono-meta">Foundation</span>
-                <p>B.Sc. IT @ AVC College · 2+ yrs teaching Maths &amp; Science</p>
+                <p>B.Sc. IT (9.42 CGPA) · 2+ yrs teaching Maths &amp; Science</p>
               </div>
             </div>
           </div>

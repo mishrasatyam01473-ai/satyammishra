@@ -149,8 +149,8 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
             onExplore('/#education');
           }}
         >
-          <span className="metric-value">90%</span>
-          <span className="metric-label">HSC · B.Sc. IT</span>
+          <span className="metric-value">9.42 / 10</span>
+          <span className="metric-label">B.Sc. IT CGPA</span>
         </a>
       </div>
     </section>

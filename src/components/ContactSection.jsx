@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyejelkd';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_CHARS_REGEX = /^[+\d\s().-]+$/;
 
 const INITIAL_FORM = {
   name: '',
@@ -9,6 +11,61 @@ const INITIAL_FORM = {
   subject: '',
   message: '',
 };
+
+const FIELD_ORDER = ['name', 'contactNumber', 'email', 'subject', 'message'];
+
+function validateField(field, value) {
+  const trimmed = String(value || '').trim();
+
+  switch (field) {
+    case 'name':
+      if (!trimmed) return 'Name is required.';
+      if (trimmed.length < 2) return 'Enter at least 2 characters for your name.';
+      if (trimmed.length > 80) return 'Name must be 80 characters or fewer.';
+      return '';
+
+    case 'contactNumber': {
+      if (!trimmed) return 'Contact number is required.';
+      if (!PHONE_CHARS_REGEX.test(trimmed)) {
+        return 'Use numbers, spaces, +, -, or parentheses only.';
+      }
+      const digits = trimmed.replace(/\D/g, '');
+      if (digits.length < 7 || digits.length > 15) {
+        return 'Enter a valid phone number (7–15 digits).';
+      }
+      return '';
+    }
+
+    case 'email':
+      if (!trimmed) return 'Email address is required.';
+      if (!EMAIL_REGEX.test(trimmed)) return 'Enter a valid email address (e.g. you@example.com).';
+      return '';
+
+    case 'subject':
+      if (!trimmed) return 'Subject is required.';
+      if (trimmed.length < 3) return 'Subject must be at least 3 characters.';
+      if (trimmed.length > 140) return 'Subject must be 140 characters or fewer.';
+      return '';
+
+    case 'message':
+      if (!trimmed) return 'Message is required.';
+      if (trimmed.length < 10) return 'Write at least 10 characters so I know how to help.';
+      if (trimmed.length > 2000) return 'Message must be 2000 characters or fewer.';
+      return '';
+
+    default:
+      return '';
+  }
+}
+
+function validateAll(values) {
+  const nextErrors = {};
+  for (const key of FIELD_ORDER) {
+    const err = validateField(key, values[key]);
+    if (err) nextErrors[key] = err;
+  }
+  return nextErrors;
+}
 
 function SocialIcon({ name }) {
   switch (name) {
@@ -55,12 +112,15 @@ function SocialIcon({ name }) {
 }
 
 /**
- * Contact section with responsive Formspree inquiry form and social links bar.
+ * Contact section with validated Formspree JSON integration and social links bar.
  */
 export default function ContactSection({ profile }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
   const [status, setStatus] = useState('idle');
   const [feedback, setFeedback] = useState('');
+  const fieldRefs = useRef({});
 
   const socialItems = [
     { key: 'github', label: 'GitHub', url: profile.socials.github },
@@ -71,59 +131,108 @@ export default function ContactSection({ profile }) {
     { key: 'mastodon', label: 'Mastodon', url: profile.socials.mastodon },
   ].filter((item) => Boolean(item.url));
 
+  const setFieldRef = (name) => (el) => {
+    fieldRefs.current[name] = el;
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (status !== 'idle') {
+
+    if (touched[name] || errors[name]) {
+      const err = validateField(name, value);
+      setErrors((prev) => ({ ...prev, [name]: err }));
+    }
+
+    if (status === 'error' || status === 'success') {
       setStatus('idle');
       setFeedback('');
     }
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    const err = validateField(name, value);
+    setErrors((prev) => ({ ...prev, [name]: err }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (status === 'submitting') return;
 
-    const digits = formData.contactNumber.replace(/\D/g, '');
-    if (digits.length < 7) {
+    const validationErrors = validateAll(formData);
+    const allTouched = Object.fromEntries(FIELD_ORDER.map((k) => [k, true]));
+    setTouched(allTouched);
+    setErrors(validationErrors);
+
+    const firstInvalid = FIELD_ORDER.find((key) => Boolean(validationErrors[key]));
+    if (firstInvalid) {
       setStatus('error');
-      setFeedback('Please enter a valid contact number with at least 7 digits.');
+      setFeedback('Please fix the highlighted fields before sending.');
+      fieldRefs.current[firstInvalid]?.focus();
       return;
     }
 
     setStatus('submitting');
     setFeedback('');
 
-    try {
-      const payload = new FormData(e.currentTarget);
-      payload.set('_subject', formData.subject.trim());
+    const payload = {
+      name: formData.name.trim(),
+      contactNumber: formData.contactNumber.trim(),
+      email: formData.email.trim(),
+      subject: formData.subject.trim(),
+      message: formData.message.trim(),
+      _replyto: formData.email.trim(),
+      _subject: formData.subject.trim(),
+    };
 
+    try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        body: payload,
         headers: {
+          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        body: JSON.stringify(payload),
       });
+
+      const data = await response.json().catch(() => null);
 
       if (response.ok) {
         setStatus('success');
         setFeedback("Thanks for reaching out — your message has been sent and I'll reply shortly.");
         setFormData(INITIAL_FORM);
+        setErrors({});
+        setTouched({});
         return;
       }
 
-      const data = await response.json().catch(() => null);
-      const errMsg =
-        data?.errors?.map((err) => err.message).filter(Boolean).join(', ') ||
-        'Could not send message. Please check your details and try again.';
+      if (Array.isArray(data?.errors) && data.errors.length > 0) {
+        const apiFieldErrors = {};
+        for (const err of data.errors) {
+          if (err.field && FIELD_ORDER.includes(err.field) && err.message) {
+            apiFieldErrors[err.field] = err.message;
+          }
+        }
+        if (Object.keys(apiFieldErrors).length > 0) {
+          setErrors((prev) => ({ ...prev, ...apiFieldErrors }));
+        }
+        const summary = data.errors.map((err) => err.message).filter(Boolean).join(', ');
+        setStatus('error');
+        setFeedback(summary || 'Could not send message. Please check your details and try again.');
+        return;
+      }
+
       setStatus('error');
-      setFeedback(errMsg);
+      setFeedback(data?.error || 'Could not send message. Please check your details and try again.');
     } catch {
       setStatus('error');
-      setFeedback('Network error while sending your message. Please try again.');
+      setFeedback('Network error while sending your message. Please check your connection and try again.');
     }
   };
+
+  const messageLen = formData.message.trim().length;
 
   return (
     <section id="contact" className="section-shell reveal-section">
@@ -142,41 +251,45 @@ export default function ContactSection({ profile }) {
         <form
           action={FORMSPREE_ENDPOINT}
           method="POST"
+          noValidate
           onSubmit={handleSubmit}
           className="contact-form"
         >
-          <input
-            type="text"
-            name="_gotcha"
-            className="contact-honeypot"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-          />
-
           <div className="contact-form-grid">
             <div className="contact-field">
               <label htmlFor="contact-name" className="contact-label">
-                Name
+                Name <span className="contact-req" aria-hidden="true">*</span>
               </label>
               <input
+                ref={setFieldRef('name')}
                 id="contact-name"
                 name="name"
                 type="text"
                 required
+                minLength={2}
+                maxLength={80}
                 autoComplete="name"
                 placeholder="Your full name"
                 value={formData.name}
                 onChange={handleChange}
-                className="contact-input"
+                onBlur={handleBlur}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                className={`contact-input ${errors.name ? 'is-invalid' : ''}`}
               />
+              {errors.name && (
+                <span id="contact-name-error" className="contact-field-error">
+                  {errors.name}
+                </span>
+              )}
             </div>
 
             <div className="contact-field">
               <label htmlFor="contact-number" className="contact-label">
-                Contact Number
+                Contact Number <span className="contact-req" aria-hidden="true">*</span>
               </label>
               <input
+                ref={setFieldRef('contactNumber')}
                 id="contact-number"
                 name="contactNumber"
                 type="tel"
@@ -186,15 +299,24 @@ export default function ContactSection({ profile }) {
                 placeholder="+91 98765 43210"
                 value={formData.contactNumber}
                 onChange={handleChange}
-                className="contact-input"
+                onBlur={handleBlur}
+                aria-invalid={Boolean(errors.contactNumber)}
+                aria-describedby={errors.contactNumber ? 'contact-number-error' : undefined}
+                className={`contact-input ${errors.contactNumber ? 'is-invalid' : ''}`}
               />
+              {errors.contactNumber && (
+                <span id="contact-number-error" className="contact-field-error">
+                  {errors.contactNumber}
+                </span>
+              )}
             </div>
 
             <div className="contact-field">
               <label htmlFor="contact-email" className="contact-label">
-                Email
+                Email <span className="contact-req" aria-hidden="true">*</span>
               </label>
               <input
+                ref={setFieldRef('email')}
                 id="contact-email"
                 name="email"
                 type="email"
@@ -203,40 +325,73 @@ export default function ContactSection({ profile }) {
                 placeholder="you@example.com"
                 value={formData.email}
                 onChange={handleChange}
-                className="contact-input"
+                onBlur={handleBlur}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                className={`contact-input ${errors.email ? 'is-invalid' : ''}`}
               />
+              {errors.email && (
+                <span id="contact-email-error" className="contact-field-error">
+                  {errors.email}
+                </span>
+              )}
             </div>
 
             <div className="contact-field">
               <label htmlFor="contact-subject" className="contact-label">
-                Subject
+                Subject <span className="contact-req" aria-hidden="true">*</span>
               </label>
               <input
+                ref={setFieldRef('subject')}
                 id="contact-subject"
                 name="subject"
                 type="text"
                 required
+                minLength={3}
+                maxLength={140}
                 placeholder="Project inquiry / Hiring / Collaboration"
                 value={formData.subject}
                 onChange={handleChange}
-                className="contact-input"
+                onBlur={handleBlur}
+                aria-invalid={Boolean(errors.subject)}
+                aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
+                className={`contact-input ${errors.subject ? 'is-invalid' : ''}`}
               />
+              {errors.subject && (
+                <span id="contact-subject-error" className="contact-field-error">
+                  {errors.subject}
+                </span>
+              )}
             </div>
 
             <div className="contact-field contact-field-full">
-              <label htmlFor="contact-message" className="contact-label">
-                Message
-              </label>
+              <div className="contact-label-row">
+                <label htmlFor="contact-message" className="contact-label">
+                  Message <span className="contact-req" aria-hidden="true">*</span>
+                </label>
+                <span className="contact-char-count">{messageLen} / 2000</span>
+              </div>
               <textarea
+                ref={setFieldRef('message')}
                 id="contact-message"
                 name="message"
                 rows={4}
                 required
+                minLength={10}
+                maxLength={2000}
                 placeholder="Tell me a little about your project or inquiry..."
                 value={formData.message}
                 onChange={handleChange}
-                className="contact-textarea"
+                onBlur={handleBlur}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                className={`contact-textarea ${errors.message ? 'is-invalid' : ''}`}
               />
+              {errors.message && (
+                <span id="contact-message-error" className="contact-field-error">
+                  {errors.message}
+                </span>
+              )}
             </div>
           </div>
 

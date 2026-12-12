@@ -492,11 +492,6 @@ html.js-reveal .reveal-section:not(.is-visible) {
   contain-intrinsic-size: auto 260px;
 }
 
-#contact.is-visible {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 540px;
-}
-
 .section-header {
   margin-bottom: 24px;
 }
@@ -978,15 +973,6 @@ html.js-reveal .reveal-section:not(.is-visible) {
   position: relative;
 }
 
-.contact-honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
-
 .contact-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1003,10 +989,27 @@ html.js-reveal .reveal-section:not(.is-visible) {
   grid-column: 1 / -1;
 }
 
+.contact-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .contact-label {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.contact-req {
+  color: var(--coral);
+}
+
+.contact-char-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   color: var(--text-muted);
 }
 
@@ -1039,6 +1042,23 @@ html.js-reveal .reveal-section:not(.is-visible) {
   outline: none;
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(230, 195, 142, 0.14);
+}
+
+.contact-input.is-invalid,
+.contact-textarea.is-invalid {
+  border-color: var(--coral);
+}
+
+.contact-input.is-invalid:focus,
+.contact-textarea.is-invalid:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(232, 131, 107, 0.16);
+}
+
+.contact-field-error {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--coral);
 }
 
 .contact-textarea {

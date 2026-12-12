@@ -13,6 +13,21 @@ export default function AboutSection({ profile }) {
           <div className="exp-date">{profile.location}</div>
           <div className="exp-body">
             <p className="exp-summary about-lead">{profile.about}</p>
+
+            <div className="about-highlights-grid">
+              <div className="about-mini-card">
+                <span className="mono-meta">Currently</span>
+                <p>Product Developer @ Qinso (E-Billing &amp; GeoMapping)</p>
+              </div>
+              <div className="about-mini-card">
+                <span className="mono-meta">Core Stack</span>
+                <p>React.js, Next.js, Node.js, Express, MongoDB &amp; Python</p>
+              </div>
+              <div className="about-mini-card">
+                <span className="mono-meta">Foundation</span>
+                <p>B.Sc. IT @ AVC College · 2+ yrs teaching Maths &amp; Science</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react';
 import { safeHttpUrl } from '../utils/safeUrl';
 
 /**
- * Clean modal for project notes and links with focus restoration and scroll locking.
+ * Interactive project quick-inspect modal with problem/architecture notes and case-study link.
  */
-export default function ProjectModal({ project, onClose }) {
+export default function ProjectModal({ project, onClose, onNavigate }) {
   const closeBtnRef = useRef(null);
 
   useEffect(() => {
@@ -44,7 +44,9 @@ export default function ProjectModal({ project, onClose }) {
     >
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-top">
-          <span className="mono-meta">{project.repoName}</span>
+          <span className="mono-meta">
+            {project.year} · {project.repoName}
+          </span>
           <button
             ref={closeBtnRef}
             type="button"
@@ -60,6 +62,20 @@ export default function ProjectModal({ project, onClose }) {
           {project.title}
         </h3>
         <p className="modal-summary">{project.summary}</p>
+
+        {project.problem && (
+          <div className="modal-section-note">
+            <span className="mono-meta">Problem</span>
+            <p>{project.problem}</p>
+          </div>
+        )}
+
+        {project.architecture && (
+          <div className="modal-section-note">
+            <span className="mono-meta">Architecture</span>
+            <p>{project.architecture}</p>
+          </div>
+        )}
 
         {project.highlights && project.highlights.length > 0 && (
           <ul className="modal-list">
@@ -96,6 +112,20 @@ export default function ProjectModal({ project, onClose }) {
               className="modal-demo-btn"
             >
               live demo ↗
+            </a>
+          )}
+          {project.slug && (
+            <a
+              href={`/projects/${project.slug}`}
+              className="modal-case-btn"
+              onClick={(e) => {
+                if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onClose();
+                onNavigate(`/projects/${project.slug}`);
+              }}
+            >
+              full case study →
             </a>
           )}
         </div>

@@ -10,10 +10,13 @@ export default function ExperienceSection({ experience = [] }) {
         <h2 className="section-heading">My Development Journey</h2>
       </div>
 
-      <div className="editorial-rows">
-        {experience.map((item) => (
-          <article key={`${item.company}-${item.role}`} className="exp-row">
-            <div className="exp-date">{item.period}</div>
+      <div className="editorial-rows timeline-rows">
+        {experience.map((item, idx) => (
+          <article key={`${item.company}-${item.role}`} className="exp-row timeline-row">
+            <div className="exp-date">
+              <span className={`timeline-dot ${idx === 0 ? 'is-live' : ''}`} aria-hidden="true" />
+              <span>{item.period}</span>
+            </div>
             <div className="exp-body">
               <h3 className="exp-role">
                 {item.role} <span className="exp-company">· {item.company}</span>

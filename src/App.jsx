@@ -163,7 +163,12 @@ export default function App({ initialPath }) {
           />
         ) : (
           <>
-            <Hero profile={portfolioData.profile} />
+            <Hero
+              profile={portfolioData.profile}
+              projectCount={portfolioData.projects.length}
+              liveCount={portfolioData.projects.filter((p) => Boolean(p.homepage)).length}
+              onExplore={navigate}
+            />
             <AboutSection profile={portfolioData.profile} />
             <ExperienceSection experience={portfolioData.experience} />
             <ProjectsSection
@@ -173,7 +178,11 @@ export default function App({ initialPath }) {
               query={projectQuery}
               onQueryChange={setProjectQuery}
             />
-            <SkillsSection skills={portfolioData.skills} onSelectSkill={handleSelectSkill} />
+            <SkillsSection
+              skills={portfolioData.skills}
+              onSelectSkill={handleSelectSkill}
+              activeQuery={projectQuery}
+            />
             <EducationSection education={portfolioData.education} />
             <ContactSection profile={portfolioData.profile} />
           </>
@@ -193,7 +202,11 @@ export default function App({ initialPath }) {
       <BottomDock profile={portfolioData.profile} onNavigate={navigate} />
       {selectedProject && (
         <Suspense fallback={null}>
-          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onNavigate={navigate}
+          />
         </Suspense>
       )}
     </div>

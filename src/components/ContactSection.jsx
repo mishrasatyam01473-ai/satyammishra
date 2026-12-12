@@ -1,3 +1,15 @@
+import { useState } from 'react';
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyejelkd';
+
+const INITIAL_FORM = {
+  name: '',
+  contactNumber: '',
+  email: '',
+  subject: '',
+  message: '',
+};
+
 function SocialIcon({ name }) {
   switch (name) {
     case 'email':
@@ -43,9 +55,13 @@ function SocialIcon({ name }) {
 }
 
 /**
- * Clean Contact section with centered email and social pills.
+ * Contact section with responsive Formspree inquiry form and social links bar.
  */
 export default function ContactSection({ profile }) {
+  const [formData, setFormData] = useState(INITIAL_FORM);
+  const [status, setStatus] = useState('idle');
+  const [feedback, setFeedback] = useState('');
+
   const socialItems = [
     { key: 'github', label: 'GitHub', url: profile.socials.github },
     { key: 'linkedin', label: 'LinkedIn', url: profile.socials.linkedin },
@@ -55,10 +71,193 @@ export default function ContactSection({ profile }) {
     { key: 'mastodon', label: 'Mastodon', url: profile.socials.mastodon },
   ].filter((item) => Boolean(item.url));
 
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (status !== 'idle') {
+      setStatus('idle');
+      setFeedback('');
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (status === 'submitting') return;
+
+    const digits = formData.contactNumber.replace(/\D/g, '');
+    if (digits.length < 7) {
+      setStatus('error');
+      setFeedback('Please enter a valid contact number with at least 7 digits.');
+      return;
+    }
+
+    setStatus('submitting');
+    setFeedback('');
+
+    try {
+      const payload = new FormData(e.currentTarget);
+      payload.set('_subject', formData.subject.trim());
+
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: payload,
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      if (response.ok) {
+        setStatus('success');
+        setFeedback("Thanks for reaching out — your message has been sent and I'll reply shortly.");
+        setFormData(INITIAL_FORM);
+        return;
+      }
+
+      const data = await response.json().catch(() => null);
+      const errMsg =
+        data?.errors?.map((err) => err.message).filter(Boolean).join(', ') ||
+        'Could not send message. Please check your details and try again.';
+      setStatus('error');
+      setFeedback(errMsg);
+    } catch {
+      setStatus('error');
+      setFeedback('Network error while sending your message. Please try again.');
+    }
+  };
+
   return (
     <section id="contact" className="section-shell reveal-section">
       <div className="section-header">
         <h2 className="section-heading instrument-serif contact-serif-title">Contact</h2>
+      </div>
+
+      <div className="contact-form-card">
+        <div className="contact-form-intro">
+          <span className="mono-meta">send a message</span>
+          <p className="exp-summary contact-form-subtitle">
+            Have a project, role, or collaboration in mind? Drop your details below.
+          </p>
+        </div>
+
+        <form
+          action={FORMSPREE_ENDPOINT}
+          method="POST"
+          onSubmit={handleSubmit}
+          className="contact-form"
+        >
+          <input
+            type="text"
+            name="_gotcha"
+            className="contact-honeypot"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+
+          <div className="contact-form-grid">
+            <div className="contact-field">
+              <label htmlFor="contact-name" className="contact-label">
+                Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autoComplete="name"
+                placeholder="Your full name"
+                value={formData.name}
+                onChange={handleChange}
+                className="contact-input"
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-number" className="contact-label">
+                Contact Number
+              </label>
+              <input
+                id="contact-number"
+                name="contactNumber"
+                type="tel"
+                inputMode="tel"
+                required
+                autoComplete="tel"
+                placeholder="+91 98765 43210"
+                value={formData.contactNumber}
+                onChange={handleChange}
+                className="contact-input"
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-email" className="contact-label">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                className="contact-input"
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-subject" className="contact-label">
+                Subject
+              </label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                required
+                placeholder="Project inquiry / Hiring / Collaboration"
+                value={formData.subject}
+                onChange={handleChange}
+                className="contact-input"
+              />
+            </div>
+
+            <div className="contact-field contact-field-full">
+              <label htmlFor="contact-message" className="contact-label">
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={4}
+                required
+                placeholder="Tell me a little about your project or inquiry..."
+                value={formData.message}
+                onChange={handleChange}
+                className="contact-textarea"
+              />
+            </div>
+          </div>
+
+          <div className="contact-form-footer">
+            <div
+              className={`contact-status ${status === 'success' ? 'is-success' : ''} ${status === 'error' ? 'is-error' : ''}`}
+              role="status"
+              aria-live="polite"
+            >
+              {feedback}
+            </div>
+
+            <button
+              type="submit"
+              disabled={status === 'submitting'}
+              className="submit-btn contact-submit-btn"
+            >
+              {status === 'submitting' ? 'sending...' : 'send message →'}
+            </button>
+          </div>
+        </form>
       </div>
 
       <div className="social-bar" aria-label="Contact and social links">

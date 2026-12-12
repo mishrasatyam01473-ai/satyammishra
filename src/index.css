@@ -435,10 +435,14 @@ html.js-reveal .reveal-section:not(.is-visible) {
 }
 
 #skills.is-visible,
-#education.is-visible,
-#contact.is-visible {
+#education.is-visible {
   content-visibility: auto;
   contain-intrinsic-size: auto 260px;
+}
+
+#contact.is-visible {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 540px;
 }
 
 .section-header {
@@ -784,6 +788,128 @@ html.js-reveal .reveal-section:not(.is-visible) {
 /* ==========================================================================
    Contact Section
    ========================================================================== */
+.contact-form-card {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px -18px rgba(0, 0, 0, 0.85);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.contact-form-intro {
+  margin-bottom: 18px;
+}
+
+.contact-form-subtitle {
+  margin-top: 4px;
+}
+
+.contact-form {
+  position: relative;
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.contact-field-full {
+  grid-column: 1 / -1;
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.contact-input,
+.contact-textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  padding: 11px 13px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.contact-input::placeholder,
+.contact-textarea::placeholder {
+  color: rgba(201, 196, 186, 0.44);
+}
+
+.contact-input:hover,
+.contact-textarea:hover {
+  border-color: var(--border-strong);
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(230, 195, 142, 0.14);
+}
+
+.contact-textarea {
+  min-height: 118px;
+  resize: vertical;
+}
+
+.contact-form-footer {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.contact-status {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  min-height: 20px;
+}
+
+.contact-status.is-success {
+  color: #8bd3a8;
+}
+
+.contact-status.is-error {
+  color: var(--coral);
+}
+
+.contact-submit-btn {
+  flex-shrink: 0;
+}
+
+.contact-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
 .social-bar {
   display: flex;
   flex-direction: column;
@@ -1105,6 +1231,30 @@ html.js-reveal .reveal-section:not(.is-visible) {
   }
 
   .filter-capsule {
+    justify-content: center;
+  }
+
+  .contact-form-card {
+    padding: 18px;
+  }
+
+  .contact-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .contact-input,
+  .contact-textarea {
+    font-size: 1rem;
+  }
+
+  .contact-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
     justify-content: center;
   }
 

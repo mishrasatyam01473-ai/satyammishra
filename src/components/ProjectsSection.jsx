@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { safeHttpUrl } from '../utils/safeUrl';
 
 const FILTERS = [
@@ -34,19 +34,6 @@ export default function ProjectsSection({
   onQueryChange,
 }) {
   const [activeFilter, setActiveFilter] = useState('all');
-  const searchInputRef = useRef(null);
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      e.preventDefault();
-      searchInputRef.current?.focus();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -102,29 +89,17 @@ export default function ProjectsSection({
           ))}
         </div>
 
-        <div className="project-search-wrap">
-          <input
-            ref={searchInputRef}
-            type="search"
-            value={query}
-            onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="Filter by stack or title..."
-            aria-label="Filter projects by technology or title"
-            className="project-search-input"
-          />
-          {query ? (
-            <button
-              type="button"
-              onClick={() => onQueryChange('')}
-              className="project-search-clear"
-              aria-label="Clear search filter"
-            >
-              ✕
-            </button>
-          ) : (
-            <kbd className="project-search-kbd" aria-hidden="true">/</kbd>
-          )}
-        </div>
+        {query.trim() && (
+          <button
+            type="button"
+            onClick={() => onQueryChange('')}
+            className="active-tag-clear"
+            aria-label="Clear active technology filter"
+          >
+            <span>tag: {query}</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        )}
       </div>
 
       {filtered.length === 0 ? (

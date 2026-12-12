@@ -46,8 +46,41 @@ export default function App({ initialPath }) {
   );
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectQuery, setProjectQuery] = useState('');
+  const [theme, setTheme] = useState('dark');
 
   const activeProject = getProjectFromPath(pathname);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('portfolio-theme');
+      if (saved === 'sunlight') {
+        document.documentElement.dataset.theme = 'sunlight';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#fdf6df');
+        setTheme('sunlight');
+      }
+    } catch {
+      // Storage may be unavailable in restricted contexts
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === 'sunlight' ? 'dark' : 'sunlight';
+      if (next === 'sunlight') {
+        document.documentElement.dataset.theme = 'sunlight';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#fdf6df');
+      } else {
+        delete document.documentElement.dataset.theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#141519');
+      }
+      try {
+        window.localStorage.setItem('portfolio-theme', next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, []);
 
   const navigate = useCallback((target) => {
     if (typeof window === 'undefined') return;
@@ -199,7 +232,12 @@ export default function App({ initialPath }) {
         </div>
       </footer>
 
-      <BottomDock profile={portfolioData.profile} onNavigate={navigate} />
+      <BottomDock
+        profile={portfolioData.profile}
+        onNavigate={navigate}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
       {selectedProject && (
         <Suspense fallback={null}>
           <ProjectModal

@@ -16,10 +16,74 @@
   --chip-text: #ddd8ce;
   --dock-hover-bg: rgba(255, 255, 255, 0.08);
   --dock-hover-text: #ffffff;
+  --dock-accent-hover-text: #0c0c0c;
   --list-text: #cfd2da;
+  --shell-aura: rgba(240, 196, 138, 0.055);
+  --shell-aura-secondary: rgba(241, 106, 75, 0.02);
+  --shell-dot: rgba(255, 255, 255, 0.045);
+  --avatar-glow: radial-gradient(circle, rgba(230, 195, 142, 0.16), rgba(232, 131, 107, 0.06) 52%, transparent 74%);
+  --glass-card: rgba(27, 29, 35, 0.72);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px -18px rgba(0, 0, 0, 0.85);
+  --featured-border: rgba(230, 195, 142, 0.24);
+  --featured-bg: linear-gradient(145deg, rgba(230, 195, 142, 0.05), var(--surface) 45%);
+  --spotlight-glow: rgba(240, 196, 138, 0.1);
+  --live-badge-bg: rgba(110, 231, 168, 0.12);
+  --live-badge-border: rgba(110, 231, 168, 0.34);
+  --live-badge-text: #8be8b6;
+  --note-bg: rgba(20, 21, 25, 0.55);
+  --backdrop-bg: rgba(8, 8, 10, 0.8);
+  --placeholder-color: rgba(201, 196, 186, 0.44);
+  --focus-ring: rgba(230, 195, 142, 0.14);
+  --status-success: #8bd3a8;
+  --social-icon-bg: rgba(240, 196, 138, 0.1);
+  --social-icon-hover-bg: rgba(241, 106, 75, 0.18);
+  --nav-active-glow: 0 0 12px rgba(240, 196, 138, 0.35);
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root[data-theme='sunlight'] {
+  color-scheme: light;
+  --bg: #fdf6df;
+  --surface: #fffaf0;
+  --surface-hover: #fff2d4;
+  --border: rgba(120, 79, 24, 0.15);
+  --border-strong: rgba(166, 98, 8, 0.36);
+  --text: #1f170d;
+  --text-body: #433422;
+  --text-muted: #6f5b43;
+  --coral: #c44d2f;
+  --coral-solid: #b84226;
+  --gold: #a66208;
+  --nav-bg: rgba(255, 250, 236, 0.90);
+  --chip-bg: rgba(166, 98, 8, 0.08);
+  --chip-border: rgba(166, 98, 8, 0.22);
+  --chip-text: #4a3519;
+  --dock-hover-bg: rgba(166, 98, 8, 0.11);
+  --dock-hover-text: #1f170d;
+  --dock-accent-hover-text: #ffffff;
+  --list-text: #3b2d1c;
+  --shell-aura: rgba(251, 191, 36, 0.24);
+  --shell-aura-secondary: rgba(245, 158, 11, 0.09);
+  --shell-dot: rgba(166, 98, 8, 0.075);
+  --avatar-glow: radial-gradient(circle, rgba(251, 191, 36, 0.26), rgba(232, 131, 107, 0.10) 52%, transparent 74%);
+  --glass-card: rgba(255, 250, 238, 0.88);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 28px -18px rgba(120, 79, 24, 0.22);
+  --featured-border: rgba(166, 98, 8, 0.30);
+  --featured-bg: linear-gradient(145deg, rgba(251, 191, 36, 0.16), var(--surface) 50%);
+  --spotlight-glow: rgba(245, 158, 11, 0.14);
+  --live-badge-bg: rgba(22, 101, 52, 0.10);
+  --live-badge-border: rgba(22, 101, 52, 0.30);
+  --live-badge-text: #166534;
+  --note-bg: rgba(247, 236, 204, 0.65);
+  --backdrop-bg: rgba(31, 23, 13, 0.52);
+  --placeholder-color: rgba(67, 52, 34, 0.48);
+  --focus-ring: rgba(166, 98, 8, 0.16);
+  --status-success: #166534;
+  --social-icon-bg: rgba(166, 98, 8, 0.10);
+  --social-icon-hover-bg: rgba(196, 77, 47, 0.14);
+  --nav-active-glow: 0 0 12px rgba(217, 119, 6, 0.22);
 }
 
 *,
@@ -35,6 +99,7 @@ html {
   background-color: var(--bg);
   color: var(--text);
   overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 body {
@@ -45,6 +110,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 ::selection {
@@ -204,7 +270,7 @@ button {
 }
 
 .nav-link.is-active {
-  text-shadow: 0 0 12px rgba(240, 196, 138, 0.35);
+  text-shadow: var(--nav-active-glow);
 }
 
 section[id] {
@@ -218,8 +284,8 @@ section[id] {
   position: relative;
   min-height: 100vh;
   background-image:
-    radial-gradient(ellipse 75% 420px at 50% 0%, rgba(240, 196, 138, 0.055), rgba(241, 106, 75, 0.02) 52%, transparent 100%),
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    radial-gradient(ellipse 75% 420px at 50% 0%, var(--shell-aura), var(--shell-aura-secondary) 52%, transparent 100%),
+    radial-gradient(var(--shell-dot) 1px, transparent 1px);
   background-size: 100% 100%, 28px 28px;
 }
 
@@ -276,7 +342,7 @@ section[id] {
   width: 210px;
   height: 210px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(230, 195, 142, 0.16), rgba(232, 131, 107, 0.06) 52%, transparent 74%);
+  background: var(--avatar-glow);
   pointer-events: none;
 }
 
@@ -439,7 +505,7 @@ section[id] {
   padding: 12px 10px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: rgba(27, 29, 35, 0.72);
+  background: var(--glass-card);
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
@@ -675,7 +741,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(240, 196, 138, 0.1),
+      var(--spotlight-glow),
       transparent 70%);
   transition: opacity 0.25s ease;
 }
@@ -719,7 +785,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
 
 .filter-pill.active {
   background: var(--bg);
-  color: #ffffff;
+  color: var(--text);
 }
 
 .active-tag-clear {
@@ -752,7 +818,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px -18px rgba(0, 0, 0, 0.85);
+  box-shadow: var(--card-shadow);
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -762,8 +828,8 @@ html.js-reveal .reveal-section:not(.is-visible) {
 
 .repo-card.is-featured-wide {
   grid-column: 1 / -1;
-  border-color: rgba(230, 195, 142, 0.24);
-  background: linear-gradient(145deg, rgba(230, 195, 142, 0.05), var(--surface) 45%);
+  border-color: var(--featured-border);
+  background: var(--featured-bg);
 }
 
 .repo-card:hover {
@@ -793,9 +859,9 @@ html.js-reveal .reveal-section:not(.is-visible) {
   text-transform: uppercase;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(110, 231, 168, 0.12);
-  border: 1px solid rgba(110, 231, 168, 0.34);
-  color: #8be8b6;
+  background: var(--live-badge-bg);
+  border: 1px solid var(--live-badge-border);
+  color: var(--live-badge-text);
 }
 
 .repo-title {
@@ -844,7 +910,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
 .tech-chip-btn:hover,
 .tech-chip-btn.is-active {
   border-color: var(--gold);
-  background: rgba(230, 195, 142, 0.12);
+  background: var(--chip-bg);
   color: var(--gold);
 }
 
@@ -961,7 +1027,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px -18px rgba(0, 0, 0, 0.85);
+  box-shadow: var(--card-shadow);
   padding: 24px;
   margin-bottom: 28px;
 }
@@ -1026,7 +1092,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
 
 .contact-input::placeholder,
 .contact-textarea::placeholder {
-  color: rgba(201, 196, 186, 0.44);
+  color: var(--placeholder-color);
 }
 
 .contact-input:hover,
@@ -1038,7 +1104,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
 .contact-textarea:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(230, 195, 142, 0.14);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .contact-textarea {
@@ -1062,7 +1128,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
 }
 
 .contact-status.is-success {
-  color: #8bd3a8;
+  color: var(--status-success);
 }
 
 .contact-status.is-error {
@@ -1140,13 +1206,13 @@ html.js-reveal .reveal-section:not(.is-visible) {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(240, 196, 138, 0.1);
+  background: var(--social-icon-bg);
   color: var(--gold);
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .social-pill:hover .social-icon-box {
-  background: rgba(241, 106, 75, 0.18);
+  background: var(--social-icon-hover-bg);
   color: var(--coral);
 }
 
@@ -1187,7 +1253,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(8, 8, 10, 0.8);
+  background: var(--backdrop-bg);
   backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
@@ -1239,7 +1305,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
   padding: 10px 12px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: rgba(20, 21, 25, 0.55);
+  background: var(--note-bg);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1292,7 +1358,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
 
 .modal-case-btn:hover {
   border-color: var(--gold);
-  background: rgba(230, 195, 142, 0.1);
+  background: var(--chip-bg);
 }
 
 .site-footer {
@@ -1339,6 +1405,25 @@ html.js-reveal .reveal-section:not(.is-visible) {
   transition: background 0.18s ease, color 0.18s ease;
 }
 
+.dock-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
 .dock-item:hover {
   background: var(--dock-hover-bg);
   color: var(--dock-hover-text);
@@ -1352,7 +1437,7 @@ html.js-reveal .reveal-section:not(.is-visible) {
 
 .dock-accent:hover {
   background: var(--coral);
-  color: #0c0c0c;
+  color: var(--dock-accent-hover-text);
 }
 
 /* ==========================================================================

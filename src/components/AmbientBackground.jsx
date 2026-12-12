@@ -21,40 +21,18 @@ export default function AmbientBackground() {
     let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const glowRadius = 420;
-    const darkGlow = document.createElement('canvas');
-    darkGlow.width = glowRadius * 2;
-    darkGlow.height = glowRadius * 2;
-    const darkGlowCtx = darkGlow.getContext('2d');
-    if (darkGlowCtx) {
-      const g = darkGlowCtx.createRadialGradient(glowRadius, glowRadius, 0, glowRadius, glowRadius, glowRadius);
+    const glowSprite = document.createElement('canvas');
+    glowSprite.width = glowRadius * 2;
+    glowSprite.height = glowRadius * 2;
+    const glowCtx = glowSprite.getContext('2d');
+    if (glowCtx) {
+      const g = glowCtx.createRadialGradient(glowRadius, glowRadius, 0, glowRadius, glowRadius, glowRadius);
       g.addColorStop(0, 'rgba(240, 196, 138, 0.055)');
       g.addColorStop(0.55, 'rgba(241, 106, 75, 0.022)');
       g.addColorStop(1, 'rgba(20, 21, 25, 0)');
-      darkGlowCtx.fillStyle = g;
-      darkGlowCtx.fillRect(0, 0, darkGlow.width, darkGlow.height);
+      glowCtx.fillStyle = g;
+      glowCtx.fillRect(0, 0, glowSprite.width, glowSprite.height);
     }
-
-    const sunGlow = document.createElement('canvas');
-    sunGlow.width = glowRadius * 2;
-    sunGlow.height = glowRadius * 2;
-    const sunGlowCtx = sunGlow.getContext('2d');
-    if (sunGlowCtx) {
-      const g = sunGlowCtx.createRadialGradient(glowRadius, glowRadius, 0, glowRadius, glowRadius, glowRadius);
-      g.addColorStop(0, 'rgba(245, 178, 36, 0.14)');
-      g.addColorStop(0.5, 'rgba(232, 131, 107, 0.05)');
-      g.addColorStop(1, 'rgba(253, 246, 223, 0)');
-      sunGlowCtx.fillStyle = g;
-      sunGlowCtx.fillRect(0, 0, sunGlow.width, sunGlow.height);
-    }
-
-    let isSunlight = document.documentElement.dataset.theme === 'sunlight';
-    const themeObserver = new MutationObserver(() => {
-      isSunlight = document.documentElement.dataset.theme === 'sunlight';
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
 
     const applySize = () => {
       width = window.innerWidth;
@@ -112,15 +90,9 @@ export default function AmbientBackground() {
 
     const drawNakshatraStar = (x, y, radius, strength, warm) => {
       const arm = radius * (2.6 + strength * 2.2);
-      if (isSunlight) {
-        ctx.strokeStyle = warm
-          ? `rgba(180, 96, 8, ${0.46 * strength})`
-          : `rgba(196, 77, 47, ${0.36 * strength})`;
-      } else {
-        ctx.strokeStyle = warm
-          ? `rgba(230, 195, 142, ${0.42 * strength})`
-          : `rgba(238, 242, 244, ${0.34 * strength})`;
-      }
+      ctx.strokeStyle = warm
+        ? `rgba(230, 195, 142, ${0.42 * strength})`
+        : `rgba(238, 242, 244, ${0.34 * strength})`;
       ctx.lineWidth = 0.85;
       ctx.beginPath();
       ctx.moveTo(x - arm, y);
@@ -133,10 +105,8 @@ export default function AmbientBackground() {
     const draw = (now = performance.now()) => {
       ctx.clearRect(0, 0, width, height);
 
-      if (isSunlight && sunGlowCtx) {
-        ctx.drawImage(sunGlow, mouse.x - glowRadius, mouse.y - glowRadius);
-      } else if (!isSunlight && darkGlowCtx) {
-        ctx.drawImage(darkGlow, mouse.x - glowRadius, mouse.y - glowRadius);
+      if (glowCtx) {
+        ctx.drawImage(glowSprite, mouse.x - glowRadius, mouse.y - glowRadius);
       }
 
       // Active motion boosts constellation luminosity; resting keeps a gentle glow
@@ -191,15 +161,9 @@ export default function AmbientBackground() {
 
         ctx.beginPath();
         ctx.arc(d.x, d.y, starRadius, 0, Math.PI * 2);
-        if (isSunlight) {
-          ctx.fillStyle = d.warm
-            ? `rgba(172, 92, 6, ${starAlpha * 0.72})`
-            : `rgba(130, 88, 38, ${starAlpha * 0.56})`;
-        } else {
-          ctx.fillStyle = d.warm
-            ? `rgba(240, 196, 138, ${starAlpha})`
-            : `rgba(238, 242, 244, ${starAlpha * 0.88})`;
-        }
+        ctx.fillStyle = d.warm
+          ? `rgba(240, 196, 138, ${starAlpha})`
+          : `rgba(238, 242, 244, ${starAlpha * 0.88})`;
         ctx.fill();
 
         if (boost > 0.42) {
@@ -241,17 +205,10 @@ export default function AmbientBackground() {
               0.68;
 
             if (alpha > 0.025) {
-              if (isSunlight) {
-                ctx.strokeStyle =
-                  a.dot.warm || b.dot.warm
-                    ? `rgba(166, 98, 8, ${alpha * 0.78})`
-                    : `rgba(196, 77, 47, ${alpha * 0.55})`;
-              } else {
-                ctx.strokeStyle =
-                  a.dot.warm || b.dot.warm
-                    ? `rgba(230, 195, 142, ${alpha})`
-                    : `rgba(238, 242, 244, ${alpha * 0.72})`;
-              }
+              ctx.strokeStyle =
+                a.dot.warm || b.dot.warm
+                  ? `rgba(230, 195, 142, ${alpha})`
+                  : `rgba(238, 242, 244, ${alpha * 0.72})`;
               ctx.beginPath();
               ctx.moveTo(a.dot.x, a.dot.y);
               ctx.lineTo(b.dot.x, b.dot.y);
@@ -265,11 +222,9 @@ export default function AmbientBackground() {
         // Light anchor threads from cursor to its 3 nearest Nakshatra stars
         for (let i = 0; i < Math.min(3, nearby.length); i += 1) {
           const star = nearby[i];
-          const cursorAlpha = star.boost * (isSunlight ? 0.28 : 0.24);
+          const cursorAlpha = star.boost * 0.24;
           if (cursorAlpha > 0.02) {
-            ctx.strokeStyle = isSunlight
-              ? `rgba(196, 77, 47, ${cursorAlpha})`
-              : `rgba(232, 131, 107, ${cursorAlpha})`;
+            ctx.strokeStyle = `rgba(232, 131, 107, ${cursorAlpha})`;
             ctx.beginPath();
             ctx.moveTo(mouse.x, mouse.y);
             ctx.lineTo(star.dot.x, star.dot.y);
@@ -299,7 +254,6 @@ export default function AmbientBackground() {
 
     return () => {
       cancelAnimationFrame(animId);
-      themeObserver.disconnect();
       window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('touchstart', handleTouch);
       window.removeEventListener('touchmove', handleTouch);

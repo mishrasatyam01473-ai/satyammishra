@@ -22,27 +22,6 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
-:root[data-theme='blueprint'] {
-  --bg: #0b1523;
-  --surface: #111e31;
-  --surface-hover: #16263d;
-  --border: rgba(122, 180, 232, 0.16);
-  --border-strong: rgba(122, 180, 232, 0.36);
-  --text: #e6eff8;
-  --text-body: #b8cadb;
-  --text-muted: #7f9bb8;
-  --coral: #7ab4e8;
-  --coral-solid: #3d7cb8;
-  --gold: #8bd3c7;
-  --nav-bg: rgba(11, 21, 35, 0.9);
-  --chip-bg: rgba(122, 180, 232, 0.09);
-  --chip-border: rgba(122, 180, 232, 0.22);
-  --chip-text: #c2ddf5;
-  --dock-hover-bg: rgba(122, 180, 232, 0.14);
-  --dock-hover-text: #f0f6fc;
-  --list-text: #c2d4e6;
-}
-
 *,
 *::before,
 *::after {
@@ -56,7 +35,6 @@ html {
   background-color: var(--bg);
   color: var(--text);
   overflow-x: clip;
-  transition: background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1), color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
@@ -67,7 +45,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  transition: background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1), color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::selection {
@@ -240,7 +217,6 @@ section[id] {
     radial-gradient(ellipse 75% 420px at 50% 0%, rgba(240, 196, 138, 0.055), rgba(241, 106, 75, 0.02) 52%, transparent 100%),
     radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 100% 100%, 28px 28px;
-  transition: background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1), color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .main-content {
@@ -1148,188 +1124,6 @@ html.js-reveal .reveal-section:not(.is-visible) {
   .dock-item {
     font-size: 0.76rem;
     padding: 6px 10px;
-  }
-}
-
-/* ==========================================================================
-   Draggable Circular Wave Orb & Blueprint / Daylight Modes
-   ========================================================================== */
-
-.app-shell::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(122, 180, 232, 0.14), transparent 65%),
-    radial-gradient(circle at 80% 80%, rgba(139, 211, 199, 0.08), transparent 55%),
-    linear-gradient(rgba(122, 180, 232, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(122, 180, 232, 0.032) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.app-shell.mode-blueprint::before {
-  opacity: 1;
-}
-
-.hero-headline,
-.hero-serif,
-.hero-bio,
-.hero-arc-text,
-.section-header,
-.section-heading,
-.exp-row,
-.exp-date,
-.exp-role,
-.exp-company,
-.exp-sublist,
-.edu-inst,
-.exp-summary,
-.repo-title,
-.repo-summary,
-.mono-meta,
-.nav-link,
-.site-footer,
-.spec-label,
-.project-detail-hero,
-.project-inline-link {
-  transition:
-    color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    fill 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.top-nav nav,
-.repo-card,
-.tech-chip,
-.stack-pill,
-.social-pill,
-.social-icon-box,
-.filter-pill,
-.dock-item,
-.bottom-dock,
-.cli-badge,
-.filter-capsule,
-.avatar-ring,
-.scroll-progress-fill,
-.submit-btn,
-.modal-demo-btn,
-.modal-dialog,
-.repo-link-btn {
-  transition:
-    background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.24s ease;
-}
-
-.floating-orb-wrap {
-  position: fixed;
-  right: 26px;
-  bottom: 84px;
-  z-index: 65;
-  width: 50px;
-  height: 50px;
-}
-
-.floating-orb {
-  position: relative;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--gold);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.38),
-    0 0 18px rgba(240, 196, 138, 0.18);
-  transition:
-    transform 0.22s ease,
-    background-color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    color 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.floating-orb:hover {
-  transform: scale(1.07);
-  border-color: var(--coral);
-  color: var(--coral);
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.44),
-    0 0 24px rgba(241, 106, 75, 0.28);
-}
-
-.floating-orb.is-dragging {
-  cursor: grabbing;
-  transform: scale(1.1);
-  border-color: var(--gold);
-  transition: none;
-}
-
-.floating-orb.mode-blueprint {
-  border-color: #7ab4e8;
-  color: #7ab4e8;
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.42),
-    0 0 22px rgba(122, 180, 232, 0.28);
-}
-
-.floating-orb.is-pulsing::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1.5px solid var(--coral);
-  animation: orbRingRipple 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  pointer-events: none;
-}
-
-.floating-orb-icon {
-  width: 22px;
-  height: 22px;
-  animation: orbSlowSpin 14s linear infinite;
-}
-
-@keyframes orbSlowSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbRingRipple {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.95);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.2);
-  }
-}
-
-@media (max-width: 640px) {
-  .floating-orb-wrap {
-    right: 16px;
-    bottom: 74px;
-  }
-
-  .floating-orb {
-    width: 46px;
-    height: 46px;
   }
 }
 

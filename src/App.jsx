@@ -1,11 +1,10 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import AboutSection from './components/AboutSection';
 import AmbientBackground from './components/AmbientBackground';
 import BottomDock from './components/BottomDock';
 import ContactSection from './components/ContactSection';
 import EducationSection from './components/EducationSection';
 import ExperienceSection from './components/ExperienceSection';
-import FloatingOrb from './components/FloatingOrb';
 import Hero from './components/Hero';
 import IntroLoader from './components/IntroLoader';
 import Navbar from './components/Navbar';
@@ -25,7 +24,6 @@ import {
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
-const BLUEPRINT_DURATION_MS = 10000;
 
 function normalizePath(rawPath = '/') {
   const clean = rawPath.split('#')[0].split('?')[0].replace(/\/+$/, '');
@@ -48,8 +46,6 @@ export default function App({ initialPath }) {
   );
   const [selectedProject, setSelectedProject] = useState(null);
   const [projectQuery, setProjectQuery] = useState('');
-  const [themeMode, setThemeMode] = useState('obsidian');
-  const effectTimerRef = useRef(0);
 
   const activeProject = getProjectFromPath(pathname);
 
@@ -152,42 +148,8 @@ export default function App({ initialPath }) {
       .map((offset) => slugged[(idx + offset) % slugged.length]);
   })();
 
-  const runWaveTransition = useCallback((nextMode) => {
-    if (nextMode === 'obsidian') {
-      delete document.documentElement.dataset.theme;
-    } else {
-      document.documentElement.dataset.theme = nextMode;
-    }
-    setThemeMode(nextMode);
-  }, []);
-
-  const toggleBlueprintEffect = useCallback(
-    (originX, originY, getCurrentCenter) => {
-      clearTimeout(effectTimerRef.current);
-      const nextMode = themeMode === 'blueprint' ? 'obsidian' : 'blueprint';
-      runWaveTransition(nextMode);
-
-      if (nextMode === 'blueprint') {
-        effectTimerRef.current = setTimeout(() => {
-          const center = typeof getCurrentCenter === 'function' ? getCurrentCenter() : { x: originX, y: originY };
-          runWaveTransition('obsidian');
-          window.dispatchEvent(
-            new CustomEvent('portfolio:orb-pulse', {
-              detail: { x: center.x, y: center.y, active: false },
-            })
-          );
-        }, BLUEPRINT_DURATION_MS);
-      }
-
-      return nextMode;
-    },
-    [runWaveTransition, themeMode]
-  );
-
-  useEffect(() => () => clearTimeout(effectTimerRef.current), []);
-
   return (
-    <div className={`app-shell mode-${themeMode}`}>
+    <div className="app-shell">
       <AmbientBackground />
       <IntroLoader />
       <Navbar isProjectPage={Boolean(activeProject)} onNavigate={navigate} />
@@ -229,7 +191,6 @@ export default function App({ initialPath }) {
       </footer>
 
       <BottomDock profile={portfolioData.profile} onNavigate={navigate} />
-      <FloatingOrb themeMode={themeMode} onToggleEffect={toggleBlueprintEffect} />
       <Suspense fallback={null}>
         <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       </Suspense>

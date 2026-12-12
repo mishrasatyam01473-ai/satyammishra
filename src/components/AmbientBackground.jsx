@@ -17,12 +17,26 @@ export default function AmbientBackground() {
     let animId = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    const glowRadius = 420;
+    const glowSprite = document.createElement('canvas');
+    glowSprite.width = glowRadius * 2;
+    glowSprite.height = glowRadius * 2;
+    const glowCtx = glowSprite.getContext('2d');
+    if (glowCtx) {
+      const g = glowCtx.createRadialGradient(glowRadius, glowRadius, 0, glowRadius, glowRadius, glowRadius);
+      g.addColorStop(0, 'rgba(240, 196, 138, 0.048)');
+      g.addColorStop(0.55, 'rgba(241, 106, 75, 0.02)');
+      g.addColorStop(1, 'rgba(20, 21, 25, 0)');
+      glowCtx.fillStyle = g;
+      glowCtx.fillRect(0, 0, glowSprite.width, glowSprite.height);
+    }
 
     const applySize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -39,7 +53,7 @@ export default function AmbientBackground() {
     };
 
     window.addEventListener('mousemove', handleMove, { passive: true });
-    window.addEventListener('resize', applySize);
+    window.addEventListener('resize', applySize, { passive: true });
 
     const count = Math.min(72, Math.max(28, Math.floor((width * height) / 22000)));
     const dots = Array.from({ length: count }, () => ({
@@ -55,12 +69,9 @@ export default function AmbientBackground() {
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 420);
-      glow.addColorStop(0, 'rgba(240, 196, 138, 0.048)');
-      glow.addColorStop(0.55, 'rgba(241, 106, 75, 0.02)');
-      glow.addColorStop(1, 'rgba(20, 21, 25, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
+      if (glowCtx) {
+        ctx.drawImage(glowSprite, mouse.x - glowRadius, mouse.y - glowRadius);
+      }
 
       for (const d of dots) {
         if (!reduceMotion) {
@@ -80,25 +91,36 @@ export default function AmbientBackground() {
 
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        if (d.warm) {
-          ctx.fillStyle = `rgba(240, 196, 138, ${d.alpha})`;
-        } else {
-          ctx.fillStyle = `rgba(238, 242, 244, ${d.alpha * 0.8})`;
-        }
+        ctx.fillStyle = d.warm
+          ? `rgba(240, 196, 138, ${d.alpha})`
+          : `rgba(238, 242, 244, ${d.alpha * 0.8})`;
         ctx.fill();
       }
 
-      if (!reduceMotion) {
+      if (!reduceMotion && !document.hidden) {
         animId = requestAnimationFrame(draw);
+      } else {
+        animId = 0;
       }
     };
 
+    const handleVisibility = () => {
+      if (!document.hidden && !reduceMotion && !animId) {
+        animId = requestAnimationFrame(draw);
+      } else if (document.hidden && animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
     draw();
 
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('resize', applySize);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
 

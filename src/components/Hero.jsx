@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * Hero section with curved name arc, 3D hover-flip portrait,
@@ -7,7 +7,10 @@ import { useState } from 'react';
 export default function Hero({ profile }) {
   const [copied, setCopied] = useState(false);
   const [flipped, setFlipped] = useState(false);
+  const copyTimerRef = useRef(0);
   const cliCommand = 'npx satyam';
+
+  useEffect(() => () => clearTimeout(copyTimerRef.current), []);
 
   const handleCopyCli = async () => {
     try {
@@ -16,7 +19,8 @@ export default function Hero({ profile }) {
       // Clipboard API may be unavailable in restricted contexts
     }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
   };
 
   return (

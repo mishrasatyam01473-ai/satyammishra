@@ -3,6 +3,10 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.jsx';
 
+for (const link of document.querySelectorAll('link[data-async-font]')) {
+  link.media = 'all';
+}
+
 const rootEl = document.getElementById('root');
 const tree = (
   <StrictMode>

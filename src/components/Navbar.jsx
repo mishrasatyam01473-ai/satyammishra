@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'home' },
@@ -9,24 +9,35 @@ const NAV_ITEMS = [
 ];
 
 /**
- * Sticky top navigation with scroll-progress bar and active section indicator.
+ * Sticky top navigation with GPU-composited scroll-progress bar and active section indicator.
  */
 export default function Navbar({ isProjectPage = false, onNavigate }) {
   const [activeId, setActiveId] = useState(isProjectPage ? 'projects' : 'hero');
-  const [progress, setProgress] = useState(0);
+  const progressFillRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const fill = progressFillRef.current;
+      if (!fill) return;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      setProgress(pct);
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateProgress);
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    updateProgress();
 
     if (isProjectPage) {
-      return () => window.removeEventListener('scroll', onScroll);
+      return () => {
+        window.removeEventListener('scroll', onScroll);
+        cancelAnimationFrame(rafId);
+      };
     }
 
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
@@ -45,6 +56,7 @@ export default function Navbar({ isProjectPage = false, onNavigate }) {
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(rafId);
       observer.disconnect();
     };
   }, [isProjectPage]);
@@ -54,7 +66,7 @@ export default function Navbar({ isProjectPage = false, onNavigate }) {
   return (
     <>
       <div className="scroll-progress-bar" aria-hidden="true">
-        <div className="scroll-progress-fill" style={{ width: `${progress}%` }} />
+        <div ref={progressFillRef} className="scroll-progress-fill" />
       </div>
       <header className="top-nav">
         <nav aria-label="Primary navigation">

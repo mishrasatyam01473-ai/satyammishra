@@ -9,10 +9,17 @@ const FILTERS = [
   { key: 'live', label: 'live' },
 ];
 
+let spotlightRaf = 0;
 function handleCardSpotlight(e) {
-  const rect = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  const card = e.currentTarget;
+  const { clientX, clientY } = e;
+  if (spotlightRaf) return;
+  spotlightRaf = requestAnimationFrame(() => {
+    spotlightRaf = 0;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${clientX - rect.left}px`);
+    card.style.setProperty('--my', `${clientY - rect.top}px`);
+  });
 }
 
 /**

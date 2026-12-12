@@ -1393,6 +1393,14 @@ html.js-reveal .reveal-section:not(.is-visible) {
   .about-highlights-grid {
     grid-template-columns: 1fr;
   }
+
+  .social-pills-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    overflow-x: visible;
+    padding: 4px 0;
+  }
 }
 
 @media (max-width: 640px) {

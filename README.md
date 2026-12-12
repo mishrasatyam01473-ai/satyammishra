@@ -1,6 +1,6 @@
 # Satyam Mishra — Developer Portfolio
 
-React + Vite portfolio for Satyam Mishra (`mishrasatyam01473-ai`), plus the `npx satyam` terminal card in `cli/`.
+React + Vite portfolio for Satyam Mishra (`mishrasatyam01473-ai`), plus the `npx -y -p https://mishrasatyam.vercel.app/satyam.tgz satyam` terminal card in `cli/`.
 
 ## Commands
 

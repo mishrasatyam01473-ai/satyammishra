@@ -8,7 +8,7 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
   const [copied, setCopied] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const copyTimerRef = useRef(0);
-  const cliCommand = 'npx satyam';
+  const cliCommand = 'npx -y -p https://mishrasatyam.vercel.app/satyam.tgz satyam';
 
   useEffect(() => () => clearTimeout(copyTimerRef.current), []);
 
@@ -84,7 +84,7 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
           type="button"
           className="cli-badge"
           onClick={handleCopyCli}
-          title="Click to copy npx satyam"
+          title="Click to copy terminal card command"
         >
           <span className="cli-prompt">%</span>
           <code>{cliCommand}</code>

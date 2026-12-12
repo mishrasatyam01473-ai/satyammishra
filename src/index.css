@@ -376,6 +376,7 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  max-width: 100%;
   padding: 7px 14px;
   border-radius: 999px;
   background: var(--surface);
@@ -383,8 +384,13 @@ section[id] {
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.cli-badge code {
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 
 .cli-badge:hover {

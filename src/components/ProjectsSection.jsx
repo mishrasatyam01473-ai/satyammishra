@@ -67,6 +67,9 @@ export default function ProjectsSection({
       <div className="section-header section-header-split">
         <div>
           <h2 className="section-heading">Featured Projects</h2>
+          <p className="mono-meta section-count-meta">
+            Showing {filtered.length} of {projects.length} builds · click any tag or card to inspect
+          </p>
         </div>
       </div>
 

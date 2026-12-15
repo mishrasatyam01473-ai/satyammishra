@@ -17,7 +17,7 @@ export default function AboutSection({ profile }) {
             <div className="about-highlights-grid">
               <div className="about-mini-card">
                 <span className="mono-meta">Currently</span>
-                <p>Product Developer @ Qinso (E-Billing &amp; GeoMapping)</p>
+                <p>Product Developer @ Qinso (Full-Stack Systems · NDA)</p>
               </div>
               <div className="about-mini-card">
                 <span className="mono-meta">Core Stack</span>

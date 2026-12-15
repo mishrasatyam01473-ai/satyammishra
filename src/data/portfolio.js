@@ -8,7 +8,7 @@ export const portfolioData = {
     email: 'mishrasatyam01473@gmail.com',
     bio: "I'm a Full Stack Developer in Mumbai, India, specializing in React, JavaScript, Node.js, Express, and MongoDB. I study B.Sc. IT at AVC College (University of Mumbai), build products at Qinso, and spent two years teaching mathematics and science.",
     about:
-      'I build fast, accessible web applications and practical developer tools from scratch—pairing clean React frontend interfaces with reliable Node.js, Express, MongoDB, and Python backends. Alongside my B.Sc. IT coursework at AVC College (University of Mumbai), I develop billing and geo-mapping workflows at Qinso, build modern hospitality and web portals, and previously taught maths and science for over two years.',
+      'I build fast, accessible web applications and practical developer tools from scratch—pairing clean React frontend interfaces with reliable Node.js, Express, MongoDB, and Python backends. Alongside my B.Sc. IT coursework at AVC College (University of Mumbai), I develop confidential full-stack web platforms and internal tooling at Qinso, build modern hospitality and web portals, and previously taught maths and science for over two years.',
     avatar: '/profile.webp',
     avatarHover: '/avatar.webp',
     socials: {
@@ -317,18 +317,10 @@ export const portfolioData = {
       company: 'Qinso',
       period: 'Sept 2026 – Present',
       summary:
-        'Working on internal tools and billing products at Qinso, cutting workflow overhead and improving operational efficiency by 35%.',
-      projects: [
-        {
-          name: 'Qinso E-Billing & GeoMapping System',
-          description:
-            'Digital billing workflows paired with geo-mapping for field tracking and location-aware invoicing.',
-        },
-        {
-          name: 'Qinso Admin Dashboard',
-          description:
-            'Internal admin interface for managing workflows, monitoring operations, and checking key metrics.',
-        },
+        'Developing production full-stack web applications and internal software systems at Qinso while adhering strictly to company non-disclosure and confidentiality agreements.',
+      highlights: [
+        'Engineered responsive frontend modules, RESTful API integrations, and role-based workflows for proprietary company platforms under NDA.',
+        'Collaborated on scalable database architecture, clean state management, testing, and production deployments.',
       ],
     },
     {

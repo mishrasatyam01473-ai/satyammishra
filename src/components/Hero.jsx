@@ -137,8 +137,8 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
             onExplore('/#experience');
           }}
         >
-          <span className="metric-value">+35%</span>
-          <span className="metric-label">Workflow Speedup</span>
+          <span className="metric-value">2+ Yrs</span>
+          <span className="metric-label">Teaching &amp; Dev</span>
         </a>
         <a
           href="/#education"

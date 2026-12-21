@@ -4,7 +4,7 @@
 export const BASE_URL = 'https://mishrasatyam.vercel.app';
 export const HOME_TITLE = 'Satyam Mishra | React & Full-Stack Developer in Mumbai';
 export const HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio — Full Stack Developer in Mumbai, Maharashtra specializing in React.js, JavaScript, Node.js, Express & MongoDB.";
+  'Explore the portfolio of Satyam Mishra, a Full Stack Developer from India specializing in React.js, JavaScript, Node.js, Express.js and MongoDB. Discover projects, skills and experience.';
 export const OG_HOME_TITLE = 'Satyam Mishra | React & Full-Stack Developer';
 export const OG_HOME_DESCRIPTION =
   "Explore Satyam Mishra's portfolio, development projects, technical skills, and expertise in React.js, JavaScript, Node.js, Express.js, and MongoDB.";

@@ -1,4 +1,4 @@
-import { PROFILE_CONFIG } from '../config/profile';
+import { PROFILE_CONFIG } from '../../config/profile';
 
 function SocialIcon({ name }) {
   switch (name) {

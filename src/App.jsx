@@ -1,21 +1,16 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import AboutSection from './components/AboutSection';
-import AmbientBackground from './components/AmbientBackground';
-import BottomDock from './components/BottomDock';
-import ContactSection from './components/ContactSection';
-import EducationSection from './components/EducationSection';
-import ExperienceSection from './components/ExperienceSection';
-import Hero from './components/Hero';
-import IntroLoader from './components/IntroLoader';
-import Navbar from './components/Navbar';
-import ProjectDetailPage from './components/ProjectDetailPage';
-import ProjectsSection from './components/ProjectsSection';
-import SEO from './components/SEO';
-import SkillsSection from './components/SkillsSection';
-import StructuredData from './components/StructuredData';
+import AmbientBackground from './components/common/AmbientBackground';
+import IntroLoader from './components/common/IntroLoader';
+import BottomDock from './components/layout/BottomDock';
+import Navbar from './components/layout/Navbar';
+import SEO from './components/seo/SEO';
+import StructuredData from './components/seo/StructuredData';
 import { portfolioData } from './data/portfolio';
+import { useRevealSections } from './hooks/useRevealSections';
+import HomePage from './pages/HomePage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 
-const ProjectModal = lazy(() => import('./components/ProjectModal'));
+const ProjectModal = lazy(() => import('./components/projects/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
 
 function normalizePath(rawPath = '/') {
@@ -72,34 +67,7 @@ export default function App({ initialPath }) {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Progressive reveal on scroll: sections stay visible (opacity: 1) for crawlers and non-JS
-  useEffect(() => {
-    if (activeProject) return undefined;
-    const nodes = Array.from(document.querySelectorAll('.reveal-section'));
-    const viewH = window.innerHeight || 800;
-    for (const el of nodes) {
-      if (el.getBoundingClientRect().top < viewH * 0.95) {
-        el.classList.add('is-visible');
-      }
-    }
-    document.documentElement.classList.add('js-reveal');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
-    );
-    for (const el of nodes) {
-      if (!el.classList.contains('is-visible')) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, [activeProject]);
+  useRevealSections(!activeProject);
 
   const handleSelectSkill = (skill) => {
     const normalized = skill.replace(/\(.*?\)/g, '').replace('.js', '').trim();
@@ -133,30 +101,14 @@ export default function App({ initialPath }) {
             onNavigate={navigate}
           />
         ) : (
-          <>
-            <Hero
-              profile={portfolioData.profile}
-              projectCount={portfolioData.projects.length}
-              liveCount={portfolioData.projects.filter((p) => Boolean(p.homepage)).length}
-              onExplore={navigate}
-            />
-            <AboutSection profile={portfolioData.profile} />
-            <ExperienceSection experience={portfolioData.experience} />
-            <ProjectsSection
-              projects={portfolioData.projects}
-              onSelectProject={setSelectedProject}
-              onNavigate={navigate}
-              query={projectQuery}
-              onQueryChange={setProjectQuery}
-            />
-            <SkillsSection
-              skills={portfolioData.skills}
-              onSelectSkill={handleSelectSkill}
-              activeQuery={projectQuery}
-            />
-            <EducationSection education={portfolioData.education} />
-            <ContactSection profile={portfolioData.profile} />
-          </>
+          <HomePage
+            portfolioData={portfolioData}
+            projectQuery={projectQuery}
+            onQueryChange={setProjectQuery}
+            onSelectProject={setSelectedProject}
+            onSelectSkill={handleSelectSkill}
+            onNavigate={navigate}
+          />
         )}
       </main>
 

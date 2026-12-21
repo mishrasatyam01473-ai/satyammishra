@@ -42,7 +42,7 @@ However, this audit identified **identity inconsistencies between the portfolio,
      - Portfolio Instagram (`https://instagram.com/satyam.mishra_9`) differs from GitHub Profile README Instagram (`https://instagram.com/mishraa.satyam_?jplx=...`).
    - **Impact:** Conflicting entity signals weaken Google's Entity/Knowledge Graph association for `"Satyam Mishra"` and split authority across duplicate/stale profile URLs.
 
-2. **GitHub Profile & Repository SEO Deficiencies** *(detailed in `GITHUB_SEO_AUDIT.md`)*
+2. **GitHub Profile & Repository SEO Deficiencies** *(detailed in `docs/GITHUB_SEO_AUDIT.md`)*
    - **Location:** `https://github.com/mishrasatyam01473-ai` (`19` public repositories).
    - **Finding:** All `19` repositories have `topics: []`, `10` repositories lack descriptions, `satyammishra` repo homepage points to `https://satyammishra-nine.vercel.app` instead of `https://mishrasatyam.vercel.app/`, and Profile README contains broken MDN links (`/en-US/docs/Web/arduino`, etc.), `"aspiring"` framing outdated vs. portfolio, and mismatched social links.
    - **Impact:** Low GitHub search discoverability and fragmented entity linkage back to the main portfolio.

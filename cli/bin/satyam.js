@@ -20,7 +20,7 @@ const rows = [
   ['Website', `${coral}https://mishrasatyam.vercel.app${reset}`],
   ['Email', `${coral}mishrasatyam01473@gmail.com${reset}`],
   ['GitHub', `${white}https://github.com/mishrasatyam01473-ai${reset}`],
-  ['LinkedIn', `${white}https://www.linkedin.com/in/satyam-mishra-36b06223a${reset}`],
+  ['LinkedIn', `${white}https://www.linkedin.com/in/satyam-mishra3${reset}`],
 ];
 
 const line = `${muted}${'-'.repeat(68)}${reset}`;

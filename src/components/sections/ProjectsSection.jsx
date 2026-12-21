@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { safeHttpUrl } from '../utils/safeUrl';
+import { safeHttpUrl } from '../../utils/safeUrl';
 
 const FILTERS = [
   { key: 'all', label: 'all' },

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { buildHomepageStructuredData, buildProjectStructuredData } from '../utils/seo';
+import { buildHomepageStructuredData, buildProjectStructuredData } from '../../utils/seo';
 
 /**
  * Ensures client-side route navigation stays aligned with route-specific JSON-LD schemas,

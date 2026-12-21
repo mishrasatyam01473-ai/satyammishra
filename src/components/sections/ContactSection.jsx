@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import SocialLinks from './SocialLinks';
+import SocialLinks from '../common/SocialLinks';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyejelkd';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

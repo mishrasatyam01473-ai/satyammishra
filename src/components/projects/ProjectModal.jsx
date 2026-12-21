@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { safeHttpUrl } from '../utils/safeUrl';
+import { safeHttpUrl } from '../../utils/safeUrl';
 
 /**
  * Interactive project quick-inspect modal with problem/architecture notes and case-study link.

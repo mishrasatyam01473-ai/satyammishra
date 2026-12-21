@@ -7,7 +7,7 @@ import {
   HOME_TITLE,
   OG_HOME_DESCRIPTION,
   OG_HOME_TITLE,
-} from '../utils/seo';
+} from '../../utils/seo';
 
 /**
  * Synchronizes document title, meta description, canonical URL, Open Graph,

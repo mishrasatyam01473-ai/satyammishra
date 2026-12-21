@@ -10,8 +10,8 @@ const reset = '\x1b[0m';
 
 const rows = [
   ['Name', `${white}Satyam Mishra${reset}`],
-  ['Role', `${white}Product Developer @ ${gold}Qinso${muted} (Sept 2026 - Present)${reset}`],
-  ['Work', `${white}Full-stack web modules & internal software systems (under NDA)${reset}`],
+  ['Role', `${white}Product Developer @ ${gold}Quasar Innovative Solutions (Qinso)${muted} (Sept 2026 - Present)${reset}`],
+  ['Work', `${white}EBilling & GeoMapping Software + Qinso Billing Admin Dashboard (NDA)${reset}`],
   ['Previous', `${white}Maths & Science Teacher @ MEHS Classes (2+ yrs)${reset}`],
   ['Education', `${white}B.Sc. IT (9.42/10.0 CGPA) - AVC College, Univ. of Mumbai${reset}`],
   ['Stack', `${white}React, Next.js, Node.js, Express, MongoDB, Python${reset}`],

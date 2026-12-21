@@ -6,9 +6,9 @@ export const portfolioData = {
     headlineSuffix: '— React & Full-Stack Developer',
     location: 'Mumbai, India',
     email: 'mishrasatyam01473@gmail.com',
-    bio: "I'm a Full Stack Developer in Mumbai, India, specializing in React, JavaScript, Node.js, Express, and MongoDB. I study B.Sc. IT at AVC College (University of Mumbai), build products at Qinso, and spent two years teaching mathematics and science.",
+    bio: "I'm a Full Stack Developer in Mumbai, India, specializing in React, JavaScript, Node.js, Express, and MongoDB. I study B.Sc. IT at AVC College (University of Mumbai), work as a Product Developer at Quasar Innovative Solutions (Qinso), and spent two years teaching mathematics and science.",
     about:
-      'I build fast, accessible web applications and practical developer tools from scratch—pairing clean React frontend interfaces with reliable Node.js, Express, MongoDB, and Python backends. Alongside my B.Sc. IT coursework at AVC College (University of Mumbai), I develop confidential full-stack web platforms and internal tooling at Qinso, build modern hospitality and web portals, and previously taught maths and science for over two years.',
+      'I build fast, accessible web applications and practical developer tools from scratch—pairing clean React frontend interfaces with reliable Node.js, Express, MongoDB, and Python backends. Alongside my B.Sc. IT coursework at AVC College (University of Mumbai), I build full-stack web systems at Quasar Innovative Solutions (Qinso), create modern hospitality and web portals, and previously taught maths and science for over two years.',
     avatar: '/profile.webp',
     avatarHover: '/avatar.webp',
     socials: {
@@ -314,13 +314,21 @@ export const portfolioData = {
   experience: [
     {
       role: 'Product Developer',
-      company: 'Qinso',
+      company: 'Quasar Innovative Solutions (Qinso)',
       period: 'Sept 2026 – Present',
       summary:
-        'Developing production full-stack web applications and internal software systems at Qinso while adhering strictly to company non-disclosure and confidentiality agreements.',
-      highlights: [
-        'Engineered responsive frontend modules, RESTful API integrations, and role-based workflows for proprietary company platforms under NDA.',
-        'Collaborated on scalable database architecture, clean state management, testing, and production deployments.',
+        'Developing full-stack web platforms and internal software systems at Quasar Innovative Solutions (Qinso) while adhering strictly to company non-disclosure and confidentiality agreements.',
+      projects: [
+        {
+          name: 'EBilling and GeoMapping Software',
+          description:
+            'High-level abstract: a web-based enterprise billing and location-aware operational system supporting structured invoicing and field workflow visibility (proprietary logic and algorithms omitted under NDA).',
+        },
+        {
+          name: 'Qinso Billing Admin Dashboard',
+          description:
+            'High-level abstract: a centralized administrative dashboard designed for role-based access, billing oversight, and team workflow management.',
+        },
       ],
     },
     {

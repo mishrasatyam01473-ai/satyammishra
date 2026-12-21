@@ -1,24 +1,7 @@
+import { PROFILE_CONFIG } from '../config/profile';
+
 export const portfolioData = {
-  profile: {
-    name: 'Satyam Mishra',
-    headlinePrefix: "Hi, I'm",
-    headlineSerif: 'Satyam Mishra',
-    headlineSuffix: '— React & Full-Stack Developer',
-    location: 'Mumbai, India',
-    email: 'mishrasatyam01473@gmail.com',
-    bio: "I'm a Full Stack Developer in Mumbai, India, specializing in React, JavaScript, Node.js, Express, and MongoDB. I study B.Sc. IT at AVC College (University of Mumbai), work as a Product Developer at Quasar Innovative Solutions (Qinso), and spent two years teaching mathematics and science.",
-    about:
-      'I build fast, accessible web applications and practical developer tools from scratch—pairing clean React frontend interfaces with reliable Node.js, Express, MongoDB, and Python backends. Alongside my B.Sc. IT coursework at AVC College (University of Mumbai), I build full-stack web systems at Quasar Innovative Solutions (Qinso), create modern hospitality and web portals, and previously taught maths and science for over two years.',
-    avatar: '/profile.webp',
-    avatarHover: '/avatar.webp',
-    socials: {
-      github: 'https://github.com/mishrasatyam01473-ai',
-      linkedin: 'https://www.linkedin.com/in/satyam-mishra-36b06223a',
-      x: 'https://x.com/SatyamMish47438',
-      instagram: 'https://instagram.com/satyam.mishra_9',
-      mastodon: 'https://mastodon.social/@satyam_mishra',
-    },
-  },
+  profile: PROFILE_CONFIG,
   projects: [
     {
       id: 'dynamic-QR',

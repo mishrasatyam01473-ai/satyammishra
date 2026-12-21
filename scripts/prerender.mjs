@@ -72,10 +72,10 @@ function buildProjectHtml(template, project, appHtml) {
       `<meta name="twitter:description" content="${escapeHtml(description)}" />`
     );
 
-  // Replace homepage structured data blocks with route-specific project + breadcrumb JSON-LD
+  // Replace homepage structured data blocks cleanly while preserving Vite asset tags
   html = html.replace(
-    /<!-- Structured Data -->[\s\S]*?<\/head>/,
-    `<!-- Structured Data -->\n    <script type="application/ld+json">${JSON.stringify(projectSchema)}</script>\n    <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>\n  </head>`
+    /<!-- Structured Data -->[\s\S]*?<!-- End Structured Data -->/,
+    `<!-- Structured Data -->\n    <script type="application/ld+json">${JSON.stringify(projectSchema)}</script>\n    <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>\n    <!-- End Structured Data -->`
   );
 
   return html.replace('<!--app-html-->', () => appHtml);

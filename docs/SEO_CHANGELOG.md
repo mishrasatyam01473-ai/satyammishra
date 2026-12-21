@@ -19,3 +19,9 @@
 - Extracted `src/pages/HomePage.jsx` alongside `src/pages/ProjectDetailPage.jsx`, `src/hooks/useRevealSections.js`, and `src/styles/index.css`.
 - Moved all SEO Markdown reports into `docs/` and added CI validation workflow `.github/workflows/ci.yml`.
 - Removed untracked stale `frontend/node_modules/` directory and synced LinkedIn URL inside `cli/bin/satyam.js` & `public/satyam.tgz`.
+
+## 2026-12-21 — Rank Math Audit Remediation
+- **Removed dead 404 GitHub link**: Cleared `https://github.com/chaitanyachaitanyatoraskar-svg/dynamic-QR` (HTTP 404) on `Dynamic NFC & QR Platform` while retaining live deployment (`dynamic-qr-nu-five.vercel.app`) and `/projects/dynamic-nfc-qr-platform`.
+- **Title & Meta Description Optimization**: Updated `<title>` to `Satyam Mishra | React & Full Stack Developer Portfolio` (54 chars, aligns with top page keywords like `React`) and tightened meta description to `154` chars (`<= 160` limit).
+- **Internal Link Ratio Improvement**: Added `slug: 'portfolio-v1'` (`/projects/portfolio-v1` + `sitemap.xml`) and clean footer navigation links (`/#hero`, `/#about`, `/#skills`, `/#projects`, `/#contact`, `/sitemap.xml`) so unique internal links (`21`) cleanly outnumber external links (`18`).
+- **Enhanced `scripts/seo-check.mjs`**: Enforced `<= 160` description length check and internal `<a href="/...">` route/file verification.

@@ -23,7 +23,7 @@ export const portfolioData = {
       stack: ['Node.js', 'Express', 'Next.js', 'NFC / QR', 'REST API', 'Vercel'],
       language: 'JavaScript',
       stars: 0,
-      htmlUrl: 'https://github.com/chaitanyachaitanyatoraskar-svg/dynamic-QR',
+      htmlUrl: '',
       homepage: 'https://dynamic-qr-nu-five.vercel.app',
       year: '2026',
     },
@@ -245,9 +245,14 @@ export const portfolioData = {
     },
     {
       id: 10,
+      slug: 'portfolio-v1',
       repoName: 'portfolio-website',
       title: 'Portfolio v1',
       category: 'web',
+      problem:
+        'Needed a lightweight, zero-framework personal portfolio site to present early frontend builds, contact details, and resume links before migrating to React and Vite.',
+      architecture:
+        'Built from scratch with semantic HTML5, responsive CSS3 layouts, vanilla JavaScript DOM interactions, and an HTML5 Canvas background.',
       summary: 'My first personal portfolio written in plain HTML, CSS, and JavaScript.',
       highlights: ['Early vanilla HTML/CSS/JS build kept as an archive'],
       stack: ['HTML5', 'CSS3', 'JavaScript', 'HTML5 Canvas'],

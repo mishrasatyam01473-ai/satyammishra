@@ -18,6 +18,7 @@
 - [Interest & Tax Calculator](https://mishrasatyam.vercel.app/projects/interest-tax-calculator): Investment return, loan, and income tax slab estimator.
 - [Citizen HelpDesk](https://mishrasatyam.vercel.app/projects/citizen-helpdesk): Civic document checklist and application guide.
 - [Text & File to Speech](https://mishrasatyam.vercel.app/projects/text-file-to-speech): Browser-based speech utility powered by the Web Speech API.
+- [Portfolio v1](https://mishrasatyam.vercel.app/projects/portfolio-v1): Early personal portfolio built with HTML5, CSS3, JavaScript, and HTML5 Canvas.
 
 ## Verified Profiles
 - [GitHub (@mishrasatyam01473-ai)](https://github.com/mishrasatyam01473-ai)

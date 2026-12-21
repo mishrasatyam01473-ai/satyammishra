@@ -63,8 +63,8 @@ for (const loc of locMatches) {
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
   const desc = descMatch ? descMatch[1].trim() : '';
   assert(Boolean(desc), `Missing meta description on ${relPath}`);
-  if (desc.length > 165) {
-    warnings.push(`Meta description length (${desc.length} chars) > 165 on ${relPath}`);
+  if (desc.length > 160) {
+    warnings.push(`Meta description length (${desc.length} chars) > 160 on ${relPath}`);
   }
   if (seenDescriptions.has(desc)) {
     errors.push(`Duplicate meta description shared by ${seenDescriptions.get(desc)} and ${relPath}`);
@@ -84,6 +84,19 @@ for (const loc of locMatches) {
   // H1 check
   const h1Count = [...html.matchAll(/<h1\b[^>]*>/gi)].length;
   assert(h1Count === 1, `Expected exactly 1 <h1> on ${relPath}, found ${h1Count}`);
+
+  // Internal link existence check (/..., excluding /#hash anchors on homepage)
+  const internalHrefs = [...html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/gi)].map((m) => m[1]);
+  for (const href of internalHrefs) {
+    const clean = href.split('#')[0].split('?')[0].replace(/\/+$/, '') || '/';
+    if (clean === '/') continue;
+    const asPublicFile = path.join(publicDir, clean.slice(1));
+    const asDistRoute = path.join(distDir, clean.slice(1), 'index.html');
+    assert(
+      fs.existsSync(asPublicFile) || fs.existsSync(asDistRoute),
+      `Broken internal link on ${relPath}: ${href}`
+    );
+  }
 
   // Image alt & dimension checks
   const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);

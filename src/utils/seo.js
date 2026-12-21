@@ -4,12 +4,12 @@ import { PROFILE_CONFIG, VERIFIED_SAME_AS } from '../config/profile.js';
  * Shared SEO metadata and structured data helpers used by runtime and SSR prerendering.
  */
 export const BASE_URL = 'https://mishrasatyam.vercel.app';
-export const HOME_TITLE = 'Satyam Mishra | Full Stack Developer Portfolio';
+export const HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const HOME_DESCRIPTION =
-  'Explore the portfolio of Satyam Mishra, a Full Stack Developer from India specializing in React.js, JavaScript, Node.js, Express.js and MongoDB. Discover projects, skills and experience.';
-export const OG_HOME_TITLE = 'Satyam Mishra | Full Stack Developer Portfolio';
+  "Explore Satyam Mishra's portfolio—Full Stack Developer in India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View projects and experience.";
+export const OG_HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const OG_HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio, development projects, technical skills, and expertise in React.js, JavaScript, Node.js, Express.js, and MongoDB.";
+  "Explore Satyam Mishra's portfolio—Full Stack Developer in India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View projects and experience.";
 
 /**
  * Generates a unique, non-repetitive page title for an individual project route.
@@ -94,7 +94,7 @@ export function buildHomepageStructuredData() {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Satyam Mishra — Full Stack Developer Portfolio',
+          name: 'Satyam Mishra — React & Full Stack Developer Portfolio',
           item: `${BASE_URL}/#hero`,
         },
       ],

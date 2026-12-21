@@ -118,6 +118,54 @@ export default function App({ initialPath }) {
             © <time dateTime="2026-12-10" suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
             {portfolioData.profile.name}
           </span>
+          <nav className="footer-links" aria-label="Footer navigation">
+            <a
+              href="/#hero"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/#hero');
+              }}
+            >
+              Top
+            </a>
+            <a
+              href="/#about"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/#about');
+              }}
+            >
+              About
+            </a>
+            <a
+              href="/#skills"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/#skills');
+              }}
+            >
+              Skills
+            </a>
+            <a
+              href="/#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/#projects');
+              }}
+            >
+              Projects
+            </a>
+            <a
+              href="/#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/#contact');
+              }}
+            >
+              Contact
+            </a>
+            <a href="/sitemap.xml">Sitemap</a>
+          </nav>
           <span>{portfolioData.profile.location}</span>
         </div>
       </footer>

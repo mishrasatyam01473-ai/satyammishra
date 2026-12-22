@@ -73,10 +73,18 @@ export function buildHomepageStructuredData() {
         image: `${BASE_URL}${PROFILE_CONFIG.avatar}`,
         jobTitle: PROFILE_CONFIG.jobTitle,
         description:
-          'Full Stack Developer, React Developer, and Web Developer in Mumbai, India. Product Developer at Quasar Innovative Solutions (Qinso).',
+          'Satyam Mishra — Full Stack Developer, React Developer, and Software Developer in Vasai-Virar (Virar East, Mumbai), Maharashtra, India. B.Sc. IT student at Annasaheb Vartak College (AVC College, Vasai) and Product Developer at Quasar Innovative Solutions (Qinso).',
+        homeLocation: {
+          '@type': 'Place',
+          name: 'Virar East, Vasai-Virar, Mumbai, Maharashtra, India',
+        },
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Annasaheb Vartak College (AVC College), Vasai · University of Mumbai',
+        },
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Mumbai',
+          addressLocality: 'Vasai-Virar (Virar East), Mumbai',
           addressRegion: 'Maharashtra',
           addressCountry: 'IN',
         },

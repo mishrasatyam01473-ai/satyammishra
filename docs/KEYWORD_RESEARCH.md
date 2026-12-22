@@ -20,6 +20,9 @@
 | `Satyam Mishra Developer Portfolio` | Branded Portfolio | **Long-Tail** | `/` | `<title>`, `og:site_name`, `ProfilePage` JSON-LD | Low competition |
 | `Satyam Mishra Web Development Projects` | Portfolio Showcase | **Long-Tail** | `/#projects` & `/projects/<slug>` | Featured Projects heading, project summaries | Owned by dedicated project pages |
 | `Satyam Mishra JavaScript Projects` | Technical Showcase | **Long-Tail** | `/projects/*` | Project detail pages (`architecture`, `stack` tags) | Owned by pre-rendered project case studies |
+| `Satyam Mishra Vasai` / `Satyam Mishra Virar` / `Virar East` / `Mumbai` | Local Brand / Discovery | **Primary** | `/` & `Person` JSON-LD | Hero bio, About section, `Person.homeLocation`, `Person.address` | Low competition regional brand disambiguation |
+| `Satyam Mishra Vartak College` / `Annasaheb Vartak College` / `AVC College` | Local Academic Identity | **Primary** | `/#education` & `/#about` | Education section, About section, `Person.alumniOf`, `AI Chaos Control` note | Low competition campus/alumni identity |
+| `Satyam Mishra LinkedIn` / `Instagram` / `Profile` | Social Profile Identity | **Long-Tail** | `/` & `#contact` | `SocialLinks` `aria-label`/`title`, `Person.sameAs`, `llms.txt` | High control via verified `sameAs` links |
 | `Full Stack Developer in India` | Broad / Informational-Hiring | **Secondary** | `/` & `/#about` | `meta[name="description"]`, About & Bio copy | High competition (national); realistic long-term authority target |
 | `React Developer in India` | Broad / Role | **Secondary** | `/` & `/#skills` | Bio, Skills matrix, project case studies | High competition |
 | `React and Node.js Developer` | Stack-Specific | **Secondary** | `/projects/crowdfunding-platform` & `/` | Stack tags, CrowdFunding & Dynamic NFC/QR descriptions | High competition |
@@ -30,6 +33,7 @@
 ---
 
 ## Editorial Rules
-- Keep copy natural and accurate to verified work (`Quasar Innovative Solutions (Qinso)`, `MEHS Classes`, `AVC College`, shipped projects).
+- Keep copy natural and accurate to verified work (`Quasar Innovative Solutions (Qinso)`, `MEHS Classes`, `Annasaheb Vartak College (AVC College)`, `Vasai-Virar / Virar East / Mumbai`, shipped projects).
+- Do not publish unverified institution names (e.g., `Viva College` requires user confirmation of affiliation or participation before adding to public copy or schema).
 - Avoid repeating `"Satyam Mishra"` artificially inside every heading or `alt` attribute.
 - Build authority on the broad secondary keywords gradually via project write-ups, technical articles (LinkedIn/Dev.to/Hashnode), and clean GitHub repository documentation.

@@ -1,6 +1,6 @@
 # Satyam Mishra — Full Stack & Software Developer Portfolio (Full AI Context)
 
-> Official portfolio of **Satyam Mishra** (`mishrasatyam01473-ai`), Full Stack Developer, Software Developer, React.js & MERN Stack Developer based in Mumbai / Vasai-Virar, Maharashtra, India. Currently working as a Product Developer at Quasar Innovative Solutions (Qinso) while pursuing a B.Sc. in Information Technology at AVC College, University of Mumbai (9.42 / 10.0 CGPA).
+> Official portfolio of **Satyam Mishra** (`mishrasatyam01473-ai`), Full Stack Developer, Software Developer, React.js & MERN Stack Developer based in Mumbai / Vasai-Virar (Virar East), Maharashtra, India. Currently working as a Product Developer at Quasar Innovative Solutions (Qinso) while pursuing a B.Sc. in Information Technology at Annasaheb Vartak College (AVC College, Vasai · University of Mumbai, 9.42 / 10.0 CGPA).
 
 - **Canonical URL:** https://mishrasatyam.vercel.app/
 - **Sitemap:** https://mishrasatyam.vercel.app/sitemap.xml
@@ -19,8 +19,9 @@
 
 ---
 
-## Education
-- **B.Sc. in Information Technology** — AVC College, Vasai (W) · University of Mumbai (June 2024 – Mar 2027), **9.42 / 10.0 CGPA**
+## Education & Achievements
+- **B.Sc. in Information Technology** — Annasaheb Vartak College (AVC College), Vasai (W) · University of Mumbai (June 2024 – Mar 2027), **9.42 / 10.0 CGPA**
+- **1st Prize — AI Chaos Control** (Vartak College, competitive AI problem-solving)
 - **Higher Secondary Certificate (HSC)** — Maharashtra State Board (June 2022 – Mar 2024), **90% aggregate**
 
 ---

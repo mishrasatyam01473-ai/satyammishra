@@ -58,13 +58,13 @@ export default function SocialLinks({ profile = PROFILE_CONFIG, label = 'elsewhe
   const email = profile.email ?? PROFILE_CONFIG.email;
 
   const socialItems = [
-    { key: 'github', label: 'GitHub', ariaLabel: 'Satyam Mishra on GitHub', url: socials.github },
-    { key: 'linkedin', label: 'LinkedIn', ariaLabel: 'Satyam Mishra on LinkedIn', url: socials.linkedin },
+    { key: 'github', label: 'GitHub', ariaLabel: 'Satyam Mishra GitHub Profile', url: socials.github },
+    { key: 'linkedin', label: 'LinkedIn', ariaLabel: 'Satyam Mishra LinkedIn Profile', url: socials.linkedin },
     { key: 'email', label: 'Email', ariaLabel: `Email ${profile.name}`, url: email ? `mailto:${email}` : '' },
-    { key: 'x', label: 'X', ariaLabel: 'Satyam Mishra on X', url: socials.x },
-    { key: 'instagram', label: 'Instagram', ariaLabel: 'Satyam Mishra on Instagram', url: socials.instagram },
-    { key: 'mastodon', label: 'Mastodon', ariaLabel: 'Satyam Mishra on Mastodon', url: socials.mastodon },
-    { key: 'orcid', label: 'ORCID', ariaLabel: 'Satyam Mishra on ORCID', url: socials.orcid },
+    { key: 'x', label: 'X', ariaLabel: 'Satyam Mishra X Profile', url: socials.x },
+    { key: 'instagram', label: 'Instagram', ariaLabel: 'Satyam Mishra Instagram Profile', url: socials.instagram },
+    { key: 'mastodon', label: 'Mastodon', ariaLabel: 'Satyam Mishra Mastodon Profile', url: socials.mastodon },
+    { key: 'orcid', label: 'ORCID', ariaLabel: 'Satyam Mishra ORCID Profile', url: socials.orcid },
   ].filter((item) => Boolean(item.url));
 
   return (
@@ -78,6 +78,7 @@ export default function SocialLinks({ profile = PROFILE_CONFIG, label = 'elsewhe
             target={item.key === 'email' ? undefined : '_blank'}
             rel={item.key === 'email' ? undefined : 'noopener noreferrer'}
             aria-label={item.ariaLabel}
+            title={item.ariaLabel}
             className="social-pill"
           >
             <span className="social-icon-box">

@@ -64,11 +64,11 @@
 5. `ToDoApp` (Offline-First React Native + Expo + SQLite App)
 6. `AI-Background-remover` (Python + Streamlit Utility)
 
-*(Note: Changes to GitHub profile fields, repository descriptions/topics, and `mishrasatyam01473-ai/README.md` require GitHub CLI/token auth or manual pasting by you; nothing external will be modified without your approval.)*
+*(Profile README updated directly via git push commit `4812955` on `mishrasatyam01473-ai/mishrasatyam01473-ai` (`main`). Remaining profile/repo metadata fields like `location: "Mimbai"` -> `"Mumbai, Maharashtra, India"`, `satyammishra` homepage URL, and repository topics require GitHub Web UI or authenticated `gh` CLI.)*
 
 ---
 
-## 5. Ready-to-Paste `mishrasatyam01473-ai/README.md`
+## 5. Applied `mishrasatyam01473-ai/README.md` (`4812955`)
 
 Paste this directly into `https://github.com/mishrasatyam01473-ai/mishrasatyam01473-ai/blob/main/README.md` (removes broken MDN 404 links, tracking query parameters, and outdated `"aspiring"` wording while connecting all verified profiles):
 

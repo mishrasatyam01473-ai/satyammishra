@@ -10,8 +10,8 @@ export default function IntroLoader() {
 
   useEffect(() => {
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const wipeTimer = setTimeout(() => setWiping(true), isReduced ? 0 : 220);
-    const doneTimer = setTimeout(() => setDismissed(true), isReduced ? 0 : 680);
+    const wipeTimer = setTimeout(() => setWiping(true), isReduced ? 0 : 140);
+    const doneTimer = setTimeout(() => setDismissed(true), isReduced ? 0 : 480);
 
     return () => {
       clearTimeout(wipeTimer);

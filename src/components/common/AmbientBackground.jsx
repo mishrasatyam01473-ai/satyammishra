@@ -60,6 +60,9 @@ export default function AmbientBackground() {
       mouse.y = clientY;
       mouse.lastMoveAt = performance.now();
       mouse.hasMoved = true;
+      if (!reduceMotion && !document.hidden && !animId) {
+        animId = requestAnimationFrame(draw);
+      }
     };
 
     const handleMove = (e) => {
@@ -234,7 +237,9 @@ export default function AmbientBackground() {
         }
       }
 
-      if (!reduceMotion && !document.hidden) {
+      // Run 60fps loop only while interactive energy is active; rest cleanly on idle to preserve mobile TBT/battery
+      const keepAnimating = !reduceMotion && !document.hidden && (recentlyMoved || mouse.energy > 0.03);
+      if (keepAnimating) {
         animId = requestAnimationFrame(draw);
       } else {
         animId = 0;
@@ -242,7 +247,7 @@ export default function AmbientBackground() {
     };
 
     const handleVisibility = () => {
-      if (!document.hidden && !reduceMotion && !animId) {
+      if (!document.hidden && !reduceMotion && !animId && mouse.hasMoved && mouse.energy > 0.03) {
         animId = requestAnimationFrame(draw);
       } else if (document.hidden && animId) {
         cancelAnimationFrame(animId);
@@ -251,22 +256,12 @@ export default function AmbientBackground() {
     };
 
     document.addEventListener('visibilitychange', handleVisibility);
-    let idleTimer = 0;
-    const startDrawing = () => {
+    let idleTimer = window.setTimeout(() => {
       if (!document.hidden && !animId) draw();
-    };
-    if (typeof window.requestIdleCallback === 'function') {
-      idleTimer = window.requestIdleCallback(startDrawing, { timeout: 180 });
-    } else {
-      idleTimer = window.setTimeout(startDrawing, 120);
-    }
+    }, 900);
 
     return () => {
-      if (typeof window.cancelIdleCallback === 'function') {
-        window.cancelIdleCallback(idleTimer);
-      } else {
-        clearTimeout(idleTimer);
-      }
+      clearTimeout(idleTimer);
       cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('touchstart', handleTouch);

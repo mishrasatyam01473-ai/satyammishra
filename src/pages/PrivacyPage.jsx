@@ -76,6 +76,20 @@ export default function PrivacyPage({ profile, onNavigate }) {
           .
         </p>
       </section>
+
+      <section className="section-shell project-detail-block">
+        <div className="section-header">
+          <h2 id="terms" className="section-heading">
+            Terms of Use
+          </h2>
+        </div>
+        <p className="exp-summary">
+          All open-source code linked from this portfolio remains governed by its respective GitHub
+          repository license. Client and employer case-study summaries (including Qinso NDA modules)
+          omit proprietary logic and are provided for informational and portfolio review purposes
+          only.
+        </p>
+      </section>
     </article>
   );
 }

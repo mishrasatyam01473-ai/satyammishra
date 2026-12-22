@@ -84,7 +84,7 @@ export default function AboutSection({ profile, onNavigate }) {
                       rel="noopener noreferrer"
                       className="inline-section-link"
                     >
-                      BROTOCOL (brotocol.co.in) ↗
+                      BROTOCOL ↗
                     </a>
                   </td>
                 </tr>
@@ -100,6 +100,17 @@ export default function AboutSection({ profile, onNavigate }) {
                 </tr>
               </tbody>
             </table>
+
+            <div className="about-workflow-block">
+              <h3 id="how-satyam-builds" className="exp-role">
+                How Satyam Mishra builds full-stack web apps
+              </h3>
+              <ol className="exp-sublist exp-ordered-list">
+                <li>Design clean data models, REST API contracts, and user flows before writing UI code.</li>
+                <li>Build responsive React or Next.js components backed by tested Node.js, Express, and MongoDB endpoints.</li>
+                <li>Verify performance, accessibility, and browser flows with Selenium or Lighthouse before deploying on Vercel.</li>
+              </ol>
+            </div>
           </div>
         </div>
       </div>

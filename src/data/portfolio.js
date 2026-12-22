@@ -295,10 +295,10 @@ export const portfolioData = {
       companyUrl: 'https://www.brotocol.co.in/',
       period: '2026 – Present',
       summary:
-        'Developer at BROTOCOL (brotocol.co.in), a Maharashtra software agency building smart NFC review cards, hospitality QR ordering systems, and custom business automation.',
+        'Developer at this Maharashtra software agency building smart NFC review cards, QR ordering platforms, and custom business automation.',
       highlights: [
-        'Align IT strategy and web engineering across BROTOCOL Smart (NFC/QR), BROTOCOL Hospitality, and BROTOCOL Systems to streamline operations.',
-        'Built lightweight React and Vite hospitality demos including the XYZ Hotel Guest Portal (brotocol-demo.vercel.app).',
+        'Align web engineering with business goals across Smart NFC/QR, Hospitality, and Systems divisions.',
+        'Built lightweight React and Vite hospitality portals, including the XYZ Hotel Guest Portal.',
       ],
     },
     {
@@ -337,31 +337,31 @@ export const portfolioData = {
       id: 'faq-who-is-satyam',
       question: 'Who is Satyam Mishra?',
       answer:
-        'Satyam Mishra is a Full-Stack MERN and React.js Developer from Vasai-Virar (Virar East), Mumbai, India. He studies B.Sc. IT at Annasaheb Vartak College (AVC College, 9.42 CGPA) and works as a Product Developer at Quasar Innovative Solutions (Qinso).',
+        'Satyam Mishra is a Full-Stack MERN and React.js Developer from Vasai-Virar in Mumbai, India. He studies B.Sc. IT at Annasaheb Vartak College with a 9.42 CGPA. Alongside college, he builds web software as a Product Developer at Qinso and contributes as a Developer at BROTOCOL.',
     },
     {
       id: 'faq-tech-stack',
       question: 'What technologies does Satyam Mishra specialize in?',
       answer:
-        'He specializes in React.js, Next.js, Vite, JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, Java, and Python. He also builds automated web test suites using Selenium WebDriver, TestNG, JUnit, and Apache Maven.',
+        'Satyam Mishra works primarily with React.js, Next.js, Vite, JavaScript, and Tailwind CSS on the frontend. For backend systems, he uses Node.js, Express.js, MongoDB, Java, and Python to build fast REST APIs. He also writes automated browser tests with Selenium WebDriver, TestNG, JUnit, and Maven.',
     },
     {
       id: 'faq-featured-projects',
       question: 'What projects has Satyam Mishra built?',
       answer:
-        'His shipped builds include a Dynamic NFC & QR routing platform, a full-stack CrowdFunding MERN app with Razorpay integration, Jagdamb Juice Bar, an XYZ Hotel guest portal, an offline ToDoApp, and Python AI tools like AI Background Remover.',
+        'Satyam Mishra has shipped eleven public web and mobile projects on GitHub and Vercel. Key builds include a dynamic NFC and QR routing platform, a MERN CrowdFunding web app with Razorpay checkout, Jagdamb Juice Bar, an offline ToDoApp, and Python tools like AI Background Remover.',
     },
     {
       id: 'faq-brotocol-role',
       question: 'What is Satyam Mishra’s role at BROTOCOL?',
       answer:
-        'Satyam Mishra is a Developer at BROTOCOL (brotocol.co.in), a Maharashtra software agency specializing in smart NFC/QR products, hospitality ordering systems, and custom business automation alongside Chaitanya Toraskar (Founder / CEO), Arjun Mishra (COO), and Vaibhav Vivek Singh (Marketing Head).',
+        'Satyam Mishra works as a Developer at BROTOCOL, a Maharashtra software agency building smart NFC review cards, QR ordering systems, and custom automation tools. He collaborates with founder Chaitanya Toraskar, COO Arjun Mishra, and marketing lead Vaibhav Vivek Singh to deliver fast web solutions.',
     },
     {
       id: 'faq-contact',
       question: 'How can recruiters or clients contact Satyam Mishra?',
       answer:
-        'He is based in Mumbai and Vasai-Virar and open to full-stack developer roles and collaborations. Visitors can reach him via the contact form below, email mishrasatyam01473@gmail.com, or connect through GitHub and LinkedIn.',
+        'Recruiters and clients can reach Satyam Mishra for full-stack developer roles, React projects, or freelance collaborations in Mumbai and remotely. Use the contact form at the bottom of this portfolio, email mishrasatyam01473@gmail.com directly, or message him through his GitHub and LinkedIn profiles.',
     },
   ],
 };

@@ -39,18 +39,21 @@ export function buildProjectDescription(project) {
  */
 export function buildHomepageStructuredData() {
   const personId = `${BASE_URL}/#person`;
+  const websiteId = `${BASE_URL}/#website`;
+  const profilePageId = `${BASE_URL}/#profilepage`;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': `${BASE_URL}/#website`,
+        '@id': websiteId,
         name: 'Satyam Mishra',
         alternateName: ['Satyam Mishra Portfolio', 'mishrasatyam.vercel.app'],
         url: `${BASE_URL}/`,
         description: HOME_DESCRIPTION,
         inLanguage: 'en-IN',
+        publisher: { '@id': personId },
         sameAs: VERIFIED_SAME_AS,
         potentialAction: {
           '@type': 'SearchAction',
@@ -63,9 +66,11 @@ export function buildHomepageStructuredData() {
       },
       {
         '@type': 'ProfilePage',
-        '@id': `${BASE_URL}/#profilepage`,
+        '@id': profilePageId,
         url: `${BASE_URL}/`,
         name: HOME_TITLE,
+        inLanguage: 'en-IN',
+        isPartOf: { '@id': websiteId },
         dateCreated: '2026-12-03T00:00:00+05:30',
         dateModified: '2026-12-22T00:00:00+05:30',
         mainEntity: { '@id': personId },
@@ -90,9 +95,13 @@ export function buildHomepageStructuredData() {
         '@type': 'Person',
         '@id': personId,
         name: PROFILE_CONFIG.name,
+        givenName: 'Satyam',
+        familyName: 'Mishra',
         url: `${BASE_URL}/`,
+        mainEntityOfPage: { '@id': profilePageId },
         image: `${BASE_URL}${PROFILE_CONFIG.avatar}`,
         jobTitle: PROFILE_CONFIG.jobTitle,
+        knowsLanguage: ['English', 'Hindi'],
         description:
           'Satyam Mishra — Full Stack Developer, React Developer, and Software Developer in Vasai-Virar (Virar East, Mumbai), Maharashtra, India. Developer at BROTOCOL (brotocol.co.in), Product Developer at Quasar Innovative Solutions (Qinso), and B.Sc. IT student at Annasaheb Vartak College (AVC College, Vasai).',
         worksFor: [

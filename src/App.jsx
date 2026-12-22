@@ -128,6 +128,35 @@ export default function App({ initialPath }) {
           };
         },
       },
+      {
+        name: 'searchFAQ',
+        description: "Search Satyam Mishra's portfolio FAQ answers by keyword or question topic.",
+        inputSchema: {
+          type: 'object',
+          properties: {
+            topic: {
+              type: 'string',
+              description: 'Topic keyword (e.g., React, BROTOCOL, projects, contact, Qinso).',
+            },
+          },
+          required: ['topic'],
+        },
+        execute: ({ topic = '' } = {}) => {
+          const q = String(topic).trim().toLowerCase();
+          const matches = (portfolioData.faqs || []).filter(
+            (item) =>
+              item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q)
+          );
+          navigate('/#faq');
+          const summary =
+            matches.length > 0
+              ? matches.map((m) => `${m.question}: ${m.answer}`).join('\n')
+              : 'No exact FAQ match found; navigated to #faq.';
+          return {
+            content: [{ type: 'text', text: summary }],
+          };
+        },
+      },
     ];
 
     try {
@@ -202,9 +231,82 @@ export default function App({ initialPath }) {
         <div className="footer-inner">
           <span>
             © <time dateTime={String(CURRENT_YEAR)} suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
-            {portfolioData.profile.name} · Updated <time dateTime="2026-12-22">Dec 2026</time>
+            {portfolioData.profile.name} · Updated <time dateTime="2026-12-22">Dec 2026</time> ·{' '}
+            {portfolioData.profile.location}
           </span>
-          <span>{portfolioData.profile.location}</span>
+          <nav aria-label="Footer navigation" className="footer-links">
+            <a
+              href="/#about"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/#about');
+              }}
+            >
+              About
+            </a>
+            <a
+              href="/#experience"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/#experience');
+              }}
+            >
+              Experience
+            </a>
+            <a
+              href="/#projects"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/#projects');
+              }}
+            >
+              Projects
+            </a>
+            <a
+              href="/#faq"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/#faq');
+              }}
+            >
+              FAQ
+            </a>
+            <a
+              href="/#contact"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/#contact');
+              }}
+            >
+              Contact
+            </a>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/privacy');
+              }}
+            >
+              Privacy
+            </a>
+            <a
+              href="/privacy#terms"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigate('/privacy#terms');
+              }}
+            >
+              Terms
+            </a>
+            <a href="/sitemap.xml">Sitemap</a>
+          </nav>
         </div>
       </footer>
 

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { BASE_URL, buildProjectDescription, buildProjectTitle } from '../src/utils/seo.js';
+import { BASE_URL, buildProjectDescription, buildProjectStructuredData, buildProjectTitle } from '../src/utils/seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -23,31 +23,7 @@ function buildProjectHtml(template, project, appHtml) {
   const title = buildProjectTitle(project);
   const description = buildProjectDescription(project);
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    '@id': `${canonicalUrl}#breadcrumb`,
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${BASE_URL}/#projects` },
-      { '@type': 'ListItem', position: 3, name: project.title, item: canonicalUrl },
-    ],
-  };
-
-  const projectSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareSourceCode',
-    name: project.title,
-    description,
-    url: canonicalUrl,
-    codeRepository: project.htmlUrl,
-    programmingLanguage: project.stack || [],
-    author: {
-      '@type': 'Person',
-      name: 'Satyam Mishra',
-      url: `${BASE_URL}/`,
-    },
-  };
+  const graphSchema = buildProjectStructuredData(project);
 
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
@@ -58,6 +34,14 @@ function buildProjectHtml(template, project, appHtml) {
     .replace(
       /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
       `<link rel="canonical" href="${canonicalUrl}" />`
+    )
+    .replace(
+      /<link\s+rel="alternate"\s+hreflang="en-IN"\s+href="[^"]*"\s*\/>/,
+      `<link rel="alternate" hreflang="en-IN" href="${canonicalUrl}" />`
+    )
+    .replace(
+      /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/,
+      `<link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />`
     )
     .replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/, '<meta property="og:type" content="article" />')
     .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonicalUrl}" />`)
@@ -72,10 +56,10 @@ function buildProjectHtml(template, project, appHtml) {
       `<meta name="twitter:description" content="${escapeHtml(description)}" />`
     );
 
-  // Replace homepage structured data blocks cleanly while preserving Vite asset tags
+  // Replace homepage structured data graph cleanly while preserving Vite asset tags
   html = html.replace(
     /<!-- Structured Data -->[\s\S]*?<!-- End Structured Data -->/,
-    `<!-- Structured Data -->\n    <script type="application/ld+json">${JSON.stringify(projectSchema)}</script>\n    <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>\n    <!-- End Structured Data -->`
+    `<!-- Structured Data -->\n    <script type="application/ld+json">${JSON.stringify(graphSchema)}</script>\n    <!-- End Structured Data -->`
   );
 
   return html.replace('<!--app-html-->', () => appHtml);

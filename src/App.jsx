@@ -33,7 +33,9 @@ export default function App({ initialPath }) {
         : '/'
   );
   const [selectedProject, setSelectedProject] = useState(null);
-  const [projectQuery, setProjectQuery] = useState('');
+  const [projectQuery, setProjectQuery] = useState(() =>
+    typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('q') || '' : ''
+  );
 
   const activeProject = getProjectFromPath(pathname);
 
@@ -87,13 +89,16 @@ export default function App({ initialPath }) {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
       <SEO activeProject={activeProject} />
       <StructuredData activeProject={activeProject} />
       <AmbientBackground />
       <IntroLoader />
       <Navbar isProjectPage={Boolean(activeProject)} onNavigate={navigate} />
 
-      <main className="main-content">
+      <main id="main" className="main-content" tabIndex={-1}>
         {activeProject ? (
           <ProjectDetailPage
             project={activeProject}

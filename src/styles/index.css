@@ -223,6 +223,25 @@ section[id] {
   background-size: 100% 100%, 28px 28px;
 }
 
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #141519;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+}
+
 .main-content {
   position: relative;
   z-index: 2;
@@ -429,7 +448,9 @@ section[id] {
 }
 
 .hero-metrics-strip {
-  margin-top: 28px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
   width: 100%;
   max-width: 680px;
   display: grid;
@@ -437,7 +458,12 @@ section[id] {
   gap: 10px;
 }
 
+.hero-metrics-strip li {
+  min-width: 0;
+}
+
 .metric-card {
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -581,7 +607,9 @@ html.js-reveal .reveal-section:not(.is-visible) {
 }
 
 .about-highlights-grid {
-  margin-top: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;

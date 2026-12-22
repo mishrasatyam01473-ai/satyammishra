@@ -6,10 +6,10 @@ import { PROFILE_CONFIG, VERIFIED_SAME_AS } from '../config/profile.js';
 export const BASE_URL = 'https://mishrasatyam.vercel.app';
 export const HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai, India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View projects.";
+  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai, India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View live projects.";
 export const OG_HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const OG_HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai, India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View projects.";
+  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai, India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View live projects.";
 
 /**
  * Generates a unique, non-repetitive page title for an individual project route.
@@ -36,70 +36,79 @@ export function buildProjectDescription(project) {
 export function buildHomepageStructuredData() {
   const personId = `${BASE_URL}/#person`;
 
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      '@id': `${BASE_URL}/#website`,
-      name: 'Satyam Mishra Portfolio',
-      url: `${BASE_URL}/`,
-      inLanguage: 'en-IN',
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ProfilePage',
-      '@id': `${BASE_URL}/#profilepage`,
-      url: `${BASE_URL}/`,
-      name: HOME_TITLE,
-      dateCreated: '2026-12-03T00:00:00+05:30',
-      dateModified: '2026-12-21T00:00:00+05:30',
-      mainEntity: { '@id': personId },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': personId,
-      name: PROFILE_CONFIG.name,
-      url: `${BASE_URL}/`,
-      image: `${BASE_URL}${PROFILE_CONFIG.avatar}`,
-      jobTitle: PROFILE_CONFIG.jobTitle,
-      description:
-        'Full Stack Developer, React Developer, and Web Developer in Mumbai, India. Product Developer at Quasar Innovative Solutions (Qinso).',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Mumbai',
-        addressRegion: 'Maharashtra',
-        addressCountry: 'IN',
-      },
-      knowsAbout: [
-        'React.js',
-        'Next.js',
-        'JavaScript',
-        'Node.js',
-        'Express.js',
-        'MongoDB',
-        'Java',
-        'Python',
-        'REST API Design',
-        'Full-Stack Web Development',
-      ],
-      sameAs: VERIFIED_SAME_AS,
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      '@id': `${BASE_URL}/#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Satyam Mishra — React & Full Stack Developer Portfolio',
-          item: `${BASE_URL}/#hero`,
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${BASE_URL}/#website`,
+        name: 'Satyam Mishra Portfolio',
+        url: `${BASE_URL}/`,
+        description: HOME_DESCRIPTION,
+        inLanguage: 'en-IN',
+        sameAs: VERIFIED_SAME_AS,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${BASE_URL}/?q={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
         },
-      ],
-    },
-  ];
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${BASE_URL}/#profilepage`,
+        url: `${BASE_URL}/`,
+        name: HOME_TITLE,
+        dateCreated: '2026-12-03T00:00:00+05:30',
+        dateModified: '2026-12-22T00:00:00+05:30',
+        mainEntity: { '@id': personId },
+      },
+      {
+        '@type': 'Person',
+        '@id': personId,
+        name: PROFILE_CONFIG.name,
+        url: `${BASE_URL}/`,
+        image: `${BASE_URL}${PROFILE_CONFIG.avatar}`,
+        jobTitle: PROFILE_CONFIG.jobTitle,
+        description:
+          'Full Stack Developer, React Developer, and Web Developer in Mumbai, India. Product Developer at Quasar Innovative Solutions (Qinso).',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Mumbai',
+          addressRegion: 'Maharashtra',
+          addressCountry: 'IN',
+        },
+        knowsAbout: [
+          'React.js',
+          'Next.js',
+          'JavaScript',
+          'Node.js',
+          'Express.js',
+          'MongoDB',
+          'Java',
+          'Python',
+          'REST API Design',
+          'Full-Stack Web Development',
+        ],
+        sameAs: VERIFIED_SAME_AS,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${BASE_URL}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Satyam Mishra — React & Full Stack Developer Portfolio',
+            item: `${BASE_URL}/#hero`,
+          },
+        ],
+      },
+    ],
+  };
 }
 
 /**
@@ -109,30 +118,31 @@ export function buildProjectStructuredData(project) {
   const canonicalUrl = `${BASE_URL}/projects/${project.slug}`;
   const description = buildProjectDescription(project);
 
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareSourceCode',
-      name: project.title,
-      description,
-      url: canonicalUrl,
-      codeRepository: project.htmlUrl,
-      programmingLanguage: project.stack || [],
-      author: {
-        '@type': 'Person',
-        name: PROFILE_CONFIG.name,
-        url: `${BASE_URL}/`,
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareSourceCode',
+        name: project.title,
+        description,
+        url: canonicalUrl,
+        codeRepository: project.htmlUrl,
+        programmingLanguage: project.stack || [],
+        author: {
+          '@type': 'Person',
+          name: PROFILE_CONFIG.name,
+          url: `${BASE_URL}/`,
+        },
       },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      '@id': `${canonicalUrl}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${BASE_URL}/#projects` },
-        { '@type': 'ListItem', position: 3, name: project.title, item: canonicalUrl },
-      ],
-    },
-  ];
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${BASE_URL}/#projects` },
+          { '@type': 'ListItem', position: 3, name: project.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
 }

@@ -20,8 +20,8 @@ export default function AboutSection({ profile, onNavigate }) {
           <div className="exp-body">
             <p className="exp-summary about-lead">{profile.about}</p>
 
-            <div className="about-highlights-grid">
-              <div className="about-mini-card">
+            <ul className="about-highlights-grid">
+              <li className="about-mini-card">
                 <span className="mono-meta">Currently</span>
                 <p>
                   <a
@@ -32,8 +32,8 @@ export default function AboutSection({ profile, onNavigate }) {
                     Product Developer @ Quasar Innovative Solutions (Qinso)
                   </a>
                 </p>
-              </div>
-              <div className="about-mini-card">
+              </li>
+              <li className="about-mini-card">
                 <span className="mono-meta">Core Stack</span>
                 <p>
                   <a
@@ -44,8 +44,8 @@ export default function AboutSection({ profile, onNavigate }) {
                     React.js, Next.js, Node.js, Express, MongoDB &amp; Python
                   </a>
                 </p>
-              </div>
-              <div className="about-mini-card">
+              </li>
+              <li className="about-mini-card">
                 <span className="mono-meta">Foundation</span>
                 <p>
                   <a
@@ -56,8 +56,8 @@ export default function AboutSection({ profile, onNavigate }) {
                     B.Sc. IT (9.42 CGPA) · 2+ yrs teaching Maths &amp; Science
                   </a>
                 </p>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
         </div>
       </div>

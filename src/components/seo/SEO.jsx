@@ -30,6 +30,8 @@ export default function SEO({ activeProject = null }) {
     document.title = pageTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', pageDescription);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
+    document.querySelector('link[rel="alternate"][hreflang="en-IN"]')?.setAttribute('href', canonicalUrl);
+    document.querySelector('link[rel="alternate"][hreflang="x-default"]')?.setAttribute('href', canonicalUrl);
     document.querySelector('meta[property="og:type"]')?.setAttribute('content', ogType);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', ogTitle);

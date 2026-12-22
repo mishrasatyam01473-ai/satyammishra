@@ -15,8 +15,8 @@ function assert(condition, message) {
   if (!condition) errors.push(message);
 }
 
-// 1. Essential public SEO files
-for (const file of ['robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.ico', 'og-image.png', '404.html']) {
+// 1. Essential public SEO & security files
+for (const file of ['robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.ico', 'og-image.png', '404.html', '.well-known/security.txt']) {
   assert(fs.existsSync(path.join(publicDir, file)), `Missing public/${file}`);
 }
 
@@ -77,6 +77,11 @@ for (const loc of locMatches) {
   if (canonicals[0]) {
     assert(canonicals[0] === loc, `Canonical mismatch on ${relPath}: got ${canonicals[0]}, expected ${loc}`);
   }
+  assert(
+    html.includes(`<link rel="alternate" hreflang="en-IN" href="${loc}"`) &&
+      html.includes(`<link rel="alternate" hreflang="x-default" href="${loc}"`),
+    `Missing or mismatched hreflang alternate links on ${relPath}`
+  );
 
   const robotsMeta = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i);
   assert(!robotsMeta || !/noindex/i.test(robotsMeta[1]), `Accidental noindex directive found on ${relPath}`);
@@ -118,7 +123,12 @@ for (const loc of locMatches) {
   const parsedBlocks = [];
   for (const match of jsonLdScripts) {
     try {
-      parsedBlocks.push(JSON.parse(match[1]));
+      const json = JSON.parse(match[1]);
+      if (Array.isArray(json['@graph'])) {
+        parsedBlocks.push(...json['@graph']);
+      } else {
+        parsedBlocks.push(json);
+      }
     } catch (err) {
       errors.push(`Invalid JSON-LD on ${relPath}: ${err.message}`);
     }

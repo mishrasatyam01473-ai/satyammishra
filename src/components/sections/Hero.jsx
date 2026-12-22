@@ -103,56 +103,64 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
 
       <p className="hero-bio">{profile.bio}</p>
 
-      <div className="hero-metrics-strip" aria-label="Portfolio highlights">
-        <a
-          href="/#projects"
-          className="metric-card"
-          onClick={(e) => {
-            if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            e.preventDefault();
-            onExplore('/#projects');
-          }}
-        >
-          <span className="metric-value">{projectCount}</span>
-          <span className="metric-label">Shipped Projects</span>
-        </a>
-        <a
-          href="/#projects"
-          className="metric-card"
-          onClick={(e) => {
-            if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            e.preventDefault();
-            onExplore('/#projects');
-          }}
-        >
-          <span className="metric-value">{liveCount}</span>
-          <span className="metric-label">Live Deployments</span>
-        </a>
-        <a
-          href="/#experience"
-          className="metric-card"
-          onClick={(e) => {
-            if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            e.preventDefault();
-            onExplore('/#experience');
-          }}
-        >
-          <span className="metric-value">2+ Yrs</span>
-          <span className="metric-label">Teaching &amp; Dev</span>
-        </a>
-        <a
-          href="/#education"
-          className="metric-card"
-          onClick={(e) => {
-            if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            e.preventDefault();
-            onExplore('/#education');
-          }}
-        >
-          <span className="metric-value">9.42 / 10</span>
-          <span className="metric-label">B.Sc. IT CGPA</span>
-        </a>
-      </div>
+      <ul className="hero-metrics-strip" aria-label="Portfolio highlights">
+        <li>
+          <a
+            href="/#projects"
+            className="metric-card"
+            onClick={(e) => {
+              if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onExplore('/#projects');
+            }}
+          >
+            <span className="metric-value">{projectCount}</span>
+            <span className="metric-label">Shipped Projects</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/#projects"
+            className="metric-card"
+            onClick={(e) => {
+              if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onExplore('/#projects');
+            }}
+          >
+            <span className="metric-value">{liveCount}</span>
+            <span className="metric-label">Live Deployments</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/#experience"
+            className="metric-card"
+            onClick={(e) => {
+              if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onExplore('/#experience');
+            }}
+          >
+            <span className="metric-value">2+ Yrs</span>
+            <span className="metric-label">Teaching &amp; Dev</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/#education"
+            className="metric-card"
+            onClick={(e) => {
+              if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onExplore('/#education');
+            }}
+          >
+            <span className="metric-value">9.42 / 10</span>
+            <span className="metric-label">B.Sc. IT CGPA</span>
+          </a>
+        </li>
+      </ul>
     </section>
   );
 }

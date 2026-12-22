@@ -1369,24 +1369,6 @@ html.js-reveal .reveal-section:not(.is-visible) {
   color: var(--text-muted);
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-}
-
-.footer-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 180ms ease;
-}
-
-.footer-links a:hover {
-  color: var(--text);
-}
-
 .bottom-dock-wrap {
   position: fixed;
   bottom: 18px;

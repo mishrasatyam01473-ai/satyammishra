@@ -1,6 +1,6 @@
 # Satyam Mishra — Full Stack & Software Developer Portfolio (Full AI Context)
 
-> Official portfolio of **Satyam Mishra** (`mishrasatyam01473-ai`), Full Stack Developer, Software Developer, React.js & MERN Stack Developer based in Mumbai / Vasai-Virar (Virar East), Maharashtra, India. Currently working as a Product Developer at Quasar Innovative Solutions (Qinso) while pursuing a B.Sc. in Information Technology at Annasaheb Vartak College (AVC College, Vasai · University of Mumbai, 9.42 / 10.0 CGPA).
+> Official portfolio of **Satyam Mishra** (`mishrasatyam01473-ai`), Full Stack Developer, Software Developer, React.js & MERN Stack Developer based in Mumbai / Vasai-Virar (Virar East), Maharashtra, India. Currently working as a Developer at [BROTOCOL](https://www.brotocol.co.in/) and Product Developer at Quasar Innovative Solutions (Qinso) while pursuing a B.Sc. in Information Technology at Annasaheb Vartak College (AVC College, Vasai · University of Mumbai, 9.42 / 10.0 CGPA).
 
 - **Canonical URL:** https://mishrasatyam.vercel.app/
 - **Sitemap:** https://mishrasatyam.vercel.app/sitemap.xml
@@ -11,6 +11,8 @@
 ---
 
 ## Experience
+- **Developer · [BROTOCOL](https://www.brotocol.co.in/)** (2026 – Present)
+  - Software agency and technology startup in Maharashtra operating across BROTOCOL Smart (NFC/QR review cards), BROTOCOL Hospitality (QR restaurant ordering & menus), and BROTOCOL Systems (custom business automation), alongside Chaitanya Toraskar (Founder / CEO), Arjun Mishra (COO), and Vaibhav Vivek Singh (Marketing Head).
 - **Product Developer · Quasar Innovative Solutions (Qinso)** (Sept 2026 – Present)
   - Product Developer building full-stack web platforms, React interfaces, and Node.js REST APIs, improving workflow efficiency by +35% under company NDA.
   - Key systems: **EBilling and GeoMapping Software** (enterprise billing and location-aware web modules) and **Qinso Billing Admin Dashboard** (role-based access control, invoice oversight, and team workflows).

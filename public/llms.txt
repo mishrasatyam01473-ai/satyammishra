@@ -1,6 +1,6 @@
 # Satyam Mishra — Full Stack Developer Portfolio
 
-> Portfolio of [Satyam Mishra](https://mishrasatyam.vercel.app/) (`mishrasatyam01473-ai`), Full Stack & React Developer based in Vasai-Virar (Virar East, Mumbai), Maharashtra, India. Product Developer at Quasar Innovative Solutions (Qinso) and B.Sc. IT student at Annasaheb Vartak College (AVC College), Vasai.
+> Portfolio of [Satyam Mishra](https://mishrasatyam.vercel.app/) (`mishrasatyam01473-ai`), Full Stack & React Developer based in Vasai-Virar (Virar East, Mumbai), Maharashtra, India. Developer at [BROTOCOL](https://www.brotocol.co.in/) (smart NFC/QR & software agency), Product Developer at Quasar Innovative Solutions (Qinso), and B.Sc. IT student at Annasaheb Vartak College (AVC College), Vasai.
 
 ## Core Pages
 - [Home & Portfolio Overview](https://mishrasatyam.vercel.app/): Experience, featured projects, technical skills, education, and contact channels.

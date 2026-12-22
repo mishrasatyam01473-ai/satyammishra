@@ -7,10 +7,10 @@ import { portfolioData } from '../data/portfolio.js';
 export const BASE_URL = 'https://mishrasatyam.vercel.app';
 export const HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai, India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View live projects.";
+  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai & BROTOCOL Developer skilled in React, Node.js, Express & MongoDB.";
 export const OG_HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const OG_HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai, India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View live projects.";
+  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai & BROTOCOL Developer skilled in React, Node.js, Express & MongoDB.";
 export const PRIVACY_TITLE = 'Privacy Policy — Satyam Mishra | Portfolio';
 export const PRIVACY_DESCRIPTION =
   'Privacy policy for Satyam Mishra’s portfolio describing Formspree contact-form handling, zero tracking cookies, and data deletion requests.';
@@ -94,7 +94,20 @@ export function buildHomepageStructuredData() {
         image: `${BASE_URL}${PROFILE_CONFIG.avatar}`,
         jobTitle: PROFILE_CONFIG.jobTitle,
         description:
-          'Satyam Mishra — Full Stack Developer, React Developer, and Software Developer in Vasai-Virar (Virar East, Mumbai), Maharashtra, India. B.Sc. IT student at Annasaheb Vartak College (AVC College, Vasai) and Product Developer at Quasar Innovative Solutions (Qinso).',
+          'Satyam Mishra — Full Stack Developer, React Developer, and Software Developer in Vasai-Virar (Virar East, Mumbai), Maharashtra, India. Developer at BROTOCOL (brotocol.co.in), Product Developer at Quasar Innovative Solutions (Qinso), and B.Sc. IT student at Annasaheb Vartak College (AVC College, Vasai).',
+        worksFor: [
+          {
+            '@type': 'Organization',
+            '@id': `${PROFILE_CONFIG.organization.url}#organization`,
+            name: PROFILE_CONFIG.organization.name,
+            url: PROFILE_CONFIG.organization.url,
+            description: PROFILE_CONFIG.organization.description,
+          },
+          {
+            '@type': 'Organization',
+            name: 'Quasar Innovative Solutions (Qinso)',
+          },
+        ],
         homeLocation: {
           '@type': 'Place',
           name: 'Virar East, Vasai-Virar, Mumbai, Maharashtra, India',

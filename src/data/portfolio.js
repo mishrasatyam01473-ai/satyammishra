@@ -60,7 +60,7 @@ export const portfolioData = {
       architecture:
         'Built with React, Vite, semantic HTML5, and modern CSS3 utilities alongside browser Clipboard APIs. Guests can browse dining and cocktail items immediately, copy Wi-Fi credentials with a single tap, and launch pre-filled WhatsApp or telephone concierge links with zero layout shift.',
       summary:
-        'Mobile concierge and digital guest portal for hotels—instant menu access, 1-tap Wi-Fi copy, and direct WhatsApp reception links.',
+        'Mobile concierge and digital hospitality guest portal built for BROTOCOL demo workflows—instant menu access, 1-tap Wi-Fi copy, and direct WhatsApp reception links.',
       highlights: [
         'Pre-loaded dining and cocktail menu view',
         '1-tap Wi-Fi password copy and direct WhatsApp/phone concierge',
@@ -290,6 +290,18 @@ export const portfolioData = {
   ],
   experience: [
     {
+      role: 'Developer',
+      company: 'BROTOCOL',
+      companyUrl: 'https://www.brotocol.co.in/',
+      period: '2026 – Present',
+      summary:
+        'Developer at BROTOCOL (brotocol.co.in), a Maharashtra software agency building smart NFC review cards, hospitality QR ordering systems, and custom business automation.',
+      highlights: [
+        'Align IT strategy and web engineering across BROTOCOL Smart (NFC/QR), BROTOCOL Hospitality, and BROTOCOL Systems to streamline operations.',
+        'Built lightweight React and Vite hospitality demos including the XYZ Hotel Guest Portal (brotocol-demo.vercel.app).',
+      ],
+    },
+    {
       role: 'Product Developer',
       company: 'Quasar Innovative Solutions (Qinso)',
       period: 'Sept 2026 – Present',
@@ -338,6 +350,12 @@ export const portfolioData = {
       question: 'What projects has Satyam Mishra built?',
       answer:
         'His shipped builds include a Dynamic NFC & QR routing platform, a full-stack CrowdFunding MERN app with Razorpay integration, Jagdamb Juice Bar, an XYZ Hotel guest portal, an offline ToDoApp, and Python AI tools like AI Background Remover.',
+    },
+    {
+      id: 'faq-brotocol-role',
+      question: 'What is Satyam Mishra’s role at BROTOCOL?',
+      answer:
+        'Satyam Mishra is a Developer at BROTOCOL (brotocol.co.in), a Maharashtra software agency specializing in smart NFC/QR products, hospitality ordering systems, and custom business automation alongside Chaitanya Toraskar (Founder / CEO), Arjun Mishra (COO), and Vaibhav Vivek Singh (Marketing Head).',
     },
     {
       id: 'faq-contact',

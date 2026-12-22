@@ -35,7 +35,22 @@ export default function ExperienceSection({ experience = [], onNavigate }) {
             </div>
             <div className="exp-body">
               <h3 className="exp-role">
-                {item.role} <span className="exp-company">· {item.company}</span>
+                {item.role}{' '}
+                <span className="exp-company">
+                  ·{' '}
+                  {item.companyUrl ? (
+                    <a
+                      href={item.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-section-link"
+                    >
+                      {item.company} ↗
+                    </a>
+                  ) : (
+                    item.company
+                  )}
+                </span>
               </h3>
               <p className="exp-summary">{item.summary}</p>
 

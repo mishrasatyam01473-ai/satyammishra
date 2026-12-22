@@ -29,7 +29,7 @@ export default function AboutSection({ profile, onNavigate }) {
                     className="inline-section-link"
                     onClick={(e) => handleInternalLink(e, '/#experience')}
                   >
-                    Product Developer @ Quasar Innovative Solutions (Qinso)
+                    Product Developer @ Qinso &amp; Developer @ BROTOCOL
                   </a>
                 </p>
               </li>
@@ -72,6 +72,21 @@ export default function AboutSection({ profile, onNavigate }) {
                   <td>Full-Stack Web</td>
                   <td>React.js, Next.js, Node.js, Express, MongoDB</td>
                   <td>+35% workflow efficiency at Qinso (NDA)</td>
+                </tr>
+                <tr>
+                  <td>Software Agency</td>
+                  <td>Smart NFC/QR, Hospitality Tech &amp; Web Systems</td>
+                  <td>
+                    Developer at{' '}
+                    <a
+                      href="https://www.brotocol.co.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-section-link"
+                    >
+                      BROTOCOL (brotocol.co.in) ↗
+                    </a>
+                  </td>
                 </tr>
                 <tr>
                   <td>QA Automation</td>

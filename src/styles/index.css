@@ -668,20 +668,7 @@ dd.spec-pills {
 
 .faq-item {
   border-bottom: 1px solid var(--border);
-}
-
-.faq-question-row {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
-  cursor: pointer;
-}
-
-.faq-question-row::-webkit-details-marker {
-  display: none;
+  padding: 16px 0 18px;
 }
 
 .faq-question {
@@ -689,22 +676,11 @@ dd.spec-pills {
   font-weight: 500;
   color: var(--text);
   line-height: 1.45;
-}
-
-.faq-toggle-icon {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  color: var(--gold);
-  flex-shrink: 0;
-  transition: transform 0.18s ease;
-}
-
-.faq-item[open] .faq-toggle-icon {
-  transform: rotate(45deg);
+  margin-bottom: 8px;
 }
 
 .faq-answer {
-  padding: 0 0 18px;
+  padding: 0;
   color: var(--text-body);
   font-size: 0.92rem;
   line-height: 1.65;
@@ -721,10 +697,20 @@ dd.spec-pills {
   gap: 4px;
 }
 
-.about-mini-card p {
+.about-mini-value {
   font-size: 0.83rem;
   color: var(--text-body);
-  line-height: 1.48;
+  line-height: 1.5;
+}
+
+.about-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .inline-section-link {

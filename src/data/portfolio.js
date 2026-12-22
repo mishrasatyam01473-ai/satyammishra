@@ -295,10 +295,10 @@ export const portfolioData = {
       companyUrl: 'https://www.brotocol.co.in/',
       period: '2026 – Present',
       summary:
-        'Developer at this Maharashtra software agency building smart NFC review cards, QR ordering platforms, and custom business automation.',
+        'Software agency in Maharashtra building NFC review cards, QR dining systems, and custom automation tools.',
       highlights: [
-        'Align web engineering with business goals across Smart NFC/QR, Hospitality, and Systems divisions.',
-        'Built lightweight React and Vite hospitality portals, including the XYZ Hotel Guest Portal.',
+        'Align web engineering with client goals across Smart NFC/QR, Hospitality, and Systems units.',
+        'Built fast React and Vite guest portals, including the XYZ Hotel demo.',
       ],
     },
     {

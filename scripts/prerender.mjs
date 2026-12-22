@@ -51,7 +51,7 @@ function buildProjectHtml(template, project, appHtml) {
       /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/,
       `<link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />`
     )
-    .replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/, '<meta property="og:type" content="article" />\n    <meta property="article:modified_time" content="2026-12-22T00:00:00+05:30" />')
+    .replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/, '<meta property="og:type" content="article" />')
     .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonicalUrl}" />`)
     .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`)
     .replace(

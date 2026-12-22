@@ -14,17 +14,12 @@ export default function FaqSection({ faqs = [] }) {
 
       <div className="editorial-rows faq-list">
         {faqs.map((item, idx) => (
-          <details key={item.id || idx} className="faq-item" open={idx === 0}>
-            <summary className="faq-question-row">
-              <h3 id={item.id} className="faq-question">
-                {item.question}
-              </h3>
-              <span className="faq-toggle-icon" aria-hidden="true">
-                +
-              </span>
-            </summary>
+          <article key={item.id || idx} className="faq-item">
+            <h3 id={item.id} className="faq-question">
+              {item.question}
+            </h3>
             <p className="faq-answer">{item.answer}</p>
-          </details>
+          </article>
         ))}
       </div>
     </section>

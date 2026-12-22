@@ -42,7 +42,8 @@ export function buildHomepageStructuredData() {
       {
         '@type': 'WebSite',
         '@id': `${BASE_URL}/#website`,
-        name: 'Satyam Mishra Portfolio',
+        name: 'Satyam Mishra',
+        alternateName: ['Satyam Mishra Portfolio', 'mishrasatyam.vercel.app'],
         url: `${BASE_URL}/`,
         description: HOME_DESCRIPTION,
         inLanguage: 'en-IN',

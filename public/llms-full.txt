@@ -1,0 +1,58 @@
+# Satyam Mishra — Full Stack & Software Developer Portfolio (Full AI Context)
+
+> Official portfolio of **Satyam Mishra** (`mishrasatyam01473-ai`), Full Stack Developer, Software Developer, React.js & MERN Stack Developer based in Mumbai / Vasai-Virar, Maharashtra, India. Currently working as a Product Developer at Quasar Innovative Solutions (Qinso) while pursuing a B.Sc. in Information Technology at AVC College, University of Mumbai (9.42 / 10.0 CGPA).
+
+- **Canonical URL:** https://mishrasatyam.vercel.app/
+- **Sitemap:** https://mishrasatyam.vercel.app/sitemap.xml
+- **Resume PDF:** https://mishrasatyam.vercel.app/Satyam_Mishra_Resume.pdf
+- **Email:** mishrasatyam01473@gmail.com
+- **Terminal Card CLI:** `npx -y -p https://mishrasatyam.vercel.app/satyam.tgz satyam`
+
+---
+
+## Experience
+- **Product Developer · Quasar Innovative Solutions (Qinso)** (Sept 2026 – Present)
+  - Developing full-stack web platforms and internal software systems strictly under company NDA.
+  - Projects (high-level abstracts only): **EBilling and GeoMapping Software** (enterprise billing and location-aware operational system) and **Qinso Billing Admin Dashboard** (role-based billing oversight and team workflow management).
+- **Maths & Science Teacher · MEHS Classes** (July 2024 – Sept 2026)
+  - Taught Mathematics and Science for over two years, creating weekly analytical lesson plans, problem sets, and assessments.
+
+---
+
+## Education
+- **B.Sc. in Information Technology** — AVC College, Vasai (W) · University of Mumbai (June 2024 – Mar 2027), **9.42 / 10.0 CGPA**
+- **Higher Secondary Certificate (HSC)** — Maharashtra State Board (June 2022 – Mar 2024), **90% aggregate**
+
+---
+
+## Technical Skills
+- **Frontend Development:** React.js, Next.js, Vite, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, React Native, Expo
+- **Backend & APIs:** Node.js, Express.js, REST API Design, System Design, Python, Django (Basics), Razorpay API
+- **Databases & AI:** MongoDB, MySQL, Oracle SQL, AI Integration, NumPy, Pandas, Streamlit, Data Analytics
+- **Core CS & Programming Languages:** Object-Oriented Programming (OOP), Data Structures & Algorithms, C, C++, Java, Python
+- **Tools & Platforms:** Git, GitHub, VS Code, Vercel, Netlify, Canva
+
+---
+
+## Featured Project Case Studies
+1. **[Dynamic NFC & QR Platform](https://mishrasatyam.vercel.app/projects/dynamic-nfc-qr-platform)** — Enterprise platform for permanent physical NFC tags and smart QR codes with dynamic cloud-controlled routing, sub-30ms redirect latency, and live scan metrics (`Node.js`, `Express`, `Next.js`, `REST API`, `Vercel`). Live: https://dynamic-qr-nu-five.vercel.app
+2. **[Jagdamb Juice Bar](https://mishrasatyam.vercel.app/projects/jagdamb-juice-bar)** — Fast, zero-bloat mobile restaurant landing page and borderless WebP menu viewer (`React`, `Vite`, `JavaScript`, `CSS3`, `HTML5`). Live: https://jagdambjuicebar.vercel.app | GitHub: https://github.com/mishrasatyam01473-ai/JAGDAMB_RESTUARANT_WEBSITE
+3. **[XYZ Hotel · Guest Portal](https://mishrasatyam.vercel.app/projects/xyz-hotel-guest-portal)** — Mobile concierge and digital hospitality guest portal with instant menu access, 1-tap Wi-Fi copy, and direct WhatsApp reception links (`React`, `Vite`, `JavaScript`, `CSS3`, `HTML5`). Live: https://brotocol-demo.vercel.app | GitHub: https://github.com/mishrasatyam01473-ai/brotocol_demo
+4. **[CrowdFunding Platform](https://mishrasatyam.vercel.app/projects/crowdfunding-platform)** — Full-stack MERN fundraising platform with creator dashboards, Razorpay checkout verification, and automated spreadsheet logging (`React`, `Node.js`, `Express`, `MongoDB`, `Mongoose`, `Razorpay API`). GitHub: https://github.com/mishrasatyam01473-ai/crowd-funding-app
+5. **[Daily To-Do & Habit Tracker](https://mishrasatyam.vercel.app/projects/daily-task-habit-tracker)** — Offline-first mobile task and streak tracker secured with Expo SecureStore and SQLite (`React Native`, `Expo`, `SQLite`, `React Navigation`). GitHub: https://github.com/mishrasatyam01473-ai/ToDoApp
+6. **[AI Background Remover](https://mishrasatyam.vercel.app/projects/ai-background-remover)** — Python and Streamlit tool to isolate subjects and export transparent PNGs (`Python`, `Streamlit`, `rembg`, `Pillow`). GitHub: https://github.com/mishrasatyam01473-ai/AI-Background-remover
+7. **[SmartKidz Hub](https://mishrasatyam.vercel.app/projects/smartkidz-hub)** — Parental focus timer, screen-freeze control, and AI quiz web app (`HTML5`, `Tailwind CSS`, `JavaScript`, `REST API`). GitHub: https://github.com/mishrasatyam01473-ai/SmartKidz-HuB
+8. **[Interest & Tax Calculator](https://mishrasatyam.vercel.app/projects/interest-tax-calculator)** — Client-side calculator for investment returns, loan payables, and income tax slab estimates (`JavaScript`, `HTML5`, `CSS3`). GitHub: https://github.com/mishrasatyam01473-ai/Intrest-Calculator
+9. **[Citizen HelpDesk](https://mishrasatyam.vercel.app/projects/citizen-helpdesk)** — Static reference portal for required civic documents, checklists, and application steps (`JavaScript`, `HTML5`, `CSS3`). GitHub: https://github.com/mishrasatyam01473-ai/Ctitizen-HelpDesk
+10. **[Text & File to Speech](https://mishrasatyam.vercel.app/projects/text-file-to-speech)** — Client-side text-to-speech browser utility using the Web Speech API and FileReader API (`JavaScript`, `Web Speech API`, `HTML5`). GitHub: https://github.com/mishrasatyam01473-ai/text-file-to-speech
+11. **[Portfolio v1](https://mishrasatyam.vercel.app/projects/portfolio-v1)** — Early personal portfolio built with plain HTML5, CSS3, JavaScript, and HTML5 Canvas. GitHub: https://github.com/mishrasatyam01473-ai/portfolio-website
+
+---
+
+## Verified Profiles
+- [GitHub (@mishrasatyam01473-ai)](https://github.com/mishrasatyam01473-ai)
+- [LinkedIn (satyam-mishra3)](https://www.linkedin.com/in/satyam-mishra3)
+- [ORCID (0009-0007-7471-5489)](https://orcid.org/0009-0007-7471-5489)
+- [X (@SatyamMish47438)](https://x.com/SatyamMish47438)
+- [Instagram (@mishraa.satyam_)](https://instagram.com/mishraa.satyam_)
+- [Mastodon (@satyam_mishra)](https://mastodon.social/@satyam_mishra)

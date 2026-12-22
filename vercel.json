@@ -60,7 +60,7 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|sitemap\\.xml|llms\\.txt|satyam\\.tgz)",
+      "source": "/(robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|satyam\\.tgz)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -47,3 +47,8 @@
 ## 2026-12-22 — Horizontal Scroll Elimination, Footer Modifier-Click Guard & Docs Polish
 - Removed horizontal overflow/scrolling across all breakpoints by wrapping `.social-pills-row` (previously `nowrap` + `overflow-x: auto` on desktop), wrapping `.bottom-dock` and `.top-nav nav` on mobile (`max-width: 640px`), and adding `min-width: 0` grid guards on `.exp-body`, `.spec-pills`, `.repo-card`, and `.contact-field`.
 - Synced footer `<time dateTime>` dynamically with `CURRENT_YEAR`, matched modifier/middle-click handling on `FOOTER_LINKS`, added ORCID to `cli/bin/satyam.js` + `public/satyam.tgz`, and expanded root `README.md`.
+
+## 2026-12-22 — All-Crawler Access (Search + AI) & Natural Keyword Enrichment
+- Updated `public/robots.txt` to explicitly allow all major search engines, AI search indexers, on-demand user fetchers, and AI crawlers (`Googlebot`, `Google-Extended`, `Google-CloudVertexBot`, `Bingbot`, `DuckDuckBot`, `Applebot`, `Applebot-Extended`, `OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `Claude-SearchBot`, `ClaudeBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `CCBot`, `Bytespider`, `*`).
+- Created `public/llms-full.txt` and linked it from `public/llms.txt` + `vercel.json` cache headers (`100/100` `seo-engine llms` coverage).
+- Added natural, factual developer keywords (`Software Developer`, `MERN stack`, `React.js`, `Express.js`, `Vasai-Virar`, `Maharashtra`, `Java`, `REST API`, `Tailwind CSS`, `Vite`) across `src/config/profile.js` (`bio` & `about`) and `index.html` (`Person` JSON-LD `description` & `knowsAbout`).

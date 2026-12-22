@@ -17,9 +17,9 @@ export const PROFILE_CONFIG = {
   resumeUrl: '/Satyam_Mishra_Resume.pdf',
   avatar: '/profile.webp',
   avatarHover: '/avatar.webp',
-  bio: "I'm a Full Stack Developer in Mumbai, India, specializing in React, JavaScript, Node.js, Express, and MongoDB. I study B.Sc. IT at AVC College (University of Mumbai), work as a Product Developer at Quasar Innovative Solutions (Qinso), and spent two years teaching mathematics and science.",
+  bio: "I'm a Full Stack Developer and Software Developer in Mumbai, Maharashtra, India (Vasai-Virar), specializing in React.js, JavaScript, Node.js, Express.js, and MongoDB. I study B.Sc. IT at AVC College (University of Mumbai), work as a Product Developer at Quasar Innovative Solutions (Qinso), and spent two years teaching mathematics and science.",
   about:
-    'I build fast, accessible web applications and practical developer tools from scratch—pairing clean React frontend interfaces with reliable Node.js, Express, MongoDB, and Python backends. Alongside my B.Sc. IT coursework at AVC College (University of Mumbai), I build full-stack web systems at Quasar Innovative Solutions (Qinso), create modern hospitality and web portals, and previously taught maths and science for over two years.',
+    'I build fast, accessible web applications, MERN stack platforms, and practical software engineering tools from scratch—pairing clean React.js and Next.js frontend interfaces with reliable Node.js, Express.js, MongoDB, Java, and Python REST API backends. Alongside my B.Sc. IT coursework at AVC College (University of Mumbai), I engineer full-stack web systems at Quasar Innovative Solutions (Qinso), build modern hospitality and web portals, and previously taught maths and science for over two years.',
   socials: {
     github: 'https://github.com/mishrasatyam01473-ai',
     linkedin: 'https://www.linkedin.com/in/satyam-mishra3',

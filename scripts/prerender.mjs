@@ -1,7 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { BASE_URL, buildProjectDescription, buildProjectStructuredData, buildProjectTitle } from '../src/utils/seo.js';
+import {
+  BASE_URL,
+  buildPrivacyStructuredData,
+  buildProjectDescription,
+  buildProjectStructuredData,
+  buildProjectTitle,
+  PRIVACY_DESCRIPTION,
+  PRIVACY_TITLE,
+} from '../src/utils/seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -43,7 +51,7 @@ function buildProjectHtml(template, project, appHtml) {
       /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/,
       `<link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />`
     )
-    .replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/, '<meta property="og:type" content="article" />')
+    .replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/, '<meta property="og:type" content="article" />\n    <meta property="article:modified_time" content="2026-12-22T00:00:00+05:30" />')
     .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonicalUrl}" />`)
     .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`)
     .replace(
@@ -85,5 +93,43 @@ for (const project of featuredProjects) {
   fs.writeFileSync(path.join(routeDir, 'index.html'), projectHtml, 'utf8');
 }
 
+// 3. Pre-render privacy notice page (/privacy)
+const privacyDir = path.join(distDir, 'privacy');
+fs.mkdirSync(privacyDir, { recursive: true });
+const privacyCanonical = `${BASE_URL}/privacy`;
+const privacySchema = buildPrivacyStructuredData();
+let privacyHtml = template
+  .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(PRIVACY_TITLE)}</title>`)
+  .replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+    `<meta name="description" content="${escapeHtml(PRIVACY_DESCRIPTION)}" />`
+  )
+  .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, `<link rel="canonical" href="${privacyCanonical}" />`)
+  .replace(
+    /<link\s+rel="alternate"\s+hreflang="en-IN"\s+href="[^"]*"\s*\/>/,
+    `<link rel="alternate" hreflang="en-IN" href="${privacyCanonical}" />`
+  )
+  .replace(
+    /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/,
+    `<link rel="alternate" hreflang="x-default" href="${privacyCanonical}" />`
+  )
+  .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${privacyCanonical}" />`)
+  .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(PRIVACY_TITLE)}" />`)
+  .replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:description" content="${escapeHtml(PRIVACY_DESCRIPTION)}" />`
+  )
+  .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(PRIVACY_TITLE)}" />`)
+  .replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
+    `<meta name="twitter:description" content="${escapeHtml(PRIVACY_DESCRIPTION)}" />`
+  )
+  .replace(
+    /<!-- Structured Data -->[\s\S]*?<!-- End Structured Data -->/,
+    `<!-- Structured Data -->\n    <script type="application/ld+json">${JSON.stringify(privacySchema)}</script>\n    <!-- End Structured Data -->`
+  )
+  .replace('<!--app-html-->', () => render('/privacy'));
+fs.writeFileSync(path.join(privacyDir, 'index.html'), privacyHtml, 'utf8');
+
 fs.rmSync(ssrDir, { recursive: true, force: true });
-console.log(`Pre-rendered homepage and ${featuredProjects.length} project pages cleanly.`);
+console.log(`Pre-rendered homepage, privacy page, and ${featuredProjects.length} project pages cleanly.`);

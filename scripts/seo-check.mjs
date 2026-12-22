@@ -82,6 +82,10 @@ for (const loc of locMatches) {
       html.includes(`<link rel="alternate" hreflang="x-default" href="${loc}"`),
     `Missing or mismatched hreflang alternate links on ${relPath}`
   );
+  assert(
+    html.includes(`<link rel="sitemap" type="application/xml" title="Sitemap" href="${BASE_URL}/sitemap.xml"`),
+    `Missing <link rel="sitemap"> on ${relPath}`
+  );
 
   const robotsMeta = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i);
   assert(!robotsMeta || !/noindex/i.test(robotsMeta[1]), `Accidental noindex directive found on ${relPath}`);

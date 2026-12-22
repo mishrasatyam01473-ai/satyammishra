@@ -11,7 +11,7 @@ export default function AboutSection({ profile, onNavigate }) {
   return (
     <section id="about" className="section-shell reveal-section">
       <div className="section-header">
-        <h2 className="section-heading">About Satyam Mishra</h2>
+        <h2 id="about-heading" className="section-heading">About Satyam Mishra</h2>
       </div>
 
       <div className="editorial-rows">
@@ -58,6 +58,33 @@ export default function AboutSection({ profile, onNavigate }) {
                 </p>
               </li>
             </ul>
+
+            <table className="editorial-table" aria-label="Developer profile summary">
+              <thead>
+                <tr>
+                  <th scope="col">Focus Area</th>
+                  <th scope="col">Core Technologies</th>
+                  <th scope="col">Verified Milestone</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Full-Stack Web</td>
+                  <td>React.js, Next.js, Node.js, Express, MongoDB</td>
+                  <td>+35% workflow efficiency at Qinso (NDA)</td>
+                </tr>
+                <tr>
+                  <td>QA Automation</td>
+                  <td>Java 17, Selenium WebDriver, TestNG, Maven</td>
+                  <td>9 automated CrowdFunding test suites</td>
+                </tr>
+                <tr>
+                  <td>Education</td>
+                  <td>B.Sc. IT · Software Engineering &amp; Databases</td>
+                  <td>9.42 CGPA · 1st Prize, AI Chaos Control</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

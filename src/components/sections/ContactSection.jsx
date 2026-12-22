@@ -71,7 +71,7 @@ function validateAll(values) {
 /**
  * Contact section with validated Formspree JSON integration and social links bar.
  */
-export default function ContactSection({ profile }) {
+export default function ContactSection({ profile, onNavigate }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
@@ -185,14 +185,29 @@ export default function ContactSection({ profile }) {
   return (
     <section id="contact" className="section-shell reveal-section">
       <div className="section-header">
-        <h2 className="section-heading instrument-serif contact-serif-title">Contact</h2>
+        <h2 id="contact-heading" className="section-heading instrument-serif contact-serif-title">
+          Contact
+        </h2>
       </div>
 
       <div className="contact-form-card">
         <div className="contact-form-intro">
           <span className="mono-meta">send a message</span>
           <p className="exp-summary contact-form-subtitle">
-            Have a project, role, or collaboration in mind? Drop your details below.
+            Have a project, role, or collaboration in mind? Drop your details below. Inquiries are
+            processed via Formspree (
+            <a
+              href="/privacy"
+              className="inline-section-link"
+              onClick={(e) => {
+                if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onNavigate('/privacy');
+              }}
+            >
+              privacy notice
+            </a>
+            ).
           </p>
         </div>
 

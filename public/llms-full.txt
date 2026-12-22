@@ -12,8 +12,8 @@
 
 ## Experience
 - **Product Developer · Quasar Innovative Solutions (Qinso)** (Sept 2026 – Present)
-  - Developing full-stack web platforms and internal software systems strictly under company NDA, improving workflow efficiency by +35%.
-  - Projects (high-level abstracts only): **EBilling and GeoMapping Software** (enterprise billing and location-aware operational system) and **Qinso Billing Admin Dashboard** (role-based billing oversight and team workflow management).
+  - Product Developer building full-stack web platforms, React interfaces, and Node.js REST APIs, improving workflow efficiency by +35% under company NDA.
+  - Key systems: **EBilling and GeoMapping Software** (enterprise billing and location-aware web modules) and **Qinso Billing Admin Dashboard** (role-based access control, invoice oversight, and team workflows).
 - **Maths & Science Teacher · MEHS Classes** (July 2024 – Sept 2026)
   - Taught Mathematics and Science for over two years, creating weekly analytical lesson plans, problem sets, and assessments.
 

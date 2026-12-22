@@ -20,6 +20,7 @@
     />
     <meta name="theme-color" content="#141519" />
     <link rel="canonical" href="https://mishrasatyam.vercel.app/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://mishrasatyam.vercel.app/sitemap.xml" />
     <link rel="alternate" hreflang="en-IN" href="https://mishrasatyam.vercel.app/" />
     <link rel="alternate" hreflang="x-default" href="https://mishrasatyam.vercel.app/" />
 
@@ -153,7 +154,49 @@
             "dateModified": "2026-12-22T00:00:00+05:30",
             "mainEntity": {
               "@id": "https://mishrasatyam.vercel.app/#person"
+            },
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": [".hero-headline", ".hero-bio", "#about .about-lead"]
             }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://mishrasatyam.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Who is Satyam Mishra?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Satyam Mishra is a Full-Stack MERN and React.js Developer from Vasai-Virar (Virar East), Mumbai, India. He studies B.Sc. IT at Annasaheb Vartak College (AVC College, 9.42 CGPA) and works as a Product Developer at Quasar Innovative Solutions (Qinso)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What technologies does Satyam Mishra specialize in?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "He specializes in React.js, Next.js, Vite, JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, Java, and Python. He also builds automated web test suites using Selenium WebDriver, TestNG, JUnit, and Apache Maven."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What projects has Satyam Mishra built?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "His shipped builds include a Dynamic NFC & QR routing platform, a full-stack CrowdFunding MERN app with Razorpay integration, Jagdamb Juice Bar, an XYZ Hotel guest portal, an offline ToDoApp, and Python AI tools like AI Background Remover."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can recruiters or clients contact Satyam Mishra?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "He is based in Mumbai and Vasai-Virar and open to full-stack developer roles and collaborations. Visitors can reach him via the contact form below, email mishrasatyam01473@gmail.com, or connect through GitHub and LinkedIn."
+                }
+              }
+            ]
           },
           {
             "@type": "Person",

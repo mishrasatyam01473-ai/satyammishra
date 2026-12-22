@@ -13,7 +13,7 @@ export default function ExperienceSection({ experience = [], onNavigate }) {
   return (
     <section id="experience" className="section-shell reveal-section">
       <div className="section-header section-header-split">
-        <h2 className="section-heading">My Development Journey</h2>
+        <h2 id="experience-heading" className="section-heading">My Development Journey</h2>
         <div className="section-action-links">
           <a
             href="/Satyam_Mishra_Resume.pdf"

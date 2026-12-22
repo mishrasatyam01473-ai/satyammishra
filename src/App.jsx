@@ -8,6 +8,7 @@ import StructuredData from './components/seo/StructuredData';
 import { portfolioData } from './data/portfolio';
 import { useRevealSections } from './hooks/useRevealSections';
 import HomePage from './pages/HomePage';
+import PrivacyPage from './pages/PrivacyPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 
 const ProjectModal = lazy(() => import('./components/projects/ProjectModal'));
@@ -37,7 +38,9 @@ export default function App({ initialPath }) {
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('q') || '' : ''
   );
 
-  const activeProject = getProjectFromPath(pathname);
+  const currentPath = normalizePath(pathname);
+  const isPrivacyPage = currentPath === '/privacy';
+  const activeProject = getProjectFromPath(currentPath);
 
   const navigate = useCallback((target) => {
     if (typeof window === 'undefined') return;
@@ -69,7 +72,7 @@ export default function App({ initialPath }) {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  useRevealSections(!activeProject);
+  useRevealSections(!activeProject && !isPrivacyPage);
 
   const handleSelectSkill = (skill) => {
     const normalized = skill.replace(/\(.*?\)/g, '').replace('.js', '').trim();
@@ -92,14 +95,16 @@ export default function App({ initialPath }) {
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <SEO activeProject={activeProject} />
-      <StructuredData activeProject={activeProject} />
+      <SEO activeProject={activeProject} isPrivacyPage={isPrivacyPage} />
+      <StructuredData activeProject={activeProject} isPrivacyPage={isPrivacyPage} />
       <AmbientBackground />
       <IntroLoader />
-      <Navbar isProjectPage={Boolean(activeProject)} onNavigate={navigate} />
+      <Navbar isProjectPage={Boolean(activeProject) || isPrivacyPage} onNavigate={navigate} />
 
       <main id="main" className="main-content" tabIndex={-1}>
-        {activeProject ? (
+        {isPrivacyPage ? (
+          <PrivacyPage profile={portfolioData.profile} onNavigate={navigate} />
+        ) : activeProject ? (
           <ProjectDetailPage
             project={activeProject}
             otherProjects={relatedProjects}
@@ -121,7 +126,7 @@ export default function App({ initialPath }) {
         <div className="footer-inner">
           <span>
             © <time dateTime={String(CURRENT_YEAR)} suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
-            {portfolioData.profile.name}
+            {portfolioData.profile.name} · Updated <time dateTime="2026-12-22">Dec 2026</time>
           </span>
           <span>{portfolioData.profile.location}</span>
         </div>

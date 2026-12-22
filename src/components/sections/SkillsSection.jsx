@@ -14,7 +14,7 @@ export default function SkillsSection({ skills = [], onSelectSkill, activeQuery 
   return (
     <section id="skills" className="section-shell reveal-section">
       <div className="section-header section-header-split">
-        <h2 className="section-heading">Technical Skills</h2>
+        <h2 id="skills-heading" className="section-heading">Technical Skills</h2>
         <div className="section-action-links">
           <a
             href="/#projects"
@@ -26,11 +26,11 @@ export default function SkillsSection({ skills = [], onSelectSkill, activeQuery 
         </div>
       </div>
 
-      <div className="editorial-rows">
+      <dl className="editorial-rows">
         {skills.map((group) => (
           <div key={group.group} className="spec-row">
-            <div className="spec-label">{group.group}</div>
-            <div className="spec-pills">
+            <dt className="spec-label">{group.group}</dt>
+            <dd className="spec-pills">
               {(group.items || []).map((item) => {
                 const normalizedItem = item.replace(/\(.*?\)/g, '').replace('.js', '').trim().toLowerCase();
                 const isActive = Boolean(normalizedActive) && normalizedItem === normalizedActive;
@@ -46,10 +46,10 @@ export default function SkillsSection({ skills = [], onSelectSkill, activeQuery 
                   </button>
                 );
               })}
-            </div>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }

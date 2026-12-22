@@ -66,7 +66,7 @@ export default function ProjectsSection({
     <section id="projects" className="section-shell reveal-section">
       <div className="section-header section-header-split">
         <div>
-          <h2 className="section-heading">Featured Projects</h2>
+          <h2 id="projects-heading" className="section-heading">Featured Projects</h2>
           <p className="mono-meta section-count-meta">
             Showing {filtered.length} of {projects.length} builds · click any tag or card to inspect
           </p>
@@ -130,7 +130,7 @@ export default function ProjectsSection({
               >
                 <div className="repo-card-top">
                   <div className="repo-title-group">
-                    <h3 className="repo-title">
+                    <h3 id={project.slug ? `project-${project.slug}` : undefined} className="repo-title">
                       {project.slug ? (
                         <a
                           href={`/projects/${project.slug}`}

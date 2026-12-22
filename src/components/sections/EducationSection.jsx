@@ -11,7 +11,7 @@ export default function EducationSection({ education = [], onNavigate }) {
   return (
     <section id="education" className="section-shell reveal-section">
       <div className="section-header section-header-split">
-        <h2 className="section-heading">Education</h2>
+        <h2 id="education-heading" className="section-heading">Education</h2>
         <div className="section-action-links">
           <a
             href="/#experience"

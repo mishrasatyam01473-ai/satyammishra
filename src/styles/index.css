@@ -615,6 +615,102 @@ html.js-reveal .reveal-section:not(.is-visible) {
   gap: 10px;
 }
 
+.editorial-table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.editorial-table th,
+.editorial-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.editorial-table th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.editorial-table td {
+  color: var(--text-body);
+}
+
+.editorial-table td:first-child {
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.editorial-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+dd.spec-pills {
+  margin: 0;
+}
+
+.faq-list {
+  border-top: 1px solid var(--border);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-question-row {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  cursor: pointer;
+}
+
+.faq-question-row::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.faq-toggle-icon {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.faq-item[open] .faq-toggle-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  padding: 0 0 18px;
+  color: var(--text-body);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  max-width: 680px;
+}
+
 .about-mini-card {
   padding: 12px 13px;
   border-radius: 10px;
@@ -1518,6 +1614,16 @@ html.js-reveal .reveal-section:not(.is-visible) {
 
   .hero-metrics-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editorial-table th,
+  .editorial-table td {
+    padding: 8px 9px;
+    font-size: 0.78rem;
+  }
+
+  .editorial-table td:first-child {
+    white-space: normal;
   }
 
   .section-shell {

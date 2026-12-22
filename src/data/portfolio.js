@@ -1,4 +1,4 @@
-import { PROFILE_CONFIG } from '../config/profile';
+import { PROFILE_CONFIG } from '../config/profile.js';
 
 export const portfolioData = {
   profile: PROFILE_CONFIG,
@@ -294,17 +294,17 @@ export const portfolioData = {
       company: 'Quasar Innovative Solutions (Qinso)',
       period: 'Sept 2026 – Present',
       summary:
-        'Developing full-stack web platforms and internal software systems at Quasar Innovative Solutions (Qinso), improving workflow efficiency by +35% while adhering strictly to company non-disclosure and confidentiality agreements.',
+        'Product Developer building full-stack web platforms, React interfaces, and Node.js REST APIs, improving workflow efficiency by +35% under company NDA.',
       projects: [
         {
           name: 'EBilling and GeoMapping Software',
           description:
-            'High-level abstract: a web-based enterprise billing and location-aware operational system supporting structured invoicing and field workflow visibility (proprietary logic and algorithms omitted under NDA).',
+            'Enterprise billing and location-aware web modules built with React and Node.js for structured invoicing and field visibility (proprietary logic omitted under NDA).',
         },
         {
           name: 'Qinso Billing Admin Dashboard',
           description:
-            'High-level abstract: a centralized administrative dashboard designed for role-based access, billing oversight, and team workflow management.',
+            'Centralized React and Node.js administrative dashboard for role-based access control (RBAC), invoice oversight, and team workflows.',
         },
       ],
     },
@@ -318,6 +318,32 @@ export const portfolioData = {
         'Created weekly lesson plans, problem sets, and assessments to strengthen analytical basics.',
         'Worked 1-on-1 with students to improve logical reasoning and exam confidence.',
       ],
+    },
+  ],
+  faqs: [
+    {
+      id: 'faq-who-is-satyam',
+      question: 'Who is Satyam Mishra?',
+      answer:
+        'Satyam Mishra is a Full-Stack MERN and React.js Developer from Vasai-Virar (Virar East), Mumbai, India. He studies B.Sc. IT at Annasaheb Vartak College (AVC College, 9.42 CGPA) and works as a Product Developer at Quasar Innovative Solutions (Qinso).',
+    },
+    {
+      id: 'faq-tech-stack',
+      question: 'What technologies does Satyam Mishra specialize in?',
+      answer:
+        'He specializes in React.js, Next.js, Vite, JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, Java, and Python. He also builds automated web test suites using Selenium WebDriver, TestNG, JUnit, and Apache Maven.',
+    },
+    {
+      id: 'faq-featured-projects',
+      question: 'What projects has Satyam Mishra built?',
+      answer:
+        'His shipped builds include a Dynamic NFC & QR routing platform, a full-stack CrowdFunding MERN app with Razorpay integration, Jagdamb Juice Bar, an XYZ Hotel guest portal, an offline ToDoApp, and Python AI tools like AI Background Remover.',
+    },
+    {
+      id: 'faq-contact',
+      question: 'How can recruiters or clients contact Satyam Mishra?',
+      answer:
+        'He is based in Mumbai and Vasai-Virar and open to full-stack developer roles and collaborations. Visitors can reach him via the contact form below, email mishrasatyam01473@gmail.com, or connect through GitHub and LinkedIn.',
     },
   ],
 };

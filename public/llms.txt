@@ -6,6 +6,7 @@
 - [Home & Portfolio Overview](https://mishrasatyam.vercel.app/): Experience, featured projects, technical skills, education, and contact channels.
 - [Full Portfolio Markdown Context](https://mishrasatyam.vercel.app/llms-full.txt): Expanded machine-readable documentation covering experience, education, skills, and project case studies.
 - [Resume PDF](https://mishrasatyam.vercel.app/Satyam_Mishra_Resume.pdf): Printable ATS resume for Satyam Mishra.
+- [Privacy Policy](https://mishrasatyam.vercel.app/privacy): Contact-form data handling and zero-tracking policy.
 - [Sitemap XML](https://mishrasatyam.vercel.app/sitemap.xml): Canonical indexable URLs.
 
 ## Featured Project Case Studies

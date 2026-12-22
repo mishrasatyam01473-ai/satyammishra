@@ -1,4 +1,5 @@
 import { PROFILE_CONFIG, VERIFIED_SAME_AS } from '../config/profile.js';
+import { portfolioData } from '../data/portfolio.js';
 
 /**
  * Shared SEO metadata and structured data helpers used by runtime and SSR prerendering.
@@ -10,6 +11,9 @@ export const HOME_DESCRIPTION =
 export const OG_HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const OG_HOME_DESCRIPTION =
   "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai, India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View live projects.";
+export const PRIVACY_TITLE = 'Privacy Policy — Satyam Mishra | Portfolio';
+export const PRIVACY_DESCRIPTION =
+  'Privacy policy for Satyam Mishra’s portfolio describing Formspree contact-form handling, zero tracking cookies, and data deletion requests.';
 
 /**
  * Generates a unique, non-repetitive page title for an individual project route.
@@ -65,6 +69,22 @@ export function buildHomepageStructuredData() {
         dateCreated: '2026-12-03T00:00:00+05:30',
         dateModified: '2026-12-22T00:00:00+05:30',
         mainEntity: { '@id': personId },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['.hero-headline', '.hero-bio', '#about .about-lead'],
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${BASE_URL}/#faq`,
+        mainEntity: (portfolioData.faqs || []).map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
       },
       {
         '@type': 'Person',
@@ -150,6 +170,34 @@ export function buildProjectStructuredData(project) {
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Projects', item: `${BASE_URL}/#projects` },
           { '@type': 'ListItem', position: 3, name: project.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Builds JSON-LD WebPage + BreadcrumbList schema for /privacy.
+ */
+export function buildPrivacyStructuredData() {
+  const canonicalUrl = `${BASE_URL}/privacy`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: PRIVACY_TITLE,
+        description: PRIVACY_DESCRIPTION,
+        dateModified: '2026-12-22T00:00:00+05:30',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: canonicalUrl },
         ],
       },
     ],

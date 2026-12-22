@@ -25,3 +25,9 @@
 - **Title & Meta Description Optimization**: Updated `<title>` to `Satyam Mishra | React & Full Stack Developer Portfolio` (54 chars, aligns with top page keywords like `React`) and tightened meta description to `154` chars (`<= 160` limit).
 - **Internal Link Ratio Improvement**: Added `slug: 'portfolio-v1'` (`/projects/portfolio-v1` + `sitemap.xml`) and clean footer navigation links (`/#hero`, `/#about`, `/#skills`, `/#projects`, `/#contact`, `/sitemap.xml`) so unique internal links (`21`) cleanly outnumber external links (`18`).
 - **Enhanced `scripts/seo-check.mjs`**: Enforced `<= 160` description length check and internal `<a href="/...">` route/file verification.
+
+## 2026-12-22 — Rank Math `83/100` Follow-Up: Internal Linking, Location Consistency & Mobile Canvas Polish
+- **Location Consistency**: Unified `Mumbai, India` inside homepage `meta[name="description"]`, `og:description`, and `twitter:description` (`149` chars, `<= 160` limit) in `index.html` and `src/utils/seo.js`.
+- **Contextual Internal Linking**: Connected `AboutSection` (`/#experience`, `/#skills`, `/#education`), `ExperienceSection` (`/Satyam_Mishra_Resume.pdf`, `/#projects`, `/#contact`), `SkillsSection` (`/#projects`), `EducationSection` (`/#experience`), `ProjectDetailPage` (`/#skills`), and complete `<footer>` links (`52` internal `<a>` links across `21` unique destinations vs `18` unique external links).
+- **Mobile Performance Polish**: Updated `src/components/common/AmbientBackground.jsx` to defer startup via `requestIdleCallback`, cap mobile star count at `24`, and skip offscreen glow blits prior to pointer/touch activity.
+- **Validation & Security Check**: Tightened `scripts/seo-check.mjs` to enforce `lang="en"`, responsive `viewport`, and required Open Graph tags across all `12` pre-rendered routes; removed accidental untracked duplicate `src/components/ProjectsSection.jsx`.

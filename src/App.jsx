@@ -138,13 +138,13 @@ export default function App({ initialPath }) {
               About
             </a>
             <a
-              href="/#skills"
+              href="/#experience"
               onClick={(e) => {
                 e.preventDefault();
-                navigate('/#skills');
+                navigate('/#experience');
               }}
             >
-              Skills
+              Experience
             </a>
             <a
               href="/#projects"
@@ -156,6 +156,24 @@ export default function App({ initialPath }) {
               Projects
             </a>
             <a
+              href="/#skills"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/#skills');
+              }}
+            >
+              Skills
+            </a>
+            <a
+              href="/#education"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/#education');
+              }}
+            >
+              Education
+            </a>
+            <a
               href="/#contact"
               onClick={(e) => {
                 e.preventDefault();
@@ -163,6 +181,9 @@ export default function App({ initialPath }) {
               }}
             >
               Contact
+            </a>
+            <a href="/Satyam_Mishra_Resume.pdf" target="_blank" rel="noopener noreferrer">
+              Resume
             </a>
             <a href="/sitemap.xml">Sitemap</a>
           </nav>

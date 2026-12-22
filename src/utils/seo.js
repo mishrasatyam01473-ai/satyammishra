@@ -6,10 +6,10 @@ import { PROFILE_CONFIG, VERIFIED_SAME_AS } from '../config/profile.js';
 export const BASE_URL = 'https://mishrasatyam.vercel.app';
 export const HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio—Full Stack Developer in India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View projects and experience.";
+  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai, India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View projects.";
 export const OG_HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const OG_HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio—Full Stack Developer in India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View projects and experience.";
+  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai, India skilled in React.js, JavaScript, Node.js, Express & MongoDB. View projects.";
 
 /**
  * Generates a unique, non-repetitive page title for an individual project route.

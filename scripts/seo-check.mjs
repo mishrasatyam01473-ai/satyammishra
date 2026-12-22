@@ -80,6 +80,13 @@ for (const loc of locMatches) {
 
   const robotsMeta = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i);
   assert(!robotsMeta || !/noindex/i.test(robotsMeta[1]), `Accidental noindex directive found on ${relPath}`);
+  assert(/<html\s+lang="en"/i.test(html), `Missing <html lang="en"> on ${relPath}`);
+  assert(/<meta\s+name="viewport"\s+content="[^"]*width=device-width/i.test(html), `Missing responsive viewport meta on ${relPath}`);
+
+  for (const ogProp of ['og:type', 'og:title', 'og:description', 'og:url', 'og:image', 'og:site_name']) {
+    const ogRegex = new RegExp(`<meta\\s+property="${ogProp}"\\s+content="[^"]+"`, 'i');
+    assert(ogRegex.test(html), `Missing ${ogProp} meta tag on ${relPath}`);
+  }
 
   // H1 check
   const h1Count = [...html.matchAll(/<h1\b[^>]*>/gi)].length;

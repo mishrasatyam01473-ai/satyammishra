@@ -76,7 +76,8 @@ export default function AmbientBackground() {
     window.addEventListener('touchmove', handleTouch, { passive: true });
     window.addEventListener('resize', applySize, { passive: true });
 
-    const count = Math.min(84, Math.max(36, Math.floor((width * height) / 18000)));
+    const dotCap = width <= 640 ? 24 : 84;
+    const count = Math.min(dotCap, Math.max(20, Math.floor((width * height) / 18000)));
     const dots = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -105,7 +106,7 @@ export default function AmbientBackground() {
     const draw = (now = performance.now()) => {
       ctx.clearRect(0, 0, width, height);
 
-      if (glowCtx) {
+      if (glowCtx && mouse.hasMoved) {
         ctx.drawImage(glowSprite, mouse.x - glowRadius, mouse.y - glowRadius);
       }
 
@@ -250,9 +251,22 @@ export default function AmbientBackground() {
     };
 
     document.addEventListener('visibilitychange', handleVisibility);
-    draw();
+    let idleTimer = 0;
+    const startDrawing = () => {
+      if (!document.hidden && !animId) draw();
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      idleTimer = window.requestIdleCallback(startDrawing, { timeout: 180 });
+    } else {
+      idleTimer = window.setTimeout(startDrawing, 120);
+    }
 
     return () => {
+      if (typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleTimer);
+      } else {
+        clearTimeout(idleTimer);
+      }
       cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('touchstart', handleTouch);

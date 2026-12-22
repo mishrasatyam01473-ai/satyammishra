@@ -596,6 +596,33 @@ html.js-reveal .reveal-section:not(.is-visible) {
   line-height: 1.48;
 }
 
+.inline-section-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.inline-section-link:hover {
+  color: var(--gold);
+  border-bottom-color: rgba(230, 195, 142, 0.45);
+}
+
+.section-action-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-cross-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+
 .exp-role {
   font-size: 1.02rem;
   font-weight: 500;

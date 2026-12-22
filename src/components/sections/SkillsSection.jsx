@@ -2,13 +2,28 @@
  * Interactive editorial rows for technical skills.
  * Clicking a skill pill filters matching builds above and highlights the active filter.
  */
-export default function SkillsSection({ skills = [], onSelectSkill, activeQuery = '' }) {
+export default function SkillsSection({ skills = [], onSelectSkill, activeQuery = '', onNavigate }) {
   const normalizedActive = activeQuery.trim().toLowerCase();
+
+  const handleInternalLink = (e, to) => {
+    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(to);
+  };
 
   return (
     <section id="skills" className="section-shell reveal-section">
-      <div className="section-header">
+      <div className="section-header section-header-split">
         <h2 className="section-heading">Technical Skills</h2>
+        <div className="section-action-links">
+          <a
+            href="/#projects"
+            className="inline-section-link mono-meta"
+            onClick={(e) => handleInternalLink(e, '/#projects')}
+          >
+            filter projects by stack ↑
+          </a>
+        </div>
       </div>
 
       <div className="editorial-rows">

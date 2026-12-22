@@ -1,7 +1,13 @@
 /**
  * Editorial About section introducing Satyam Mishra's background and focus.
  */
-export default function AboutSection({ profile }) {
+export default function AboutSection({ profile, onNavigate }) {
+  const handleInternalLink = (e, to) => {
+    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(to);
+  };
+
   return (
     <section id="about" className="section-shell reveal-section">
       <div className="section-header">
@@ -17,15 +23,39 @@ export default function AboutSection({ profile }) {
             <div className="about-highlights-grid">
               <div className="about-mini-card">
                 <span className="mono-meta">Currently</span>
-                <p>Product Developer @ Quasar Innovative Solutions (Qinso)</p>
+                <p>
+                  <a
+                    href="/#experience"
+                    className="inline-section-link"
+                    onClick={(e) => handleInternalLink(e, '/#experience')}
+                  >
+                    Product Developer @ Quasar Innovative Solutions (Qinso)
+                  </a>
+                </p>
               </div>
               <div className="about-mini-card">
                 <span className="mono-meta">Core Stack</span>
-                <p>React.js, Next.js, Node.js, Express, MongoDB &amp; Python</p>
+                <p>
+                  <a
+                    href="/#skills"
+                    className="inline-section-link"
+                    onClick={(e) => handleInternalLink(e, '/#skills')}
+                  >
+                    React.js, Next.js, Node.js, Express, MongoDB &amp; Python
+                  </a>
+                </p>
               </div>
               <div className="about-mini-card">
                 <span className="mono-meta">Foundation</span>
-                <p>B.Sc. IT (9.42 CGPA) · 2+ yrs teaching Maths &amp; Science</p>
+                <p>
+                  <a
+                    href="/#education"
+                    className="inline-section-link"
+                    onClick={(e) => handleInternalLink(e, '/#education')}
+                  >
+                    B.Sc. IT (9.42 CGPA) · 2+ yrs teaching Maths &amp; Science
+                  </a>
+                </p>
               </div>
             </div>
           </div>

@@ -25,8 +25,8 @@ export default function HomePage({
         liveCount={portfolioData.projects.filter((p) => Boolean(p.homepage)).length}
         onExplore={onNavigate}
       />
-      <AboutSection profile={portfolioData.profile} />
-      <ExperienceSection experience={portfolioData.experience} />
+      <AboutSection profile={portfolioData.profile} onNavigate={onNavigate} />
+      <ExperienceSection experience={portfolioData.experience} onNavigate={onNavigate} />
       <ProjectsSection
         projects={portfolioData.projects}
         onSelectProject={onSelectProject}
@@ -38,8 +38,9 @@ export default function HomePage({
         skills={portfolioData.skills}
         onSelectSkill={onSelectSkill}
         activeQuery={projectQuery}
+        onNavigate={onNavigate}
       />
-      <EducationSection education={portfolioData.education} />
+      <EducationSection education={portfolioData.education} onNavigate={onNavigate} />
       <ContactSection profile={portfolioData.profile} />
     </>
   );

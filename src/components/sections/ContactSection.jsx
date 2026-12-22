@@ -217,6 +217,8 @@ export default function ContactSection({ profile, onNavigate }) {
           noValidate
           onSubmit={handleSubmit}
           className="contact-form"
+          toolname="sendContactInquiry"
+          tooldescription="Send a project inquiry, hiring request, or collaboration message to Satyam Mishra."
         >
           <div className="contact-form-grid">
             <div className="contact-field">
@@ -233,6 +235,7 @@ export default function ContactSection({ profile, onNavigate }) {
                 maxLength={80}
                 autoComplete="name"
                 placeholder="Your full name"
+                toolparamdescription="Sender's full name (2-80 characters)."
                 value={formData.name}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -260,6 +263,7 @@ export default function ContactSection({ profile, onNavigate }) {
                 required
                 autoComplete="tel"
                 placeholder="+91 98765 43210"
+                toolparamdescription="Sender's phone number with 7-15 digits (optional country code)."
                 value={formData.contactNumber}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -286,6 +290,7 @@ export default function ContactSection({ profile, onNavigate }) {
                 required
                 autoComplete="email"
                 placeholder="you@example.com"
+                toolparamdescription="Sender's valid email address for replies."
                 value={formData.email}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -313,6 +318,7 @@ export default function ContactSection({ profile, onNavigate }) {
                 minLength={3}
                 maxLength={140}
                 placeholder="Project inquiry / Hiring / Collaboration"
+                toolparamdescription="Short inquiry subject line (3-140 characters)."
                 value={formData.subject}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -343,6 +349,7 @@ export default function ContactSection({ profile, onNavigate }) {
                 minLength={10}
                 maxLength={2000}
                 placeholder="Tell me a little about your project or inquiry..."
+                toolparamdescription="Detailed inquiry message body (10-2000 characters)."
                 value={formData.message}
                 onChange={handleChange}
                 onBlur={handleBlur}

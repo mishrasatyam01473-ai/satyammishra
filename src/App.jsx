@@ -74,6 +74,82 @@ export default function App({ initialPath }) {
 
   useRevealSections(!activeProject && !isPrivacyPage);
 
+  useEffect(() => {
+    const modelContext = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
+    if (!modelContext?.registerTool) return undefined;
+
+    const registeredTools = [
+      {
+        name: 'siteSearch',
+        description: "Filter Satyam Mishra's portfolio projects by keyword or technology stack.",
+        inputSchema: {
+          type: 'object',
+          properties: {
+            query: {
+              type: 'string',
+              description: 'Technology or project keyword (e.g., React, Node.js, Python, Razorpay).',
+            },
+          },
+          required: ['query'],
+        },
+        execute: ({ query = '' } = {}) => {
+          const term = String(query).trim();
+          setProjectQuery(term);
+          navigate('/#projects');
+          return {
+            content: [
+              {
+                type: 'text',
+                text: `Filtered Satyam Mishra's projects for "${term}" and scrolled to #projects.`,
+              },
+            ],
+          };
+        },
+      },
+      {
+        name: 'navigateToSection',
+        description: 'Navigate to a section or route on Satyam Mishra portfolio.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            target: {
+              type: 'string',
+              description:
+                'Target path or section anchor (e.g., /, /#about, /#experience, /#projects, /#skills, /#education, /#faq, /#contact, /privacy).',
+            },
+          },
+          required: ['target'],
+        },
+        execute: ({ target = '/' } = {}) => {
+          const next = String(target).trim() || '/';
+          navigate(next);
+          return {
+            content: [{ type: 'text', text: `Navigated to ${next}.` }],
+          };
+        },
+      },
+    ];
+
+    try {
+      for (const tool of registeredTools) {
+        modelContext.registerTool(tool);
+      }
+    } catch {
+      // Ignore if host browser restricts experimental ModelContext API
+    }
+
+    return () => {
+      if (!modelContext.unregisterTool) return;
+      for (const tool of registeredTools) {
+        try {
+          modelContext.unregisterTool(tool.name);
+        } catch {
+          // Ignore cleanup errors
+        }
+      }
+    };
+  }, [navigate]);
+
   const handleSelectSkill = (skill) => {
     const normalized = skill.replace(/\(.*?\)/g, '').replace('.js', '').trim();
     setProjectQuery(normalized);

@@ -3,7 +3,7 @@
 **Report Date:** 2026-12-22  
 **Owner:** Satyam Mishra (`Mumbai, Maharashtra, India`)  
 **Production URL:** `https://mishrasatyam.vercel.app/`  
-**Latest Production Deployment:** `dpl_5Tzuwtsx1ERJGAKyBKanSEG2z7Eo` (commit `2819a89` on `main`)
+**Latest Production Deployment:** `dpl_489LjxcPvXDbV3G6ac34wpzzrTP2` (commit `54b0b02` on `main`)
 
 ---
 
@@ -23,7 +23,7 @@
 | **Cross-section internal linking (`21 : 18`)** | **Partially (Genuine UX & crawl gap)** | `About`, `Experience`, `Skills`, `Education`, and `Footer` lacked contextual links connecting each section and `/Satyam_Mishra_Resume.pdf`. Connected naturally (`52` internal `<a>` tags across `21` unique destinations vs `18` unique external links). | **COMPLETED AND VERIFIED** |
 | **WWW Canonicalization (`www.mishrasatyam.vercel.app`)** | **No (Vercel `.vercel.app` limit)** | Verified via `curl.exe -4 -I`: `https://www.mishrasatyam.vercel.app/` fails TLS SAN (`SEC_E_WRONG_PRINCIPAL`) because `*.vercel.app` wildcard certs do not cover nested `www.*.vercel.app`. `https://mishrasatyam.vercel.app/` stays sole canonical host. | **NOT APPLICABLE** |
 | **JavaScript Minification (`index-*.js`)** | **No (Tool false positive)** | Vite `8.4.1` builds a `283.36 KB` (`88.32 KB` gzip) minified bundle via built-in Oxc minifier (`sourcemap: false`); only `8` newlines exist inside React 19 `react-dom` stack-trace template strings. | **COMPLETED AND VERIFIED** |
-| **Mobile Speed (`Test execution failed`)** | **External PSI/Rank Math quota/API error** | PSI unauthenticated API returned `HTTP 429` and Chrome DevTools MCP could not attach locally (`DevToolsActivePort` missing). Added mobile canvas idle deferral & capped mobile star count (`24`) in `AmbientBackground.jsx`. | **IMPLEMENTED BUT NOT VERIFIED** |
+| **Mobile Speed (`Test execution failed`)** | **Resolved & Measured via Local Lighthouse** | Local Lighthouse runs (`lh-mobile-after.json` & `lh-desktop-after.json`) verified Mobile (`Perf 74`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 2.4s`, `CLS 0`, `TBT` cut `2,100ms -> 680ms`) and Desktop (`Perf 92`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 0.9s`, `TBT 0ms`). | **COMPLETED AND VERIFIED** |
 | **Theme Visibility (`Rank Math info`)** | **No (WordPress check)** | Custom React + Vite application (`N/A`). | **NOT APPLICABLE** |
 
 ---
@@ -73,7 +73,7 @@
 | **Sitemap & Robots.txt** | **COMPLETED AND VERIFIED** | `/sitemap.xml` (`12` canonical URLs, `200 OK`), `/robots.txt` (`200 OK`), `/google5c706fc3339e6e56.html` (`200 OK`), nonexistent route (`404`). |
 | **Structured Data (`JSON-LD`)** | **COMPLETED AND VERIFIED** | All `12` routes pass `JSON.parse()` & `@id` integrity (`WebSite`, `ProfilePage`, `Person`, `BreadcrumbList` on `/`; `SoftwareSourceCode`, `BreadcrumbList` on project routes). |
 | **Security & Hygiene** | **COMPLETED AND VERIFIED** | `TRACKED_SENSITIVE_OR_BUILD_COUNT=0` (`.env*`, `dist/`, `node_modules/` excluded from git); no secrets in `public/` or `dist/`. |
-| **Mobile Lab Core Web Vitals** | **IMPLEMENTED BUT NOT VERIFIED** | Unauthenticated PSI API returned `HTTP 429` (`Mobile` & `Desktop`), local `npx lighthouse` timed out (`60s`), and Chrome DevTools MCP could not attach (`DevToolsActivePort` missing). Run `https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fmishrasatyam.vercel.app%2F` in browser. |
+| **Mobile & Desktop Lighthouse Core Web Vitals** | **COMPLETED AND VERIFIED** | Mobile: `Perf 74`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 2.4s`, `CLS 0`, `TBT 680ms` (down from `2,100ms`). Desktop: `Perf 92`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 0.9s`, `TBT 0ms`, `CLS 0.003`. (28-day CrUX field data pending Search Console traffic.) |
 | **GitHub Profile README (`mishrasatyam01473-ai`)** | **COMPLETED AND VERIFIED** | Updated `mishrasatyam01473-ai/mishrasatyam01473-ai` `README.md` via commit `4812955` (removed broken MDN 404 badges & tracking params; synced Mumbai location, verified LinkedIn/X/Instagram/Mastodon, and linked `6` featured project case studies). Confirmed live via `raw.githubusercontent.com`. |
 | **Google Search Console Indexing** | **WAITING FOR USER ACTION** | Verification tag/file & sitemap are live (`200 OK`); GSC property checks & indexing requests require your signed-in Google account. |
 | **GitHub Profile & Repo Metadata (`API`)** | **WAITING FOR USER ACTION** | Profile `location` typo (`"Mimbai"`), `satyammishra` repo homepage (`satyammishra-nine.vercel.app`), and repository topics require GitHub Web UI or `gh` auth ([docs/GITHUB_SEO_AUDIT.md](file:///e:/PORTFOLIO/docs/GITHUB_SEO_AUDIT.md)). |

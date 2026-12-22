@@ -134,7 +134,7 @@ export function buildProjectStructuredData(project) {
         name: project.title,
         description,
         url: canonicalUrl,
-        codeRepository: project.htmlUrl,
+        ...(project.htmlUrl ? { codeRepository: project.htmlUrl } : {}),
         programmingLanguage: project.stack || [],
         author: {
           '@type': 'Person',

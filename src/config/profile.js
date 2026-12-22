@@ -4,7 +4,6 @@
  */
 export const PROFILE_CONFIG = {
   name: 'Satyam Mishra',
-  githubUsername: 'mishrasatyam01473-ai',
   jobTitle: 'Full Stack Developer',
   headlinePrefix: "Hi, I'm",
   headlineSerif: 'Satyam Mishra',
@@ -13,7 +12,6 @@ export const PROFILE_CONFIG = {
   region: 'Mumbai, Maharashtra, India',
   email: 'mishrasatyam01473@gmail.com',
   portfolioUrl: 'https://mishrasatyam.vercel.app/',
-  preferredDomainNote: 'satyammishra.dev (not yet configured; canonical stays https://mishrasatyam.vercel.app/)',
   resumeUrl: '/Satyam_Mishra_Resume.pdf',
   avatar: '/profile.webp',
   avatarHover: '/avatar.webp',

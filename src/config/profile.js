@@ -26,6 +26,7 @@ export const PROFILE_CONFIG = {
     x: 'https://x.com/SatyamMish47438',
     instagram: 'https://instagram.com/mishraa.satyam_',
     mastodon: 'https://mastodon.social/@satyam_mishra',
+    orcid: 'https://orcid.org/0009-0007-7471-5489',
   },
 };
 

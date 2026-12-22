@@ -40,3 +40,6 @@
 - **Performance (`AmbientBackground.jsx`, `IntroLoader.jsx`)**: Switched constellation canvas to idle-aware demand-driven `requestAnimationFrame` after `900ms` settle and tightened intro curtain timing (`480ms`). Cut Mobile Lighthouse TBT from `2,100ms` -> `680ms` and Desktop TBT from `370ms` -> `0ms` (Desktop Performance `74` -> `92`, Mobile Performance `67` -> `74`).
 - **Accessibility (`100/100`)**: Updated `--coral-solid` in `src/styles/index.css` from `#c95d45` to `#b5452e` (`5.14:1` contrast with `#ffffff` on `.dock-accent`).
 - **Updated `docs/PERFORMANCE_AUDIT.md` & `docs/SEO_FINAL_REPORT.md`**: Logged exact before/after Mobile & Desktop Lighthouse scores and CWV metrics.
+
+## 2026-12-22 — ORCID iD Entity Integration (`0009-0007-7471-5489`)
+- Added verified ORCID profile (`https://orcid.org/0009-0007-7471-5489`) to `src/config/profile.js`, `src/components/common/SocialLinks.jsx`, `index.html` (`Person.sameAs`), `public/llms.txt`, `docs/BACKLINK_STRATEGY.md`, and `mishrasatyam01473-ai/README.md`.

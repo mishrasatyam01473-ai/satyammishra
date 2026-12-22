@@ -35,6 +35,12 @@ function SocialIcon({ name }) {
           <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
         </svg>
       );
+    case 'orcid':
+      return (
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2ZM8.3 7.6a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9Zm-.75 3.1h1.5v5.95h-1.5Zm3.15 0h2.7c2.3 0 3.7 1.4 3.7 2.98s-1.4 2.97-3.7 2.97H10.7Zm1.5 1.3v3.35h1.15c1.55 0 2.2-.75 2.2-1.67 0-.93-.65-1.68-2.2-1.68Z" />
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -58,6 +64,7 @@ export default function SocialLinks({ profile = PROFILE_CONFIG, label = 'elsewhe
     { key: 'x', label: 'X', ariaLabel: 'Satyam Mishra on X', url: socials.x },
     { key: 'instagram', label: 'Instagram', ariaLabel: 'Satyam Mishra on Instagram', url: socials.instagram },
     { key: 'mastodon', label: 'Mastodon', ariaLabel: 'Satyam Mishra on Mastodon', url: socials.mastodon },
+    { key: 'orcid', label: 'ORCID', ariaLabel: 'Satyam Mishra on ORCID', url: socials.orcid },
   ].filter((item) => Boolean(item.url));
 
   return (

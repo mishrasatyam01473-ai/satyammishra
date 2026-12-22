@@ -88,6 +88,7 @@ Paste this directly into `https://github.com/mishrasatyam01473-ai/mishrasatyam01
 - [X (@SatyamMish47438)](https://x.com/SatyamMish47438)
 - [Instagram (@mishraa.satyam_)](https://instagram.com/mishraa.satyam_)
 - [Mastodon (@satyam_mishra)](https://mastodon.social/@satyam_mishra)
+- [ORCID (0009-0007-7471-5489)](https://orcid.org/0009-0007-7471-5489)
 
 ### Core Tech Stack
 - **Frontend:** React.js, Next.js, Vite, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, React Native, Expo

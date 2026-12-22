@@ -294,7 +294,7 @@ export const portfolioData = {
       company: 'Quasar Innovative Solutions (Qinso)',
       period: 'Sept 2026 – Present',
       summary:
-        'Developing full-stack web platforms and internal software systems at Quasar Innovative Solutions (Qinso) while adhering strictly to company non-disclosure and confidentiality agreements.',
+        'Developing full-stack web platforms and internal software systems at Quasar Innovative Solutions (Qinso), improving workflow efficiency by +35% while adhering strictly to company non-disclosure and confidentiality agreements.',
       projects: [
         {
           name: 'EBilling and GeoMapping Software',

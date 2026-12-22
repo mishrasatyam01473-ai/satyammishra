@@ -3,14 +3,14 @@
 **Report Date:** 2026-12-22  
 **Owner:** Satyam Mishra (`Mumbai, Maharashtra, India`)  
 **Production URL:** `https://mishrasatyam.vercel.app/`  
-**Latest Production Deployment:** `dpl_489LjxcPvXDbV3G6ac34wpzzrTP2` (commit `54b0b02` on `main`)
+**Latest Production Deployment:** `dpl_5oS2K2Rc5Q3so42H88rwEF5nLcD5` (commit `6f6599d` on `main`, live JS `/assets/index-a1SHvScC.js`, live CSS `/assets/index-cYvDeJ3a.css`)
 
 ---
 
 ## 1. Original SEO Score (Reference Baseline)
 - **Rank Math SEO Report (`73/100` -> `83/100`):**
   - Initial report (`73/100`): `21 Passed`, `1 Warning` (`186`-char meta description), `6 Failed` (Keywords in Title/Description, Links Ratio `17:19`, WWW Canonicalization, Broken Links, Minify JavaScript, Mobile Speed execution error).
-  - Second report (`83/100`, Dec 21, 2026): `24 Passed`, `1 Warning` (`Links Ratio 21:18`), `3 Failed` (`WWW Canonicalization`, `Minify Javascript`, `Mobile Speed`), plus `2` reviewer notes (`Location inconsistency` between `Mumbai, India` and `India`; non-SEO WordPress `Theme Visibility` notice).
+  - Second report (`83/100`, Dec 21, 2026): Reflects an earlier build (`assets/index-CPSEu__3.js`, `assets/index-D83Ma90W.css`, `154`-char `India` meta description). `STALE_CPSEU_JS_PRESENT=false` on current production (`assets/index-a1SHvScC.js`). Findings were `24 Passed`, `1 Warning` (`Links Ratio 21:18`), `3 Failed` (`WWW Canonicalization`, `Minify Javascript`, `Mobile Speed`), plus `2` reviewer notes (`Location inconsistency`, WordPress `Theme Visibility`).
 
 ---
 
@@ -20,9 +20,9 @@
 |---|---|---|---|
 | **Location inconsistency (`India` vs. `Mumbai, India`)** | **Yes** | Homepage meta/OG/Twitter description said `India` while Hero, About, Footer, `site.webmanifest`, and `Person` schema specified `Mumbai, India`. | **COMPLETED AND VERIFIED** |
 | **Broken external link (`dynamic-QR` GitHub `404`)** | **Yes (fixed prior pass, verified now)** | `https://github.com/chaitanyachaitanyatoraskar-svg/dynamic-QR` returned `404`; cleared while preserving live demo & `/projects/dynamic-nfc-qr-platform`. | **COMPLETED AND VERIFIED** |
-| **Cross-section internal linking (`21 : 18`)** | **Partially (Genuine UX & crawl gap)** | `About`, `Experience`, `Skills`, `Education`, and `Footer` lacked contextual links connecting each section and `/Satyam_Mishra_Resume.pdf`. Connected naturally (`52` internal `<a>` tags across `21` unique destinations vs `18` unique external links). | **COMPLETED AND VERIFIED** |
+| **Cross-section internal linking (`21 : 18`)** | **Partially (Genuine UX & crawl gap)** | `About`, `Experience`, `Skills`, `Education`, `ProjectDetailPage`, and `Footer` now connect all sections + `/Satyam_Mishra_Resume.pdf` + `/sitemap.xml` (`52` live internal `<a>` tags across `21` unique destinations vs `20` live external links / `19` unique external destinations including ORCID). | **COMPLETED AND VERIFIED** |
 | **WWW Canonicalization (`www.mishrasatyam.vercel.app`)** | **No (Vercel `.vercel.app` limit)** | Verified via `curl.exe -4 -I`: `https://www.mishrasatyam.vercel.app/` fails TLS SAN (`SEC_E_WRONG_PRINCIPAL`) because `*.vercel.app` wildcard certs do not cover nested `www.*.vercel.app`. `https://mishrasatyam.vercel.app/` stays sole canonical host. | **NOT APPLICABLE** |
-| **JavaScript Minification (`index-*.js`)** | **No (Tool false positive)** | Vite `8.4.1` builds a `283.36 KB` (`88.32 KB` gzip) minified bundle via built-in Oxc minifier (`sourcemap: false`); only `8` newlines exist inside React 19 `react-dom` stack-trace template strings. | **COMPLETED AND VERIFIED** |
+| **JavaScript Minification (`index-CPSEu__3.js`)** | **No (Stale PDF hash + Tool false positive)** | `index-CPSEu__3.js` is from an older deployment; current live `/assets/index-a1SHvScC.js` (`283,422` bytes, `sourcemap: false`) is minified by Vite `8.4.1` Oxc minifier (`9` lines only due to React 19 stack-trace template strings). | **COMPLETED AND VERIFIED** |
 | **Mobile Speed (`Test execution failed`)** | **Resolved & Measured via Local Lighthouse** | Local Lighthouse runs (`lh-mobile-after.json` & `lh-desktop-after.json`) verified Mobile (`Perf 74`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 2.4s`, `CLS 0`, `TBT` cut `2,100ms -> 680ms`) and Desktop (`Perf 92`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 0.9s`, `TBT 0ms`). | **COMPLETED AND VERIFIED** |
 | **Theme Visibility (`Rank Math info`)** | **No (WordPress check)** | Custom React + Vite application (`N/A`). | **NOT APPLICABLE** |
 
@@ -76,12 +76,12 @@
 | **Mobile & Desktop Lighthouse Core Web Vitals** | **COMPLETED AND VERIFIED** | Mobile: `Perf 74`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 2.4s`, `CLS 0`, `TBT 680ms` (down from `2,100ms`). Desktop: `Perf 92`, `A11y 100`, `BP 100`, `SEO 100`, `LCP 0.9s`, `TBT 0ms`, `CLS 0.003`. (28-day CrUX field data pending Search Console traffic.) |
 | **GitHub Profile README (`mishrasatyam01473-ai`)** | **COMPLETED AND VERIFIED** | Updated `mishrasatyam01473-ai/mishrasatyam01473-ai` `README.md` via commit `4812955` (removed broken MDN 404 badges & tracking params; synced Mumbai location, verified LinkedIn/X/Instagram/Mastodon, and linked `6` featured project case studies). Confirmed live via `raw.githubusercontent.com`. |
 | **Google Search Console Indexing** | **WAITING FOR USER ACTION** | Verification tag/file & sitemap are live (`200 OK`); GSC property checks & indexing requests require your signed-in Google account. |
-| **GitHub Profile & Repo Metadata (`API`)** | **WAITING FOR USER ACTION** | Profile `location` typo (`"Mimbai"`), `satyammishra` repo homepage (`satyammishra-nine.vercel.app`), and repository topics require GitHub Web UI or `gh` auth ([docs/GITHUB_SEO_AUDIT.md](file:///e:/PORTFOLIO/docs/GITHUB_SEO_AUDIT.md)). |
+| **GitHub Profile & Repo Metadata (`API`)** | **WAITING FOR USER ACTION** | Profile `location` (`Mumbai, Maharashtra, India`), `twitter_username` (`SatyamMish47438`), and ORCID badge are now live on GitHub; remaining `19/19` repo topics (`0`), `9/19` repo descriptions, and `satyammishra` homepage (`satyammishra-nine.vercel.app`) require GitHub Web UI or `gh` auth ([docs/GITHUB_SEO_AUDIT.md](file:///e:/PORTFOLIO/docs/GITHUB_SEO_AUDIT.md)). |
 
 ---
 
 ## 6. Remaining Tasks & Recommendations
 1. **Google Search Console (`https://search.google.com/search-console`)**: Confirm `sitemap.xml` processed cleanly, run **URL Inspection -> Test Live URL** on `https://mishrasatyam.vercel.app/` and `/projects/dynamic-nfc-qr-platform`, and request indexing for updated URLs.
 2. **PageSpeed Insights (`https://pagespeed.web.dev/`)**: Run Mobile & Desktop tests on `https://mishrasatyam.vercel.app/` and log actual `LCP`, `INP`, and `CLS` metrics into [docs/PERFORMANCE_AUDIT.md](file:///e:/PORTFOLIO/docs/PERFORMANCE_AUDIT.md).
-3. **GitHub Profile & Repo Metadata UI**: Profile README (`mishrasatyam01473-ai/README.md`) is now updated live (`4812955`); in GitHub Web UI, fix your profile location (`"Mimbai"` -> `"Mumbai, Maharashtra, India"`), update `satyammishra`'s homepage URL to `https://mishrasatyam.vercel.app/`, and add repository topics/descriptions listed in [docs/GITHUB_SEO_AUDIT.md](file:///e:/PORTFOLIO/docs/GITHUB_SEO_AUDIT.md).
+3. **GitHub Repository Metadata UI**: Profile location (`Mumbai, Maharashtra, India`), X handle (`SatyamMish47438`), ORCID badge, and Profile README (`531fb17`) are live on GitHub; in GitHub Web UI, update `satyammishra`'s homepage URL from `satyammishra-nine.vercel.app` to `https://mishrasatyam.vercel.app/` and add repository topics/descriptions & Top 6 pins listed in [docs/GITHUB_SEO_AUDIT.md](file:///e:/PORTFOLIO/docs/GITHUB_SEO_AUDIT.md).
 4. **Custom Domain (Optional Future Step)**: If you later purchase `satyammishra.dev`, configure apex + `www` redirect in Vercel Domains and update `BASE_URL` in [src/utils/seo.js](file:///e:/PORTFOLIO/src/utils/seo.js), [src/config/profile.js](file:///e:/PORTFOLIO/src/config/profile.js), [index.html](file:///e:/PORTFOLIO/index.html), [public/robots.txt](file:///e:/PORTFOLIO/public/robots.txt), and [public/sitemap.xml](file:///e:/PORTFOLIO/public/sitemap.xml).

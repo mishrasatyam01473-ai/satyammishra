@@ -43,3 +43,7 @@
 
 ## 2026-12-22 — ORCID iD Entity Integration (`0009-0007-7471-5489`)
 - Added verified ORCID profile (`https://orcid.org/0009-0007-7471-5489`) to `src/config/profile.js`, `src/components/common/SocialLinks.jsx`, `index.html` (`Person.sameAs`), `public/llms.txt`, `docs/BACKLINK_STRATEGY.md`, and `mishrasatyam01473-ai/README.md`.
+
+## 2026-12-22 — Horizontal Scroll Elimination, Footer Modifier-Click Guard & Docs Polish
+- Removed horizontal overflow/scrolling across all breakpoints by wrapping `.social-pills-row` (previously `nowrap` + `overflow-x: auto` on desktop), wrapping `.bottom-dock` and `.top-nav nav` on mobile (`max-width: 640px`), and adding `min-width: 0` grid guards on `.exp-body`, `.spec-pills`, `.repo-card`, and `.contact-field`.
+- Synced footer `<time dateTime>` dynamically with `CURRENT_YEAR`, matched modifier/middle-click handling on `FOOTER_LINKS`, added ORCID to `cli/bin/satyam.js` + `public/satyam.tgz`, and expanded root `README.md`.

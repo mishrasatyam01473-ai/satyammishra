@@ -21,6 +21,7 @@ const rows = [
   ['Email', `${coral}mishrasatyam01473@gmail.com${reset}`],
   ['GitHub', `${white}https://github.com/mishrasatyam01473-ai${reset}`],
   ['LinkedIn', `${white}https://www.linkedin.com/in/satyam-mishra3${reset}`],
+  ['ORCID', `${white}https://orcid.org/0009-0007-7471-5489${reset}`],
 ];
 
 const line = `${muted}${'-'.repeat(68)}${reset}`;

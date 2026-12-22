@@ -24,6 +24,16 @@ function getProjectFromPath(pathname) {
   return portfolioData.projects.find((item) => item.slug === match[1]) || null;
 }
 
+const FOOTER_LINKS = [
+  { href: '/#hero', label: 'Top' },
+  { href: '/#about', label: 'About' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#education', label: 'Education' },
+  { href: '/#contact', label: 'Contact' },
+];
+
 export default function App({ initialPath }) {
   const [pathname, setPathname] = useState(() =>
     initialPath !== undefined
@@ -115,73 +125,23 @@ export default function App({ initialPath }) {
       <footer className="site-footer">
         <div className="footer-inner">
           <span>
-            © <time dateTime="2026-12-10" suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
+            © <time dateTime={String(CURRENT_YEAR)} suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
             {portfolioData.profile.name}
           </span>
           <nav className="footer-links" aria-label="Footer navigation">
-            <a
-              href="/#hero"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/#hero');
-              }}
-            >
-              Top
-            </a>
-            <a
-              href="/#about"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/#about');
-              }}
-            >
-              About
-            </a>
-            <a
-              href="/#experience"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/#experience');
-              }}
-            >
-              Experience
-            </a>
-            <a
-              href="/#projects"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/#projects');
-              }}
-            >
-              Projects
-            </a>
-            <a
-              href="/#skills"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/#skills');
-              }}
-            >
-              Skills
-            </a>
-            <a
-              href="/#education"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/#education');
-              }}
-            >
-              Education
-            </a>
-            <a
-              href="/#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/#contact');
-              }}
-            >
-              Contact
-            </a>
+            {FOOTER_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate(item.href);
+                }}
+              >
+                {item.label}
+              </a>
+            ))}
             <a href="/Satyam_Mishra_Resume.pdf" target="_blank" rel="noopener noreferrer">
               Resume
             </a>

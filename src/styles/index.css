@@ -540,6 +540,13 @@ html.js-reveal .reveal-section:not(.is-visible) {
   border-bottom: 1px solid var(--border);
 }
 
+.exp-body,
+.spec-pills,
+.repo-card,
+.contact-field {
+  min-width: 0;
+}
+
 .exp-date,
 .spec-label {
   font-family: var(--font-mono);
@@ -1152,18 +1159,13 @@ html.js-reveal .reveal-section:not(.is-visible) {
 
 .social-pills-row {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: 4px 2px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.social-pills-row::-webkit-scrollbar {
-  display: none;
+  padding: 4px 0;
 }
 
 .social-pill {
@@ -1462,8 +1464,11 @@ html.js-reveal .reveal-section:not(.is-visible) {
   }
 
   .top-nav nav {
-    gap: 14px;
-    padding: 8px 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+    gap: 10px 14px;
+    padding: 8px 14px;
   }
 
   .nav-link {
@@ -1571,15 +1576,15 @@ html.js-reveal .reveal-section:not(.is-visible) {
 
   .bottom-dock {
     max-width: 100%;
-    overflow-x: auto;
-    gap: 2px;
-    padding: 5px 6px;
-    white-space: nowrap;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 7px;
   }
 
   .dock-item {
-    font-size: 0.76rem;
-    padding: 6px 10px;
+    font-size: 0.74rem;
+    padding: 5px 9px;
   }
 }
 

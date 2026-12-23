@@ -122,16 +122,24 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
           >
             Satyam Mishra
           </a>{' '}
-          (React &amp; Full-Stack Developer in Mumbai, India) as part of an open-source engineering
-          portfolio built with{' '}
+          (React &amp; Full-Stack MERN Developer in Vasai-Virar, Mumbai, Maharashtra) as part of
+          an engineering portfolio featuring{' '}
           <a
             href="/#skills"
             className="project-inline-link"
             onClick={(e) => handleInternalLink(e, '/#skills')}
           >
-            React.js, JavaScript, Node.js, and Python
+            React.js, Next.js, JavaScript, Node.js, Express, MongoDB, and Python
+          </a>{' '}
+          plus{' '}
+          <a
+            href="/#experience"
+            className="project-inline-link"
+            onClick={(e) => handleInternalLink(e, '/#experience')}
+          >
+            BROTOCOL and Qinso production work
           </a>
-          . For collaboration or project inquiries,{' '}
+          . For hiring or freelance inquiries,{' '}
           <a
             href="/#contact"
             className="project-inline-link"

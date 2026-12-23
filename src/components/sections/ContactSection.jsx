@@ -194,8 +194,9 @@ export default function ContactSection({ profile, onNavigate }) {
         <div className="contact-form-intro">
           <span className="mono-meta">send a message</span>
           <p className="exp-summary contact-form-subtitle">
-            Have a project, role, or collaboration in mind? Drop your details below. Inquiries are
-            processed via Formspree (
+            Looking to hire a React or Full-Stack MERN Developer in Mumbai, Vasai-Virar, India for
+            a full-time role, custom web application, or freelance project? Send a message below.
+            Inquiries are processed via Formspree (
             <a
               href="/privacy"
               className="inline-section-link"

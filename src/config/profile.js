@@ -15,9 +15,9 @@ export const PROFILE_CONFIG = {
   resumeUrl: '/Satyam_Mishra_Resume.pdf',
   avatar: '/profile.webp',
   avatarHover: '/avatar.webp',
-  bio: 'Satyam Mishra is a Full-Stack MERN and React.js Developer in Mumbai, India. He builds fast web apps with React, Next.js, Node.js, Express, and MongoDB, and works as a Developer at BROTOCOL.',
+  bio: 'Satyam Mishra is a React.js and Full-Stack MERN Developer in Vasai-Virar, Mumbai, Maharashtra, India. He builds scalable web apps with Next.js, Node.js, Express, and MongoDB, and contributes as a Developer at BROTOCOL.',
   about:
-    'I build fast, accessible web applications and REST APIs using React.js, Next.js, Node.js, Express.js, MongoDB, Java, and Python. Alongside my B.Sc. IT degree at Annasaheb Vartak College in Vasai, I build production tools as a Product Developer at Qinso and contribute as a Developer at BROTOCOL. Earlier, I taught Mathematics and Science for two years in Vasai-Virar.',
+    'I am Satyam Mishra, a Full-Stack Software Engineer and Web Developer in Mumbai and Vasai-Virar, Maharashtra. I build custom React.js, Next.js, Vite, Tailwind CSS, Node.js, Express.js, MongoDB, Java, and Python applications with REST API integration and performance optimization. Alongside my B.Sc. IT studies at Annasaheb Vartak College (University of Mumbai), I work as a Product Developer at Qinso, contribute at BROTOCOL, and taught Mathematics and Science in Vasai.',
   organization: {
     name: 'BROTOCOL',
     role: 'Developer',

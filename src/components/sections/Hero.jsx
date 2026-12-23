@@ -56,7 +56,7 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
             <div className="avatar-face avatar-front">
               <img
                 src={profile.avatar || '/profile.webp'}
-                alt="Satyam Mishra portrait"
+                alt="Satyam Mishra — React and Full Stack Developer in Mumbai, Maharashtra"
                 className="hero-portrait"
                 width="156"
                 height="156"
@@ -67,7 +67,7 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
             <div className="avatar-face avatar-back">
               <img
                 src={profile.avatarHover || '/avatar.webp'}
-                alt={`${profile.name} illustrated avatar`}
+                alt={`${profile.name} — Full Stack MERN and Software Developer illustrated avatar`}
                 className="hero-portrait hero-portrait-avatar"
                 width="156"
                 height="156"

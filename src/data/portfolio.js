@@ -255,7 +255,7 @@ export const portfolioData = {
   skills: [
     {
       group: 'Frontend',
-      items: ['React.js', 'Next.js', 'JavaScript (ES6+)', 'Tailwind CSS', 'HTML5', 'CSS3', 'React Native', 'Expo'],
+      items: ['React.js', 'Next.js', 'Vite', 'JavaScript (ES6+)', 'Tailwind CSS', 'HTML5', 'CSS3', 'React Native', 'Expo'],
     },
     {
       group: 'Backend & APIs',
@@ -263,7 +263,7 @@ export const portfolioData = {
     },
     {
       group: 'Databases & AI',
-      items: ['MongoDB', 'MySQL', 'Oracle SQL', 'AI Integration', 'NumPy', 'Pandas', 'Streamlit', 'Data Analytics'],
+      items: ['MongoDB', 'Mongoose', 'MySQL', 'Oracle SQL', 'SQL', 'AI Integration', 'NumPy', 'Pandas', 'Streamlit', 'Data Analytics'],
     },
     {
       group: 'Core CS & Languages',

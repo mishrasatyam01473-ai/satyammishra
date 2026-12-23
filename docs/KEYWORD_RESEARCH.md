@@ -29,11 +29,19 @@
 | `JavaScript Developer` | Stack-Specific | **Secondary** | `/` & project pages | Natural project/architecture descriptions | Very high competition |
 | `Web Developer Portfolio` | Discovery | **Secondary** | `/` | Subheadings & project context | High competition |
 | `Full Stack Web Development Projects` | Case-Study Discovery | **Secondary** | `/#projects` & `/projects/*` | Project detail pages (`Problem & Purpose`, `Architecture`) | Moderate-to-high competition |
+| `Satyam Mishra BROTOCOL` / `BROTOCOL Developer` / `BROTOCOL Software Agency` | Co-Entity / Agency Association | **Primary** | `/`, `/#experience`, `/#faq`, `/projects/xyz-hotel-guest-portal` | About, Experience, `Person.worksFor` (`https://www.brotocol.co.in/#organization`), FAQ, `llms.txt` | Strong relevance with bidirectional `brotocol.co.in` link |
+| `Dynamic NFC QR Platform` / `QR Redirect System` / `QR Analytics Platform` | Product / Case Study | **Project-Specific** | `/projects/dynamic-nfc-qr-platform` | Project `<title>`, `<h1>`, Problem/Architecture, `SoftwareSourceCode` JSON-LD | Dedicated indexable URL |
+| `Hotel Guest Portal Developer` / `Digital Menu Website` | Hospitality Web Dev | **Project-Specific** | `/projects/xyz-hotel-guest-portal`, `/projects/jagdamb-juice-bar` | Project pages, live demo links (`brotocol-demo.vercel.app`) | Dedicated indexable URLs |
+| `Crowdfunding Website Developer` / `Razorpay Payment Integration` | Full-Stack MERN Showcase | **Project-Specific** | `/projects/crowdfunding-platform` | Project page, MERN stack (`React`, `Node.js`, `Express`, `MongoDB`, `Mongoose`, `Razorpay API`) | Dedicated indexable URL |
+| `React Native Expo Developer` / `Habit Tracker Application` | Mobile Build | **Project-Specific** | `/projects/daily-task-habit-tracker` | Project page, offline SQLite & Expo SecureStore summary | Dedicated indexable URL |
+| `QA Automation Engineer` / `Selenium WebDriver` / `Java` / `TestNG` / `Maven` | QA & Testing | **Secondary** | `/#about`, `/#faq` | About table (`QA Automation`), `Person.knowsAbout`, FAQ stack answer | Grounded in CrowdFunding Selenium/TestNG test suites |
+| `EBilling` / `GeoMapping Software` / `Admin Dashboard` / `RBAC` | Production Experience | **Long-Tail** | `/#experience` | Qinso Experience section (`Quasar Innovative Solutions (Qinso)`) | Non-disclosure compliant summaries |
+| `Hire React Developer Mumbai` / `Freelance Full Stack Developer India` | Commercial / Hiring | **Secondary** | `/#contact` & `/` | Contact section intro, Footer CTA, `Satyam_Mishra_Resume.pdf` | Natural hiring intent without keyword stuffing |
 
 ---
 
-## Editorial Rules
-- Keep copy natural and accurate to verified work (`Quasar Innovative Solutions (Qinso)`, `MEHS Classes`, `Annasaheb Vartak College (AVC College)`, `Vasai-Virar / Virar East / Mumbai`, shipped projects).
-- Do not publish unverified institution names (e.g., `Viva College` requires user confirmation of affiliation or participation before adding to public copy or schema).
-- Avoid repeating `"Satyam Mishra"` artificially inside every heading or `alt` attribute.
-- Build authority on the broad secondary keywords gradually via project write-ups, technical articles (LinkedIn/Dev.to/Hashnode), and clean GitHub repository documentation.
+## Editorial Rules & Truthfulness Safeguards
+- Keep copy natural and accurate to verified work (`BROTOCOL`, `Quasar Innovative Solutions (Qinso)`, `MEHS Classes`, `Annasaheb Vartak College (AVC College)`, `Vasai-Virar / Virar East / Mumbai, Maharashtra, India`, shipped projects).
+- Do **not** publish unverified stack terms (`TypeScript`, `Bootstrap`, `Redux`) or unconfirmed roles (`Co-Founder` at BROTOCOL) unless verified in shipped projects/official profiles.
+- Do **not** create thin doorway pages just to target city/skill permutations or dump long keyword lists into `<meta name="keywords">` or hidden DOM text.
+- Build authority on broad national queries gradually via dedicated project case studies, technical articles (LinkedIn/Dev.to/Hashnode), GitHub documentation, and the bidirectional backlink from `https://www.brotocol.co.in/`.

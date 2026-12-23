@@ -7,10 +7,10 @@ import { portfolioData } from '../data/portfolio.js';
 export const BASE_URL = 'https://mishrasatyam.vercel.app';
 export const HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai & BROTOCOL Developer skilled in React, Node.js, Express & MongoDB.";
+  'Satyam Mishra is a React & Full Stack MERN Developer in Mumbai, Maharashtra. Explore Next.js, Node.js, Express, MongoDB projects and BROTOCOL work.';
 export const OG_HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const OG_HOME_DESCRIPTION =
-  "Explore Satyam Mishra's portfolio—Full Stack Developer in Mumbai & BROTOCOL Developer skilled in React, Node.js, Express & MongoDB.";
+  'Satyam Mishra is a React & Full Stack MERN Developer in Mumbai, Maharashtra. Explore Next.js, Node.js, Express, MongoDB projects and BROTOCOL work.';
 export const PRIVACY_TITLE = 'Privacy Policy — Satyam Mishra | Portfolio';
 export const PRIVACY_DESCRIPTION =
   'Privacy policy for Satyam Mishra’s portfolio describing Formspree contact-form handling, zero tracking cookies, and data deletion requests.';
@@ -103,7 +103,7 @@ export function buildHomepageStructuredData() {
         jobTitle: PROFILE_CONFIG.jobTitle,
         knowsLanguage: ['English', 'Hindi'],
         description:
-          'Satyam Mishra — Full Stack Developer, React Developer, and Software Developer in Vasai-Virar (Virar East, Mumbai), Maharashtra, India. Developer at BROTOCOL (brotocol.co.in), Product Developer at Quasar Innovative Solutions (Qinso), and B.Sc. IT student at Annasaheb Vartak College (AVC College, Vasai).',
+          'Satyam Mishra — React Developer, Full-Stack MERN Developer, Software Engineer, and Web Developer in Vasai, Virar (Vasai-Virar), Mumbai, Maharashtra, India. Developer at BROTOCOL, Product Developer at Quasar Innovative Solutions (Qinso), and B.Sc. IT student at Annasaheb Vartak College.',
         worksFor: [
           {
             '@type': 'Organization',
@@ -111,6 +111,7 @@ export function buildHomepageStructuredData() {
             name: PROFILE_CONFIG.organization.name,
             url: PROFILE_CONFIG.organization.url,
             description: PROFILE_CONFIG.organization.description,
+            areaServed: ['Vasai-Virar', 'Mumbai', 'Maharashtra', 'India'],
           },
           {
             '@type': 'Organization',
@@ -120,6 +121,10 @@ export function buildHomepageStructuredData() {
         homeLocation: {
           '@type': 'Place',
           name: 'Virar East, Vasai-Virar, Mumbai, Maharashtra, India',
+        },
+        workLocation: {
+          '@type': 'Place',
+          name: 'Mumbai, Vasai-Virar, Maharashtra, India',
         },
         alumniOf: {
           '@type': 'CollegeOrUniversity',
@@ -134,14 +139,32 @@ export function buildHomepageStructuredData() {
         knowsAbout: [
           'React.js',
           'Next.js',
+          'Vite',
           'JavaScript',
+          'MERN Stack',
           'Node.js',
           'Express.js',
           'MongoDB',
+          'Mongoose',
+          'MySQL',
+          'SQL',
           'Java',
           'Python',
+          'React Native',
+          'Expo',
+          'Tailwind CSS',
+          'HTML5',
+          'CSS3',
           'REST API Design',
+          'Role-Based Access Control (RBAC)',
+          'Razorpay API',
+          'Selenium WebDriver',
+          'TestNG',
+          'Maven',
+          'Dynamic NFC & QR Systems',
+          'Website Performance Optimization',
           'Full-Stack Web Development',
+          'QA Automation',
         ],
         sameAs: VERIFIED_SAME_AS,
       },

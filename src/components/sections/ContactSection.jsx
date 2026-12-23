@@ -194,9 +194,8 @@ export default function ContactSection({ profile, onNavigate }) {
         <div className="contact-form-intro">
           <span className="mono-meta">send a message</span>
           <p className="exp-summary contact-form-subtitle">
-            Looking to hire a React or Full-Stack MERN Developer in Mumbai, Vasai-Virar, India for
-            a full-time role, custom web application, or freelance project? Send a message below.
-            Inquiries are processed via Formspree (
+            Need a React or Full-Stack MERN Developer in Mumbai or Vasai-Virar? Send a message
+            below for roles, custom web apps, or freelance work (
             <a
               href="/privacy"
               className="inline-section-link"
@@ -210,6 +209,17 @@ export default function ContactSection({ profile, onNavigate }) {
             </a>
             ).
           </p>
+        </div>
+
+        <div className="about-workflow-block" style={{ marginBottom: '20px', marginTop: 0 }}>
+          <h3 id="how-to-hire-satyam" className="exp-role">
+            How to hire or collaborate on a project
+          </h3>
+          <ol className="exp-sublist exp-ordered-list">
+            <li>Share your role, project goal, or timeline using the short form below.</li>
+            <li>Get a direct reply within one day with live demos and GitHub links.</li>
+            <li>Confirm scope, tech stack, and launch steps before starting work.</li>
+          </ol>
         </div>
 
         <form

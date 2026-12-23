@@ -42,7 +42,11 @@ export default function FaqSection({ faqs = [] }) {
                   </span>
                 </button>
               </h3>
-              <p id={panelId} className="faq-answer" hidden={!isOpen}>
+              <p
+                id={panelId}
+                className={`faq-answer ${isOpen ? '' : 'is-collapsed'}`}
+                aria-hidden={!isOpen}
+              >
                 {item.answer}
               </p>
             </article>

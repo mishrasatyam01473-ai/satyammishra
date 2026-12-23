@@ -117,17 +117,6 @@ export default function AboutSection({ profile, onNavigate }) {
                 </tr>
               </tbody>
             </table>
-
-            <div className="about-workflow-block">
-              <h3 id="how-to-build-web-apps" className="exp-role">
-                How to build fast React and Node.js web apps
-              </h3>
-              <ol className="exp-sublist exp-ordered-list">
-                <li>Design clear database schemas, REST endpoints, and user flows before coding UI screens.</li>
-                <li>Build responsive React or Next.js views backed by clean Express and MongoDB services.</li>
-                <li>Test browser flows, speed, and accessibility with Selenium and Lighthouse before shipping to Vercel.</li>
-              </ol>
-            </div>
           </div>
         </div>
       </div>

@@ -43,7 +43,7 @@ export default function HomePage({
       />
       <EducationSection education={portfolioData.education} onNavigate={onNavigate} />
       <FaqSection faqs={portfolioData.faqs} />
-      <ContactSection profile={portfolioData.profile} onNavigate={onNavigate} />
+      <ContactSection profile={portfolioData.profile} />
     </>
   );
 }

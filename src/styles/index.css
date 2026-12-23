@@ -535,10 +535,6 @@ html.js-reveal .reveal-section:not(.is-visible) {
   gap: 12px;
 }
 
-.section-count-meta {
-  margin-top: 4px;
-}
-
 .section-heading {
   font-size: 1.5rem;
   font-weight: 600;
@@ -826,14 +822,6 @@ dd.spec-pills {
 .exp-sublist strong {
   color: var(--text);
   font-weight: 600;
-}
-
-.exp-ordered-list {
-  list-style: decimal;
-}
-
-.about-workflow-block {
-  margin-top: 22px;
 }
 
 .spec-pills {
@@ -1536,24 +1524,6 @@ dd.spec-pills {
   color: var(--text-muted);
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-
-.footer-links a {
-  color: var(--text-body);
-  text-decoration: none;
-  transition: color 0.18s ease;
-}
-
-.footer-links a:hover,
-.footer-links a:focus-visible {
-  color: var(--gold);
-}
-
 .bottom-dock-wrap {
   position: fixed;
   bottom: 18px;
@@ -1743,12 +1713,7 @@ dd.spec-pills {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 10px;
-  }
-
-  .footer-links {
-    justify-content: center;
-    gap: 10px 14px;
+    gap: 6px;
   }
 
   .bottom-dock-wrap {

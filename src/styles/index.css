@@ -668,23 +668,65 @@ dd.spec-pills {
 
 .faq-item {
   border-bottom: 1px solid var(--border);
-  padding: 16px 0 18px;
 }
 
 .faq-question {
+  margin: 0;
   font-size: 0.98rem;
   font-weight: 500;
   color: var(--text);
   line-height: 1.45;
-  margin-bottom: 8px;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.faq-trigger:hover,
+.faq-trigger:focus-visible {
+  color: var(--gold);
+}
+
+.faq-trigger:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.faq-toggle-icon {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.faq-item.is-open .faq-toggle-icon {
+  transform: rotate(45deg);
 }
 
 .faq-answer {
-  padding: 0;
+  padding: 0 0 18px;
   color: var(--text-body);
   font-size: 0.92rem;
   line-height: 1.65;
   max-width: 680px;
+}
+
+.faq-answer[hidden] {
+  display: none;
 }
 
 .about-mini-card {

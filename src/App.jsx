@@ -231,7 +231,7 @@ export default function App({ initialPath }) {
         <div className="footer-inner">
           <span>
             © <time dateTime={String(CURRENT_YEAR)} suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
-            {portfolioData.profile.name} · Updated <time dateTime="2026-12-22">Dec 2026</time>
+            {portfolioData.profile.name}
           </span>
           <span>{portfolioData.profile.location}</span>
         </div>

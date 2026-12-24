@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import AmbientBackground from './components/common/AmbientBackground';
+import IntroLoader from './components/common/IntroLoader';
 import BottomDock from './components/layout/BottomDock';
 import Navbar from './components/layout/Navbar';
 import SEO from './components/seo/SEO';
@@ -202,6 +203,7 @@ export default function App({ initialPath }) {
       <SEO activeProject={activeProject} isPrivacyPage={isPrivacyPage} />
       <StructuredData activeProject={activeProject} isPrivacyPage={isPrivacyPage} />
       <AmbientBackground />
+      <IntroLoader />
       <Navbar isProjectPage={Boolean(activeProject) || isPrivacyPage} onNavigate={navigate} />
 
       <main id="main" className="main-content" tabIndex={-1}>

@@ -27,10 +27,10 @@ export default function ExperienceSection({ experience = [], onNavigate }) {
       </div>
 
       <div className="editorial-rows timeline-rows">
-        {experience.map((item, idx) => (
+        {experience.map((item) => (
           <article key={`${item.company}-${item.role}`} className="exp-row timeline-row">
             <div className="exp-date">
-              <span className={`timeline-dot ${idx === 0 ? 'is-live' : ''}`} aria-hidden="true" />
+              <span className={`timeline-dot ${/present/i.test(item.period) ? 'is-live' : ''}`} aria-hidden="true" />
               <span>{item.period}</span>
             </div>
             <div className="exp-body">

@@ -27,7 +27,7 @@ export const PROFILE_CONFIG = {
   },
   socials: {
     github: 'https://github.com/mishrasatyam01473-ai',
-    linkedin: 'https://www.linkedin.com/in/satyam-mishra3',
+    linkedin: 'https://www.linkedin.com/in/mishrasatyam3',
     x: 'https://x.com/SatyamMish47438',
     instagram: 'https://instagram.com/mishraa.satyam_',
     mastodon: 'https://mastodon.social/@satyam_mishra',

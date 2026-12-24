@@ -1,3 +1,4 @@
+import { navigateOnClick } from '../utils/navigation';
 import { safeHttpUrl } from '../utils/safeUrl';
 
 /**
@@ -7,20 +8,14 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
   const codeUrl = safeHttpUrl(project.htmlUrl);
   const liveUrl = safeHttpUrl(project.homepage);
 
-  const handleInternalLink = (e, to) => {
-    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    onNavigate(to);
-  };
-
   return (
     <article className="project-detail-shell">
       <nav aria-label="Breadcrumb" className="breadcrumb-nav project-breadcrumb">
-        <a href="/" onClick={(e) => handleInternalLink(e, '/')}>
+        <a href="/" onClick={(e) => navigateOnClick(e, onNavigate, '/')}>
           Home
         </a>
         <span className="breadcrumb-sep" aria-hidden="true">/</span>
-        <a href="/#projects" onClick={(e) => handleInternalLink(e, '/#projects')}>
+        <a href="/#projects" onClick={(e) => navigateOnClick(e, onNavigate, '/#projects')}>
           Projects
         </a>
         <span className="breadcrumb-sep" aria-hidden="true">/</span>
@@ -58,7 +53,7 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
           <a
             href="/#projects"
             className="repo-link-btn"
-            onClick={(e) => handleInternalLink(e, '/#projects')}
+            onClick={(e) => navigateOnClick(e, onNavigate, '/#projects')}
           >
             ← all projects
           </a>
@@ -118,7 +113,7 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
           <a
             href="/#about"
             className="project-inline-link"
-            onClick={(e) => handleInternalLink(e, '/#about')}
+            onClick={(e) => navigateOnClick(e, onNavigate, '/#about')}
           >
             Satyam Mishra
           </a>{' '}
@@ -127,7 +122,7 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
           <a
             href="/#skills"
             className="project-inline-link"
-            onClick={(e) => handleInternalLink(e, '/#skills')}
+            onClick={(e) => navigateOnClick(e, onNavigate, '/#skills')}
           >
             React.js, Next.js, JavaScript, Node.js, Express, MongoDB, and Python
           </a>{' '}
@@ -135,7 +130,7 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
           <a
             href="/#experience"
             className="project-inline-link"
-            onClick={(e) => handleInternalLink(e, '/#experience')}
+            onClick={(e) => navigateOnClick(e, onNavigate, '/#experience')}
           >
             BROTOCOL and Qinso production work
           </a>
@@ -143,7 +138,7 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
           <a
             href="/#contact"
             className="project-inline-link"
-            onClick={(e) => handleInternalLink(e, '/#contact')}
+            onClick={(e) => navigateOnClick(e, onNavigate, '/#contact')}
           >
             reach out directly
           </a>
@@ -165,7 +160,7 @@ export default function ProjectDetailPage({ project, otherProjects = [], onNavig
                     <a
                       href={`/projects/${item.slug}`}
                       className="project-inline-link"
-                      onClick={(e) => handleInternalLink(e, `/projects/${item.slug}`)}
+                      onClick={(e) => navigateOnClick(e, onNavigate, `/projects/${item.slug}`)}
                     >
                       {item.title} →
                     </a>

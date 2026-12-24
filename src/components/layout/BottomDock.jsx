@@ -1,20 +1,16 @@
+import { navigateOnClick } from '../../utils/navigation';
+
 /**
  * Floating bottom dock.
  */
 export default function BottomDock({ profile, onNavigate }) {
-  const handleNav = (e, to) => {
-    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    onNavigate(to);
-  };
-
   return (
     <div className="bottom-dock-wrap" aria-label="Quick dock">
       <div className="bottom-dock">
-        <a href="/" className="dock-item" onClick={(e) => handleNav(e, '/')}>
+        <a href="/" className="dock-item" onClick={(e) => navigateOnClick(e, onNavigate, '/')}>
           top
         </a>
-        <a href="/#projects" className="dock-item" onClick={(e) => handleNav(e, '/#projects')}>
+        <a href="/#projects" className="dock-item" onClick={(e) => navigateOnClick(e, onNavigate, '/#projects')}>
           work
         </a>
         <a
@@ -37,7 +33,7 @@ export default function BottomDock({ profile, onNavigate }) {
         <a
           href="/#contact"
           className="dock-item dock-accent"
-          onClick={(e) => handleNav(e, '/#contact')}
+          onClick={(e) => navigateOnClick(e, onNavigate, '/#contact')}
         >
           get in touch
         </a>

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { navigateOnClick } from '../../utils/navigation';
 import { safeHttpUrl } from '../../utils/safeUrl';
 
 /**
@@ -119,10 +120,10 @@ export default function ProjectModal({ project, onClose, onNavigate }) {
               href={`/projects/${project.slug}`}
               className="modal-case-btn"
               onClick={(e) => {
-                if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                e.preventDefault();
-                onClose();
-                onNavigate(`/projects/${project.slug}`);
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0 && onNavigate) {
+                  onClose();
+                }
+                navigateOnClick(e, onNavigate, `/projects/${project.slug}`);
               }}
             >
               full case study →

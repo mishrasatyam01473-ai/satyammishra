@@ -8,9 +8,6 @@ export const BASE_URL = 'https://mishrasatyam.vercel.app';
 export const HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
 export const HOME_DESCRIPTION =
   'Satyam Mishra is a React & Full Stack MERN Developer in Mumbai, Maharashtra. Explore Next.js, Node.js, Express, MongoDB projects and BROTOCOL work.';
-export const OG_HOME_TITLE = 'Satyam Mishra | React & Full Stack Developer Portfolio';
-export const OG_HOME_DESCRIPTION =
-  'Satyam Mishra is a React & Full Stack MERN Developer in Mumbai, Maharashtra. Explore Next.js, Node.js, Express, MongoDB projects and BROTOCOL work.';
 export const PRIVACY_TITLE = 'Privacy Policy — Satyam Mishra | Portfolio';
 export const PRIVACY_DESCRIPTION =
   'Privacy policy for Satyam Mishra’s portfolio describing Formspree contact-form handling, zero tracking cookies, and data deletion requests.';

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { navigateOnClick } from '../../utils/navigation';
 
 /**
  * Hero section with curved name arc, 3D hover-flip portrait,
@@ -108,11 +109,7 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
           <a
             href="/#projects"
             className="metric-card"
-            onClick={(e) => {
-              if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault();
-              onExplore('/#projects');
-            }}
+            onClick={(e) => navigateOnClick(e, onExplore, '/#projects')}
           >
             <span className="metric-value">{projectCount}</span>
             <span className="metric-label">Shipped Projects</span>
@@ -122,11 +119,7 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
           <a
             href="/#projects"
             className="metric-card"
-            onClick={(e) => {
-              if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault();
-              onExplore('/#projects');
-            }}
+            onClick={(e) => navigateOnClick(e, onExplore, '/#projects')}
           >
             <span className="metric-value">{liveCount}</span>
             <span className="metric-label">Live Deployments</span>
@@ -136,11 +129,7 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
           <a
             href="/#experience"
             className="metric-card"
-            onClick={(e) => {
-              if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault();
-              onExplore('/#experience');
-            }}
+            onClick={(e) => navigateOnClick(e, onExplore, '/#experience')}
           >
             <span className="metric-value">2+ Yrs</span>
             <span className="metric-label">Teaching &amp; Dev</span>
@@ -150,11 +139,7 @@ export default function Hero({ profile, projectCount = 0, liveCount = 0, onExplo
           <a
             href="/#education"
             className="metric-card"
-            onClick={(e) => {
-              if (!onExplore || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault();
-              onExplore('/#education');
-            }}
+            onClick={(e) => navigateOnClick(e, onExplore, '/#education')}
           >
             <span className="metric-value">9.42 / 10</span>
             <span className="metric-label">B.Sc. IT CGPA</span>

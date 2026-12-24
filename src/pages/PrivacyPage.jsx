@@ -1,17 +1,13 @@
+import { navigateOnClick } from '../utils/navigation';
+
 /**
  * Minimal privacy notice page at /privacy covering contact form data handling and zero-tracking policy.
  */
 export default function PrivacyPage({ profile, onNavigate }) {
-  const handleInternalLink = (e, to) => {
-    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    onNavigate(to);
-  };
-
   return (
     <article className="project-detail-shell">
       <nav aria-label="Breadcrumb" className="breadcrumb-nav project-breadcrumb">
-        <a href="/" onClick={(e) => handleInternalLink(e, '/')}>
+        <a href="/" onClick={(e) => navigateOnClick(e, onNavigate, '/')}>
           Home
         </a>
         <span className="breadcrumb-sep" aria-hidden="true">
@@ -61,7 +57,7 @@ export default function PrivacyPage({ profile, onNavigate }) {
           <a
             href="/#contact"
             className="project-inline-link"
-            onClick={(e) => handleInternalLink(e, '/#contact')}
+            onClick={(e) => navigateOnClick(e, onNavigate, '/#contact')}
           >
             contact section
           </a>{' '}
@@ -69,7 +65,7 @@ export default function PrivacyPage({ profile, onNavigate }) {
           <a
             href="/"
             className="project-inline-link"
-            onClick={(e) => handleInternalLink(e, '/')}
+            onClick={(e) => navigateOnClick(e, onNavigate, '/')}
           >
             portfolio homepage
           </a>

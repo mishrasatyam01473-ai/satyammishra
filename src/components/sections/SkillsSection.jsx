@@ -1,15 +1,11 @@
+import { navigateOnClick, normalizeTechToken } from '../../utils/navigation';
+
 /**
  * Interactive editorial rows for technical skills.
  * Clicking a skill pill filters matching builds above and highlights the active filter.
  */
 export default function SkillsSection({ skills = [], onSelectSkill, activeQuery = '', onNavigate }) {
   const normalizedActive = activeQuery.trim().toLowerCase();
-
-  const handleInternalLink = (e, to) => {
-    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    onNavigate(to);
-  };
 
   return (
     <section id="skills" className="section-shell reveal-section">
@@ -19,7 +15,7 @@ export default function SkillsSection({ skills = [], onSelectSkill, activeQuery 
           <a
             href="/#projects"
             className="inline-section-link mono-meta"
-            onClick={(e) => handleInternalLink(e, '/#projects')}
+            onClick={(e) => navigateOnClick(e, onNavigate, '/#projects')}
           >
             filter projects by stack ↑
           </a>
@@ -32,7 +28,7 @@ export default function SkillsSection({ skills = [], onSelectSkill, activeQuery 
             <dt className="spec-label">{group.group}</dt>
             <dd className="spec-pills">
               {(group.items || []).map((item) => {
-                const normalizedItem = item.replace(/\(.*?\)/g, '').replace('.js', '').trim().toLowerCase();
+                const normalizedItem = normalizeTechToken(item).toLowerCase();
                 const isActive = Boolean(normalizedActive) && normalizedItem === normalizedActive;
                 return (
                   <button

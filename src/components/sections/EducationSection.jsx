@@ -1,12 +1,9 @@
+import { navigateOnClick } from '../../utils/navigation';
+
 /**
  * Clean editorial rows for education.
  */
 export default function EducationSection({ education = [], onNavigate }) {
-  const handleInternalLink = (e, to) => {
-    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    onNavigate(to);
-  };
 
   return (
     <section id="education" className="section-shell reveal-section">
@@ -16,7 +13,7 @@ export default function EducationSection({ education = [], onNavigate }) {
           <a
             href="/#experience"
             className="inline-section-link mono-meta"
-            onClick={(e) => handleInternalLink(e, '/#experience')}
+            onClick={(e) => navigateOnClick(e, onNavigate, '/#experience')}
           >
             view work &amp; teaching ↑
           </a>

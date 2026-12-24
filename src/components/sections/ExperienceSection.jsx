@@ -1,14 +1,10 @@
+import { navigateOnClick } from '../../utils/navigation';
+
 /**
  * Editorial hairline timeline for work and teaching experience.
  */
 export default function ExperienceSection({ experience = [], onNavigate }) {
   if (!experience.length) return null;
-
-  const handleInternalLink = (e, to) => {
-    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    onNavigate(to);
-  };
 
   return (
     <section id="experience" className="section-shell reveal-section">
@@ -80,14 +76,14 @@ export default function ExperienceSection({ experience = [], onNavigate }) {
         <a
           href="/#projects"
           className="inline-section-link mono-meta"
-          onClick={(e) => handleInternalLink(e, '/#projects')}
+          onClick={(e) => navigateOnClick(e, onNavigate, '/#projects')}
         >
           explore public projects →
         </a>
         <a
           href="/#contact"
           className="inline-section-link mono-meta"
-          onClick={(e) => handleInternalLink(e, '/#contact')}
+          onClick={(e) => navigateOnClick(e, onNavigate, '/#contact')}
         >
           get in touch →
         </a>

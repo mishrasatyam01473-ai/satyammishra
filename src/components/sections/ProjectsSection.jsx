@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { navigateOnClick, normalizeTechToken } from '../../utils/navigation';
 import { safeHttpUrl } from '../../utils/safeUrl';
 
 const FILTERS = [
@@ -54,7 +55,7 @@ export default function ProjectsSection({
   }, [projects, activeFilter, query]);
 
   const handleTechClick = (tech) => {
-    const cleaned = tech.replace(/\(.*?\)/g, '').replace('.js', '').trim();
+    const cleaned = normalizeTechToken(tech);
     if (query.trim().toLowerCase() === cleaned.toLowerCase()) {
       onQueryChange('');
     } else {
@@ -129,11 +130,7 @@ export default function ProjectsSection({
                       {project.slug ? (
                         <a
                           href={`/projects/${project.slug}`}
-                          onClick={(e) => {
-                            if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                            e.preventDefault();
-                            onNavigate(`/projects/${project.slug}`);
-                          }}
+                          onClick={(e) => navigateOnClick(e, onNavigate, `/projects/${project.slug}`)}
                         >
                           {project.title}
                         </a>
@@ -152,7 +149,7 @@ export default function ProjectsSection({
 
                 <div className="tag-row">
                   {(project.stack || []).slice(0, 6).map((tech) => {
-                    const cleaned = tech.replace(/\(.*?\)/g, '').replace('.js', '').trim().toLowerCase();
+                    const cleaned = normalizeTechToken(tech).toLowerCase();
                     const isMatched = Boolean(query.trim()) && cleaned.includes(query.trim().toLowerCase());
                     return (
                       <button
@@ -180,11 +177,7 @@ export default function ProjectsSection({
                     <a
                       href={`/projects/${project.slug}`}
                       className="repo-link-btn"
-                      onClick={(e) => {
-                        if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                        e.preventDefault();
-                        onNavigate(`/projects/${project.slug}`);
-                      }}
+                      onClick={(e) => navigateOnClick(e, onNavigate, `/projects/${project.slug}`)}
                     >
                       case study →
                     </a>

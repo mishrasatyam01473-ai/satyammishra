@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import AmbientBackground from './components/common/AmbientBackground';
-import IntroLoader from './components/common/IntroLoader';
 import BottomDock from './components/layout/BottomDock';
 import Navbar from './components/layout/Navbar';
 import SEO from './components/seo/SEO';
@@ -10,6 +9,7 @@ import { useRevealSections } from './hooks/useRevealSections';
 import HomePage from './pages/HomePage';
 import PrivacyPage from './pages/PrivacyPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
+import { normalizeTechToken } from './utils/navigation';
 
 const ProjectModal = lazy(() => import('./components/projects/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
@@ -180,8 +180,7 @@ export default function App({ initialPath }) {
   }, [navigate]);
 
   const handleSelectSkill = (skill) => {
-    const normalized = skill.replace(/\(.*?\)/g, '').replace('.js', '').trim();
-    setProjectQuery(normalized);
+    setProjectQuery(normalizeTechToken(skill));
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -203,7 +202,6 @@ export default function App({ initialPath }) {
       <SEO activeProject={activeProject} isPrivacyPage={isPrivacyPage} />
       <StructuredData activeProject={activeProject} isPrivacyPage={isPrivacyPage} />
       <AmbientBackground />
-      <IntroLoader />
       <Navbar isProjectPage={Boolean(activeProject) || isPrivacyPage} onNavigate={navigate} />
 
       <main id="main" className="main-content" tabIndex={-1}>

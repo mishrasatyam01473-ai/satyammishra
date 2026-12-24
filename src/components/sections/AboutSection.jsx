@@ -1,12 +1,9 @@
+import { navigateOnClick } from '../../utils/navigation';
+
 /**
  * Editorial About section introducing Satyam Mishra's background and focus.
  */
 export default function AboutSection({ profile, onNavigate }) {
-  const handleInternalLink = (e, to) => {
-    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    onNavigate(to);
-  };
 
   return (
     <section id="about" className="section-shell reveal-section">
@@ -29,12 +26,12 @@ export default function AboutSection({ profile, onNavigate }) {
 
             <nav aria-label="Portfolio sections" className="about-jump-nav">
               <span className="mono-meta">Jump to:</span>
-              <a href="#experience" className="inline-section-link" onClick={(e) => handleInternalLink(e, '/#experience')}>Experience</a>
-              <a href="#projects" className="inline-section-link" onClick={(e) => handleInternalLink(e, '/#projects')}>Projects</a>
-              <a href="#skills" className="inline-section-link" onClick={(e) => handleInternalLink(e, '/#skills')}>Skills</a>
-              <a href="#education" className="inline-section-link" onClick={(e) => handleInternalLink(e, '/#education')}>Education</a>
-              <a href="#faq" className="inline-section-link" onClick={(e) => handleInternalLink(e, '/#faq')}>FAQ</a>
-              <a href="#contact" className="inline-section-link" onClick={(e) => handleInternalLink(e, '/#contact')}>Contact</a>
+              <a href="#experience" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#experience')}>Experience</a>
+              <a href="#projects" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#projects')}>Projects</a>
+              <a href="#skills" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#skills')}>Skills</a>
+              <a href="#education" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#education')}>Education</a>
+              <a href="#faq" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#faq')}>FAQ</a>
+              <a href="#contact" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#contact')}>Contact</a>
             </nav>
 
             <ul className="about-highlights-grid">
@@ -44,7 +41,7 @@ export default function AboutSection({ profile, onNavigate }) {
                   <a
                     href="/#experience"
                     className="inline-section-link"
-                    onClick={(e) => handleInternalLink(e, '/#experience')}
+                    onClick={(e) => navigateOnClick(e, onNavigate, '/#experience')}
                   >
                     Product Developer @ Qinso &amp; Developer @ BROTOCOL
                   </a>
@@ -56,7 +53,7 @@ export default function AboutSection({ profile, onNavigate }) {
                   <a
                     href="/#skills"
                     className="inline-section-link"
-                    onClick={(e) => handleInternalLink(e, '/#skills')}
+                    onClick={(e) => navigateOnClick(e, onNavigate, '/#skills')}
                   >
                     React.js, Next.js, Node.js, Express, MongoDB &amp; Python
                   </a>
@@ -68,7 +65,7 @@ export default function AboutSection({ profile, onNavigate }) {
                   <a
                     href="/#education"
                     className="inline-section-link"
-                    onClick={(e) => handleInternalLink(e, '/#education')}
+                    onClick={(e) => navigateOnClick(e, onNavigate, '/#education')}
                   >
                     B.Sc. IT (9.42 CGPA) · 2+ yrs teaching Maths &amp; Science
                   </a>

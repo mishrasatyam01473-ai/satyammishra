@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   buildHomepageStructuredData,
   buildPrivacyStructuredData,
@@ -6,21 +6,26 @@ import {
 } from '../../utils/seo';
 
 /**
- * Ensures client-side route navigation stays aligned with route-specific JSON-LD schemas,
- * while build-time HTML in index.html and scripts/prerender.mjs provides crawlable initial scripts.
+ * Updates JSON-LD structured data during client-side navigation while leaving
+ * build-time HTML in index.html and scripts/prerender.mjs untouched at startup.
  */
 export default function StructuredData({ activeProject = null, isPrivacyPage = false }) {
+  const isFirstMount = useRef(true);
+
   useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+
+    const existing = document.querySelectorAll('head script[type="application/ld+json"]');
+    if (existing.length === 0) return;
+
     const graphSchema = isPrivacyPage
       ? buildPrivacyStructuredData()
       : activeProject
         ? buildProjectStructuredData(activeProject)
         : buildHomepageStructuredData();
-    const existing = document.querySelectorAll('head script[type="application/ld+json"]');
-    if (existing.length === 0) return;
-
-    // Keep static build-time graph intact unless route changed dynamically on the client
-    if (!activeProject && !isPrivacyPage && existing.length === 1) return;
 
     for (const node of existing) node.remove();
     const script = document.createElement('script');

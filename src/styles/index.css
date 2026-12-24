@@ -1599,8 +1599,41 @@ dd.spec-pills {
 }
 
 /* ==========================================================================
-   Responsive: Tablet (<= 1023px) & Mobile (<= 640px)
+   Responsive: Desktop/Laptop (>= 1024px), Tablet (<= 1023px) & Mobile (<= 640px)
    ========================================================================== */
+@media (min-width: 1024px) {
+  .main-content {
+    width: 75%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .hero-bio {
+    max-width: 720px;
+  }
+
+  .hero-metrics-strip {
+    max-width: 820px;
+  }
+
+  .faq-answer {
+    max-width: 100%;
+  }
+
+  .project-detail-lead {
+    max-width: 820px;
+  }
+
+  .site-footer {
+    padding: 24px 0 98px;
+  }
+
+  .footer-inner {
+    width: 75%;
+    max-width: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .main-content {
     max-width: 720px;

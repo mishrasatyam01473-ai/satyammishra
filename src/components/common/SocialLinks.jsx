@@ -76,7 +76,7 @@ export default function SocialLinks({ profile = PROFILE_CONFIG, label = 'elsewhe
             key={item.key}
             href={item.url}
             target={item.key === 'email' ? undefined : '_blank'}
-            rel={item.key === 'email' ? undefined : 'noopener noreferrer'}
+            rel={item.key === 'email' ? undefined : 'me noopener noreferrer'}
             aria-label={item.ariaLabel}
             title={item.ariaLabel}
             className="social-pill"

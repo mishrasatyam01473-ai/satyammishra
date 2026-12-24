@@ -69,7 +69,7 @@ export function buildHomepageStructuredData() {
         inLanguage: 'en-IN',
         isPartOf: { '@id': websiteId },
         dateCreated: '2026-12-03T00:00:00+05:30',
-        dateModified: '2026-12-22T00:00:00+05:30',
+        dateModified: '2026-12-24T00:00:00+05:30',
         mainEntity: { '@id': personId },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -164,6 +164,12 @@ export function buildHomepageStructuredData() {
           'QA Automation',
         ],
         sameAs: VERIFIED_SAME_AS,
+        identifier: {
+          '@type': 'PropertyValue',
+          propertyID: 'ORCID',
+          value: '0009-0007-7471-5489',
+          url: PROFILE_CONFIG.socials.orcid,
+        },
       },
       {
         '@type': 'BreadcrumbList',
@@ -201,8 +207,10 @@ export function buildProjectStructuredData(project) {
         programmingLanguage: project.stack || [],
         author: {
           '@type': 'Person',
+          '@id': `${BASE_URL}/#person`,
           name: PROFILE_CONFIG.name,
           url: `${BASE_URL}/`,
+          sameAs: VERIFIED_SAME_AS,
         },
       },
       {
@@ -232,7 +240,7 @@ export function buildPrivacyStructuredData() {
         url: canonicalUrl,
         name: PRIVACY_TITLE,
         description: PRIVACY_DESCRIPTION,
-        dateModified: '2026-12-22T00:00:00+05:30',
+        dateModified: '2026-12-24T00:00:00+05:30',
       },
       {
         '@type': 'BreadcrumbList',

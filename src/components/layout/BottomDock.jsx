@@ -25,7 +25,7 @@ export default function BottomDock({ profile, onNavigate }) {
         <a
           href={profile.socials.github}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="me noopener noreferrer"
           className="dock-item"
         >
           github ↗

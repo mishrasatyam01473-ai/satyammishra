@@ -98,7 +98,7 @@ button {
   border-right: 1px solid #1b1d23;
   transform: translateY(0);
   will-change: transform;
-  transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
+  transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
   transition-delay: var(--delay);
 }
 
@@ -112,7 +112,7 @@ button {
   display: grid;
   place-items: center;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.35s ease;
 }
 
 .intro-loader.is-wiping .intro-word-wrap {
@@ -124,7 +124,7 @@ button {
   font-size: clamp(2.6rem, 6vw, 4.4rem);
   font-weight: 600;
   color: var(--text);
-  animation: fadeUp 0.28s ease;
+  animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes fadeUp {

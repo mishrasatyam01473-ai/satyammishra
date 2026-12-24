@@ -11,6 +11,12 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: msnbot
+Allow: /
+
+User-agent: Bravebot
+Allow: /
+
 User-agent: DuckDuckBot
 Allow: /
 

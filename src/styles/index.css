@@ -1718,20 +1718,28 @@ dd.spec-pills {
 
   .bottom-dock-wrap {
     bottom: 12px;
-    max-width: calc(100vw - 20px);
+    max-width: calc(100vw - 16px);
   }
 
   .bottom-dock {
     max-width: 100%;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 3px;
-    padding: 5px 7px;
+    gap: 2px;
+    padding: 4px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bottom-dock::-webkit-scrollbar {
+    display: none;
   }
 
   .dock-item {
-    font-size: 0.74rem;
-    padding: 5px 9px;
+    font-size: clamp(0.62rem, 2.8vw, 0.74rem);
+    padding: 5px clamp(5px, 1.8vw, 9px);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 }
 

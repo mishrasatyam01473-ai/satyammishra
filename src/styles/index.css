@@ -1170,12 +1170,17 @@ dd.spec-pills {
   margin-bottom: 18px;
 }
 
-.contact-form-subtitle {
-  margin-top: 4px;
-}
-
 .contact-form {
   position: relative;
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .contact-form-grid {
@@ -1258,6 +1263,17 @@ dd.spec-pills {
 .contact-textarea.is-invalid:focus {
   border-color: var(--coral);
   box-shadow: 0 0 0 3px rgba(232, 131, 107, 0.16);
+}
+
+.contact-input.is-valid,
+.contact-textarea.is-valid {
+  border-color: rgba(139, 211, 168, 0.52);
+}
+
+.contact-input.is-valid:focus,
+.contact-textarea.is-valid:focus {
+  border-color: #8bd3a8;
+  box-shadow: 0 0 0 3px rgba(139, 211, 168, 0.14);
 }
 
 .contact-field-error {

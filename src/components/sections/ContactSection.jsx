@@ -2,8 +2,11 @@ import { useRef, useState } from 'react';
 import SocialLinks from '../common/SocialLinks';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyejelkd';
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_CHARS_REGEX = /^[+\d\s().-]+$/;
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+const NAME_CHARS_REGEX = /^[\p{L}\s.'-]+$/u;
+const PHONE_CHARS_REGEX = /^\+?[\d\s().-]+$/;
+const REPEATED_CHAR_REGEX = /(.)\1{3,}/u;
+const SPAM_MESSAGE_CHAR_REGEX = /(.)\1{5,}/u;
 
 const INITIAL_FORM = {
   name: '',
@@ -11,6 +14,7 @@ const INITIAL_FORM = {
   email: '',
   subject: '',
   message: '',
+  _gotcha: '',
 };
 
 const FIELD_ORDER = ['name', 'contactNumber', 'email', 'subject', 'message'];
@@ -19,40 +23,66 @@ function validateField(field, value) {
   const trimmed = String(value || '').trim();
 
   switch (field) {
-    case 'name':
+    case 'name': {
       if (!trimmed) return 'Name is required.';
       if (trimmed.length < 2) return 'Enter at least 2 characters for your name.';
       if (trimmed.length > 80) return 'Name must be 80 characters or fewer.';
+      if (!NAME_CHARS_REGEX.test(trimmed)) {
+        return 'Name should contain letters, spaces, periods, hyphens, or apostrophes only.';
+      }
+      const letterCount = (trimmed.match(/\p{L}/gu) || []).length;
+      if (letterCount < 2 || REPEATED_CHAR_REGEX.test(trimmed)) {
+        return 'Please enter your full name.';
+      }
       return '';
+    }
 
     case 'contactNumber': {
       if (!trimmed) return 'Contact number is required.';
       if (!PHONE_CHARS_REGEX.test(trimmed)) {
-        return 'Use numbers, spaces, +, -, or parentheses only.';
+        return 'Start with an optional + and use digits, spaces, (), ., or - only.';
       }
       const digits = trimmed.replace(/\D/g, '');
       if (digits.length < 7 || digits.length > 15) {
         return 'Enter a valid phone number (7–15 digits).';
       }
+      if (/^(\d)\1+$/.test(digits) || digits === '1234567890' || digits === '0123456789') {
+        return 'Please enter a genuine contact number.';
+      }
+      if (trimmed.startsWith('+91') && (digits.length !== 12 || !/^91[6-9]\d{9}$/.test(digits))) {
+        return 'Enter a valid 10-digit Indian mobile number after +91.';
+      }
       return '';
     }
 
-    case 'email':
+    case 'email': {
       if (!trimmed) return 'Email address is required.';
+      if (trimmed.length > 254 || trimmed.includes('..') || trimmed.startsWith('.') || trimmed.includes('.@')) {
+        return 'Enter a valid email address (e.g. you@example.com).';
+      }
       if (!EMAIL_REGEX.test(trimmed)) return 'Enter a valid email address (e.g. you@example.com).';
       return '';
+    }
 
-    case 'subject':
+    case 'subject': {
       if (!trimmed) return 'Subject is required.';
       if (trimmed.length < 3) return 'Subject must be at least 3 characters.';
       if (trimmed.length > 140) return 'Subject must be 140 characters or fewer.';
+      const alphaNumCount = (trimmed.match(/[\p{L}\d]/gu) || []).length;
+      if (alphaNumCount < 3) return 'Enter a meaningful subject line.';
       return '';
+    }
 
-    case 'message':
+    case 'message': {
       if (!trimmed) return 'Message is required.';
       if (trimmed.length < 10) return 'Write at least 10 characters so I know how to help.';
       if (trimmed.length > 2000) return 'Message must be 2000 characters or fewer.';
+      const letterCount = (trimmed.match(/\p{L}/gu) || []).length;
+      if (letterCount < 4 || SPAM_MESSAGE_CHAR_REGEX.test(trimmed)) {
+        return 'Please write a clear message describing your inquiry.';
+      }
       return '';
+    }
 
     default:
       return '';
@@ -108,6 +138,13 @@ export default function ContactSection({ profile }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (status === 'submitting') return;
+
+    if (formData._gotcha) {
+      setStatus('success');
+      setFeedback("Thanks for reaching out — your message has been sent and I'll reply shortly.");
+      setFormData(INITIAL_FORM);
+      return;
+    }
 
     const validationErrors = validateAll(formData);
     const allTouched = Object.fromEntries(FIELD_ORDER.map((k) => [k, true]));
@@ -180,6 +217,9 @@ export default function ContactSection({ profile }) {
     }
   };
 
+  const isFieldValid = (name) =>
+    Boolean(touched[name]) && !errors[name] && formData[name].trim().length > 0;
+
   const messageLen = formData.message.trim().length;
 
   return (
@@ -204,6 +244,17 @@ export default function ContactSection({ profile }) {
           toolname="sendContactInquiry"
           tooldescription="Send a project inquiry, hiring request, or collaboration message to Satyam Mishra."
         >
+          <input
+            type="text"
+            name="_gotcha"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={formData._gotcha}
+            onChange={handleChange}
+            className="contact-honeypot"
+          />
+
           <div className="contact-form-grid">
             <div className="contact-field">
               <label htmlFor="contact-name" className="contact-label">
@@ -225,10 +276,10 @@ export default function ContactSection({ profile }) {
                 onBlur={handleBlur}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                className={`contact-input ${errors.name ? 'is-invalid' : ''}`}
+                className={`contact-input ${errors.name ? 'is-invalid' : isFieldValid('name') ? 'is-valid' : ''}`}
               />
               {errors.name && (
-                <span id="contact-name-error" className="contact-field-error">
+                <span id="contact-name-error" className="contact-field-error" role="alert">
                   {errors.name}
                 </span>
               )}
@@ -253,10 +304,10 @@ export default function ContactSection({ profile }) {
                 onBlur={handleBlur}
                 aria-invalid={Boolean(errors.contactNumber)}
                 aria-describedby={errors.contactNumber ? 'contact-number-error' : undefined}
-                className={`contact-input ${errors.contactNumber ? 'is-invalid' : ''}`}
+                className={`contact-input ${errors.contactNumber ? 'is-invalid' : isFieldValid('contactNumber') ? 'is-valid' : ''}`}
               />
               {errors.contactNumber && (
-                <span id="contact-number-error" className="contact-field-error">
+                <span id="contact-number-error" className="contact-field-error" role="alert">
                   {errors.contactNumber}
                 </span>
               )}
@@ -280,10 +331,10 @@ export default function ContactSection({ profile }) {
                 onBlur={handleBlur}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                className={`contact-input ${errors.email ? 'is-invalid' : ''}`}
+                className={`contact-input ${errors.email ? 'is-invalid' : isFieldValid('email') ? 'is-valid' : ''}`}
               />
               {errors.email && (
-                <span id="contact-email-error" className="contact-field-error">
+                <span id="contact-email-error" className="contact-field-error" role="alert">
                   {errors.email}
                 </span>
               )}
@@ -308,10 +359,10 @@ export default function ContactSection({ profile }) {
                 onBlur={handleBlur}
                 aria-invalid={Boolean(errors.subject)}
                 aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-                className={`contact-input ${errors.subject ? 'is-invalid' : ''}`}
+                className={`contact-input ${errors.subject ? 'is-invalid' : isFieldValid('subject') ? 'is-valid' : ''}`}
               />
               {errors.subject && (
-                <span id="contact-subject-error" className="contact-field-error">
+                <span id="contact-subject-error" className="contact-field-error" role="alert">
                   {errors.subject}
                 </span>
               )}
@@ -339,10 +390,10 @@ export default function ContactSection({ profile }) {
                 onBlur={handleBlur}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                className={`contact-textarea ${errors.message ? 'is-invalid' : ''}`}
+                className={`contact-textarea ${errors.message ? 'is-invalid' : isFieldValid('message') ? 'is-valid' : ''}`}
               />
               {errors.message && (
-                <span id="contact-message-error" className="contact-field-error">
+                <span id="contact-message-error" className="contact-field-error" role="alert">
                   {errors.message}
                 </span>
               )}

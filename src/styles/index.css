@@ -182,19 +182,29 @@ button {
 
 .top-nav nav {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: clamp(20px, 4vw, 38px);
-  padding: 9px 22px;
+  max-width: calc(100vw - 16px);
+  gap: clamp(10px, 3.5vw, 38px);
+  padding: 9px clamp(12px, 3vw, 22px);
   border-radius: 999px;
   background: var(--nav-bg);
   border: 1px solid var(--border);
   backdrop-filter: blur(12px);
   pointer-events: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.top-nav nav::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-link {
-  font-size: 0.9rem;
+  font-size: clamp(0.76rem, 2vw, 0.9rem);
   color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.18s ease;
 }
 
@@ -1602,19 +1612,19 @@ dd.spec-pills {
 
 @media (max-width: 640px) {
   .top-nav {
-    padding: 14px 12px 8px;
+    padding: 12px 8px 8px;
   }
 
   .top-nav nav {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
     max-width: 100%;
-    gap: 10px 14px;
-    padding: 8px 14px;
+    gap: clamp(8px, 2.8vw, 14px);
+    padding: 7px clamp(10px, 3vw, 16px);
   }
 
   .nav-link {
-    font-size: 0.84rem;
+    font-size: clamp(0.64rem, 3.1vw, 0.84rem);
   }
 
   .main-content {

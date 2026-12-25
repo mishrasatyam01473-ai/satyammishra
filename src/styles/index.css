@@ -1553,6 +1553,23 @@ dd.spec-pills {
   color: var(--text-muted);
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  transition: color 0.18s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
 .bottom-dock-wrap {
   position: fixed;
   bottom: 18px;

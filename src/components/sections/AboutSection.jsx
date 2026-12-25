@@ -26,12 +26,12 @@ export default function AboutSection({ profile, onNavigate }) {
 
             <nav aria-label="Portfolio sections" className="about-jump-nav">
               <span className="mono-meta">Jump to:</span>
-              <a href="#experience" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#experience')}>Experience</a>
-              <a href="#projects" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#projects')}>Projects</a>
-              <a href="#skills" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#skills')}>Skills</a>
-              <a href="#education" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#education')}>Education</a>
-              <a href="#faq" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#faq')}>FAQ</a>
-              <a href="#contact" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#contact')}>Contact</a>
+              <a href="/#experience" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#experience')}>Experience</a>
+              <a href="/#projects" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#projects')}>Projects</a>
+              <a href="/#skills" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#skills')}>Skills</a>
+              <a href="/#education" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#education')}>Education</a>
+              <a href="/#faq" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#faq')}>FAQ</a>
+              <a href="/#contact" className="inline-section-link" onClick={(e) => navigateOnClick(e, onNavigate, '/#contact')}>Contact</a>
             </nav>
 
             <ul className="about-highlights-grid">

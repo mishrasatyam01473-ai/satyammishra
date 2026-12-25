@@ -10,7 +10,7 @@ import { useRevealSections } from './hooks/useRevealSections';
 import HomePage from './pages/HomePage';
 import PrivacyPage from './pages/PrivacyPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
-import { normalizeTechToken } from './utils/navigation';
+import { navigateOnClick, normalizeTechToken } from './utils/navigation';
 
 const ProjectModal = lazy(() => import('./components/projects/ProjectModal'));
 const CURRENT_YEAR = new Date().getFullYear();
@@ -233,6 +233,14 @@ export default function App({ initialPath }) {
             © <time dateTime={String(CURRENT_YEAR)} suppressHydrationWarning>{CURRENT_YEAR}</time>{' '}
             {portfolioData.profile.name}
           </span>
+          <nav aria-label="Footer navigation" className="footer-links">
+            <a href="/#about" onClick={(e) => navigateOnClick(e, navigate, '/#about')}>About</a>
+            <a href="/#experience" onClick={(e) => navigateOnClick(e, navigate, '/#experience')}>Experience</a>
+            <a href="/#projects" onClick={(e) => navigateOnClick(e, navigate, '/#projects')}>Projects</a>
+            <a href="/#skills" onClick={(e) => navigateOnClick(e, navigate, '/#skills')}>Skills</a>
+            <a href="/#faq" onClick={(e) => navigateOnClick(e, navigate, '/#faq')}>FAQ</a>
+            <a href="/privacy" onClick={(e) => navigateOnClick(e, navigate, '/privacy')}>Privacy</a>
+          </nav>
           <span>{portfolioData.profile.location}</span>
         </div>
       </footer>

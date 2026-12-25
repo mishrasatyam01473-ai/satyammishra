@@ -14,7 +14,8 @@ export default function AmbientBackground() {
 
     if (
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      window.matchMedia('(hover: none), (pointer: coarse)').matches
+      window.matchMedia('(hover: none), (pointer: coarse)').matches ||
+      window.innerWidth <= 1023
     ) {
       return undefined;
     }
@@ -270,9 +271,9 @@ export default function AmbientBackground() {
     };
 
     if (typeof window.requestIdleCallback === 'function') {
-      idleHandle = window.requestIdleCallback(initStarfield, { timeout: 1500 });
+      idleHandle = window.requestIdleCallback(initStarfield, { timeout: 2500 });
     } else {
-      idleHandle = window.setTimeout(initStarfield, 900);
+      idleHandle = window.setTimeout(initStarfield, 1800);
     }
 
     return () => {

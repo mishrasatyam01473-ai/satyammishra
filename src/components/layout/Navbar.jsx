@@ -31,6 +31,9 @@ export default function Navbar({ isProjectPage = false, onNavigate }) {
       rafId = 0;
       const fill = progressFillRef.current;
       if (!fill) return;
+      if (!maxScrollRef.current) {
+        measureMaxScroll();
+      }
       const maxScroll = maxScrollRef.current;
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
       fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
@@ -41,26 +44,17 @@ export default function Navbar({ isProjectPage = false, onNavigate }) {
     };
 
     const onResize = () => {
-      measureMaxScroll();
+      maxScrollRef.current = 0;
       onScroll();
     };
 
-    measureMaxScroll();
-    updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
-
-    let resizeObserver = null;
-    if (typeof ResizeObserver === 'function') {
-      resizeObserver = new ResizeObserver(onResize);
-      resizeObserver.observe(document.documentElement);
-    }
 
     if (isProjectPage) {
       return () => {
         window.removeEventListener('scroll', onScroll);
         window.removeEventListener('resize', onResize);
-        resizeObserver?.disconnect();
         cancelAnimationFrame(rafId);
       };
     }
@@ -82,7 +76,6 @@ export default function Navbar({ isProjectPage = false, onNavigate }) {
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      resizeObserver?.disconnect();
       cancelAnimationFrame(rafId);
       observer.disconnect();
     };

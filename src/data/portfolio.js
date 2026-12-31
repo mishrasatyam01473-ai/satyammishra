@@ -259,11 +259,11 @@ export const portfolioData = {
     },
     {
       group: 'Backend & APIs',
-      items: ['Node.js', 'Express.js', 'REST API Design', 'System Design', 'Python', 'Django (Basics)', 'Razorpay API'],
+      items: ['Node.js', 'Express.js', 'REST API Design', 'System Design', 'Razorpay API'],
     },
     {
       group: 'Databases & AI',
-      items: ['MongoDB', 'Mongoose', 'MySQL', 'Oracle SQL', 'SQL', 'AI Integration', 'NumPy', 'Pandas', 'Streamlit', 'Data Analytics'],
+      items: ['MongoDB', 'Mongoose', 'MySQL', 'Oracle SQL', 'SQL', 'AI Integration', 'NumPy', 'Pandas'],
     },
     {
       group: 'Core CS & Languages',

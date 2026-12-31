@@ -29,7 +29,7 @@
 ---
 
 ## Technical Skills
-- **Frontend Development:** React.js, Next.js, Vite, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, React Native, Expo
+- **Frontend Development:** React.js, Next.js, Vite, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3
 - **Backend & APIs:** Node.js, Express.js, REST API Design, System Design, Python, Django (Basics), Razorpay API
 - **Databases & AI:** MongoDB, MySQL, Oracle SQL, AI Integration, NumPy, Pandas, Streamlit, Data Analytics
 - **Core CS & Programming Languages:** Object-Oriented Programming (OOP), Data Structures & Algorithms, C, C++, Java, Python

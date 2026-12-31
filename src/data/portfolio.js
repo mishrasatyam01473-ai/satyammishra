@@ -255,7 +255,7 @@ export const portfolioData = {
   skills: [
     {
       group: 'Frontend',
-      items: ['React.js', 'Next.js', 'Vite', 'JavaScript (ES6+)', 'Tailwind CSS', 'HTML5', 'CSS3', 'React Native', 'Expo'],
+      items: ['React.js', 'Next.js', 'Vite', 'JavaScript (ES6+)', 'Tailwind CSS', 'HTML5', 'CSS3'],
     },
     {
       group: 'Backend & APIs',

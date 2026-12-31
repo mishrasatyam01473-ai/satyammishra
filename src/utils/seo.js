@@ -147,8 +147,6 @@ export function buildHomepageStructuredData() {
           'SQL',
           'Java',
           'Python',
-          'React Native',
-          'Expo',
           'Tailwind CSS',
           'HTML5',
           'CSS3',

@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import AmbientBackground from './components/common/AmbientBackground';
 import IntroLoader from './components/common/IntroLoader';
-import LikeButton from './components/common/LikeButton';
 import BottomDock from './components/layout/BottomDock';
 import Navbar from './components/layout/Navbar';
 import SEO from './components/seo/SEO';
@@ -206,7 +205,6 @@ export default function App({ initialPath }) {
       <AmbientBackground />
       <IntroLoader />
       <Navbar isProjectPage={Boolean(activeProject) || isPrivacyPage} onNavigate={navigate} />
-      <LikeButton />
 
       <main id="main" className="main-content" tabIndex={-1}>
         {isPrivacyPage ? (
